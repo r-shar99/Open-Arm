@@ -1,0 +1,1105 @@
+{
+ "about": "Machine-readable list of what to print and buy for each version of Open Grasp. Lengths are in mm, volumes in cm3. Paths are relative to the version folder. Strength figures are simulated estimates of the ratio of strength to load, never load tests.",
+ "units": "mm",
+ "printer_volume_mm": [
+  256,
+  256,
+  250
+ ],
+ "rules": [
+  "Below 100 % infill, use gyroid. Never use a grid or crisscross pattern.",
+  "Do not print anything in stl/model-only; those files only animate the model.",
+  "Each STL is in its own part's coordinates, and most are not turned for printing. The 3MF plates are.",
+  "Do not open up the holes in the covers. They keep fingertips off the turning spools.",
+  "Do not mix palm, forearm or cover parts between versions unless you check the fit yourself."
+ ],
+ "versions": {
+  "unibody": {
+   "folder": "hardware/unibody",
+   "build_guide": "BUILD.md",
+   "parts_list": "PARTS.md",
+   "estimates": {
+    "palm_full_grip": "about 2.0x, target 2; about 0.92x if the layers bond badly",
+    "forearm_six_finger_servos_stalled": "about 2.3x",
+    "forearm_buckling": "about 16x",
+    "load_tested": false
+   },
+   "printed_parts": [
+    {
+     "file": "stl/palm.stl",
+     "count": 1,
+     "use": "palm",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "standing up",
+     "supports": "tree",
+     "brim_mm": 8,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 93.6,
+     "size_as_modelled_mm": [
+      84.8,
+      51.3,
+      103.6
+     ]
+    },
+    {
+     "file": "stl/forearm.stl",
+     "count": 1,
+     "use": "forearm",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "standing up",
+     "supports": "tree",
+     "brim_mm": 8,
+     "plate": "print-plates/forearm.3mf",
+     "volume_cm3": 213.5,
+     "size_as_modelled_mm": [
+      89.1,
+      74.5,
+      242.1
+     ]
+    },
+    {
+     "file": "stl/front_guard.stl",
+     "count": 1,
+     "use": "cover over the finger spools",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "standing up",
+     "supports": "tree, inside only",
+     "brim_mm": 8,
+     "plate": "print-plates/front_guard.3mf",
+     "volume_cm3": 21.0,
+     "size_as_modelled_mm": [
+      79.2,
+      15.5,
+      109.5
+     ]
+    },
+    {
+     "file": "stl/wrist_guard.stl",
+     "count": 1,
+     "use": "cover near the wrist",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "standing up",
+     "supports": "tree, inside only",
+     "brim_mm": 8,
+     "plate": "print-plates/wrist_guard.3mf",
+     "volume_cm3": 13.2,
+     "size_as_modelled_mm": [
+      71.6,
+      57.9,
+      97.1
+     ]
+    },
+    {
+     "file": "stl/bone_35.stl",
+     "count": 2,
+     "use": "index and ring: long bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 6.1,
+     "size_as_modelled_mm": [
+      16.9,
+      19.0,
+      42.3
+     ]
+    },
+    {
+     "file": "stl/bone_22.stl",
+     "count": 2,
+     "use": "index and ring: middle bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 4.1,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      28.9
+     ]
+    },
+    {
+     "file": "stl/tip_24.stl",
+     "count": 3,
+     "use": "index, ring and middle: fingertip",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 4.3,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      26.7
+     ]
+    },
+    {
+     "file": "stl/bone_38.stl",
+     "count": 1,
+     "use": "middle finger: long bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 7.6,
+     "size_as_modelled_mm": [
+      18.2,
+      19.0,
+      45.3
+     ]
+    },
+    {
+     "file": "stl/bone_23.stl",
+     "count": 1,
+     "use": "middle finger: middle bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 4.3,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      29.9
+     ]
+    },
+    {
+     "file": "stl/bone_29.stl",
+     "count": 1,
+     "use": "little finger: long bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 5.0,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      36.3
+     ]
+    },
+    {
+     "file": "stl/bone_21.stl",
+     "count": 1,
+     "use": "little finger: middle bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 3.9,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      27.9
+     ]
+    },
+    {
+     "file": "stl/tip_22.stl",
+     "count": 1,
+     "use": "little finger: fingertip",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 3.9,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      24.7
+     ]
+    },
+    {
+     "file": "stl/bone_34.stl",
+     "count": 1,
+     "use": "thumb: long bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 6.1,
+     "size_as_modelled_mm": [
+      16.9,
+      18.9,
+      41.0
+     ]
+    },
+    {
+     "file": "stl/tip_26.stl",
+     "count": 1,
+     "use": "thumb: fingertip",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 4.7,
+     "size_as_modelled_mm": [
+      16.9,
+      18.9,
+      28.7
+     ]
+    },
+    {
+     "file": "stl/knuckle.stl",
+     "count": 4,
+     "use": "plug joining each finger to the palm",
+     "material": "PLA or PETG",
+     "infill_percent": 40,
+     "infill_pattern": "gyroid",
+     "orientation": "as on the plate",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 5.0,
+     "size_as_modelled_mm": [
+      27.1,
+      17.0,
+      16.0
+     ]
+    },
+    {
+     "file": "stl/spool.stl",
+     "count": 8,
+     "use": "winds the lines, one per servo",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 2.3,
+     "size_as_modelled_mm": [
+      26.0,
+      26.0,
+      6.5
+     ]
+    },
+    {
+     "file": "stl/thumb_base.stl",
+     "count": 1,
+     "use": "thumb root",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "as on the plate",
+     "supports": "tree",
+     "brim_mm": 5,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 12.4,
+     "size_as_modelled_mm": [
+      63.9,
+      24.3,
+      35.6
+     ]
+    },
+    {
+     "file": "stl/wrist_ring.stl",
+     "count": 1,
+     "use": "wrist joint",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "as on the plate",
+     "supports": "tree",
+     "brim_mm": 5,
+     "plate": "print-plates/hand-rigid-parts.3mf",
+     "volume_cm3": 10.7,
+     "size_as_modelled_mm": [
+      40.0,
+      19.0,
+      19.2
+     ]
+    },
+    {
+     "file": "stl/base.stl",
+     "count": 1,
+     "use": "bench base",
+     "material": "PLA or PETG",
+     "infill_percent": 60,
+     "infill_pattern": "gyroid",
+     "orientation": "flat",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/base.3mf",
+     "volume_cm3": 48.5,
+     "size_as_modelled_mm": [
+      151.4,
+      134.9,
+      10.0
+     ]
+    },
+    {
+     "file": "stl/spine_index.stl",
+     "count": 2,
+     "use": "index and ring spine",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "on its side",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-spines.3mf",
+     "volume_cm3": 5.3,
+     "size_as_modelled_mm": [
+      14.3,
+      66.1,
+      88.6
+     ]
+    },
+    {
+     "file": "stl/spine_middle.stl",
+     "count": 1,
+     "use": "middle finger spine",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "on its side",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-spines.3mf",
+     "volume_cm3": 5.6,
+     "size_as_modelled_mm": [
+      14.3,
+      68.0,
+      92.0
+     ]
+    },
+    {
+     "file": "stl/spine_little.stl",
+     "count": 1,
+     "use": "little finger spine",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "on its side",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-spines.3mf",
+     "volume_cm3": 4.6,
+     "size_as_modelled_mm": [
+      14.3,
+      61.0,
+      81.7
+     ]
+    },
+    {
+     "file": "stl/spine_thumb.stl",
+     "count": 1,
+     "use": "thumb spine",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "on its side",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-spines.3mf",
+     "volume_cm3": 4.2,
+     "size_as_modelled_mm": [
+      14.3,
+      37.4,
+      75.9
+     ]
+    },
+    {
+     "file": "stl/palm_pad.stl",
+     "count": 1,
+     "use": "grip pad glued to the palm",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat back down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-palm-pad.3mf",
+     "volume_cm3": 4.1,
+     "size_as_modelled_mm": [
+      72.0,
+      24.8,
+      4.2
+     ]
+    }
+   ],
+   "fasteners": [
+    {
+     "item": "M3 x 6 button head",
+     "used": 10,
+     "where": "clamping the lines on the spools"
+    },
+    {
+     "item": "M3 x 8 button head",
+     "used": 36,
+     "where": "servos and covers"
+    },
+    {
+     "item": "M3 x 10 button head",
+     "used": 6,
+     "where": "fingers to palm, shared servo ears"
+    },
+    {
+     "item": "M3 x 12 button head",
+     "used": 4,
+     "where": "forearm to base"
+    },
+    {
+     "item": "M3 washer",
+     "used": 30,
+     "where": "under the servo screws"
+    },
+    {
+     "item": "M3 heat-set insert, 4 mm long",
+     "used": 46,
+     "where": "42 in the forearm, 4 in the knuckle plugs"
+    },
+    {
+     "item": "M4 heat-set insert, 5 mm long",
+     "used": 4,
+     "where": "wrist ring"
+    },
+    {
+     "item": "M4 x 12 countersunk",
+     "used": 4,
+     "where": "wrist pins"
+    },
+    {
+     "item": "M4 x 35 button head with nut",
+     "used": 1,
+     "where": "thumb axle"
+    },
+    {
+     "item": "M2 x 10 self-tapping",
+     "used": 32,
+     "where": "spools to servo horns"
+    },
+    {
+     "item": "Bronze bushing, 4 mm bore, 6 mm outside, 5 mm long",
+     "used": 2,
+     "where": "wrist"
+    }
+   ]
+  },
+  "split": {
+   "folder": "hardware/split",
+   "build_guide": "BUILD.md",
+   "parts_list": "PARTS.md",
+   "estimates": {
+    "palm_full_grip": "at most 1.93x, just under the target of 2",
+    "forearm_six_finger_servos_stalled": "about 2.2x for the front slice alone; about 2.7x for all three slices, on an earlier version of them",
+    "forearm_buckling": "about 10x, by hand calculation",
+    "joining_screws": "hand calculation only",
+    "load_tested": false
+   },
+   "printed_parts": [
+    {
+     "file": "stl/palm_front.stl",
+     "count": 1,
+     "use": "palm, front slice",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat cut face down",
+     "supports": "small, under the wrist lug",
+     "brim_mm": 0,
+     "plate": "print-plates/palm_front.3mf",
+     "volume_cm3": 23.4,
+     "size_as_modelled_mm": [
+      80.9,
+      21.2,
+      99.5
+     ]
+    },
+    {
+     "file": "stl/palm_middle.stl",
+     "count": 1,
+     "use": "palm, middle slice",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat cut face down",
+     "supports": "small",
+     "brim_mm": 0,
+     "plate": "print-plates/palm_middle.3mf",
+     "volume_cm3": 55.6,
+     "size_as_modelled_mm": [
+      84.8,
+      17.4,
+      102.1
+     ]
+    },
+    {
+     "file": "stl/palm_back.stl",
+     "count": 1,
+     "use": "palm, back slice",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat cut face down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/palm_back.3mf",
+     "volume_cm3": 17.8,
+     "size_as_modelled_mm": [
+      80.3,
+      12.7,
+      103.6
+     ]
+    },
+    {
+     "file": "stl/front_slice.stl",
+     "count": 1,
+     "use": "forearm, front slice",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat cut face down",
+     "supports": "small",
+     "brim_mm": 0,
+     "plate": "print-plates/front_slice.3mf",
+     "volume_cm3": 67.8,
+     "size_as_modelled_mm": [
+      94.8,
+      31.1,
+      230.1
+     ]
+    },
+    {
+     "file": "stl/middle_slice.stl",
+     "count": 1,
+     "use": "forearm, middle slice",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat cut face down",
+     "supports": "small",
+     "brim_mm": 0,
+     "plate": "print-plates/middle_slice.3mf",
+     "volume_cm3": 80.8,
+     "size_as_modelled_mm": [
+      95.1,
+      31.2,
+      237.6
+     ]
+    },
+    {
+     "file": "stl/back_slice.stl",
+     "count": 1,
+     "use": "forearm, back slice",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat cut face down",
+     "supports": "small",
+     "brim_mm": 0,
+     "plate": "print-plates/back_slice.3mf",
+     "volume_cm3": 73.3,
+     "size_as_modelled_mm": [
+      92.0,
+      22.1,
+      221.3
+     ]
+    },
+    {
+     "file": "stl/front_cover.stl",
+     "count": 1,
+     "use": "cover over the finger spools",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "standing on a thin edge",
+     "supports": "tree, inside only",
+     "brim_mm": 8,
+     "plate": "print-plates/front_cover.3mf",
+     "volume_cm3": 19.2,
+     "size_as_modelled_mm": [
+      91.0,
+      20.6,
+      109.1
+     ]
+    },
+    {
+     "file": "stl/wrist_cover.stl",
+     "count": 1,
+     "use": "cover near the wrist",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "standing on a thin edge",
+     "supports": "tree, inside only",
+     "brim_mm": 8,
+     "plate": "print-plates/wrist_cover.3mf",
+     "volume_cm3": 17.3,
+     "size_as_modelled_mm": [
+      77.7,
+      52.6,
+      105.1
+     ]
+    },
+    {
+     "file": "stl/bone_35.stl",
+     "count": 2,
+     "use": "index and ring: long bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 6.1,
+     "size_as_modelled_mm": [
+      16.9,
+      19.0,
+      42.3
+     ]
+    },
+    {
+     "file": "stl/bone_22.stl",
+     "count": 2,
+     "use": "index and ring: middle bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 4.1,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      28.9
+     ]
+    },
+    {
+     "file": "stl/tip_24.stl",
+     "count": 3,
+     "use": "index, ring and middle: fingertip",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 4.3,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      26.7
+     ]
+    },
+    {
+     "file": "stl/bone_38.stl",
+     "count": 1,
+     "use": "middle finger: long bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 7.6,
+     "size_as_modelled_mm": [
+      18.2,
+      19.0,
+      45.3
+     ]
+    },
+    {
+     "file": "stl/bone_23.stl",
+     "count": 1,
+     "use": "middle finger: middle bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 4.3,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      29.9
+     ]
+    },
+    {
+     "file": "stl/bone_29.stl",
+     "count": 1,
+     "use": "little finger: long bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 5.0,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      36.3
+     ]
+    },
+    {
+     "file": "stl/bone_21.stl",
+     "count": 1,
+     "use": "little finger: middle bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 3.9,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      27.9
+     ]
+    },
+    {
+     "file": "stl/tip_22.stl",
+     "count": 1,
+     "use": "little finger: fingertip",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 3.9,
+     "size_as_modelled_mm": [
+      16.8,
+      18.9,
+      24.7
+     ]
+    },
+    {
+     "file": "stl/bone_34.stl",
+     "count": 1,
+     "use": "thumb: long bone",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 6.1,
+     "size_as_modelled_mm": [
+      16.9,
+      18.9,
+      41.0
+     ]
+    },
+    {
+     "file": "stl/tip_26.stl",
+     "count": 1,
+     "use": "thumb: fingertip",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat closed side down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 4.7,
+     "size_as_modelled_mm": [
+      16.9,
+      18.9,
+      28.7
+     ]
+    },
+    {
+     "file": "stl/knuckle.stl",
+     "count": 4,
+     "use": "plug joining each finger to the palm",
+     "material": "PLA or PETG",
+     "infill_percent": 40,
+     "infill_pattern": "gyroid",
+     "orientation": "as on the plate",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 5.0,
+     "size_as_modelled_mm": [
+      27.1,
+      17.0,
+      16.0
+     ]
+    },
+    {
+     "file": "stl/spool.stl",
+     "count": 8,
+     "use": "winds the lines, one per servo",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 2.3,
+     "size_as_modelled_mm": [
+      26.0,
+      26.0,
+      6.5
+     ]
+    },
+    {
+     "file": "stl/thumb_base.stl",
+     "count": 1,
+     "use": "thumb root",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "as on the plate",
+     "supports": "tree",
+     "brim_mm": 5,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 12.4,
+     "size_as_modelled_mm": [
+      63.9,
+      24.3,
+      35.6
+     ]
+    },
+    {
+     "file": "stl/wrist_ring.stl",
+     "count": 1,
+     "use": "wrist joint",
+     "material": "PLA or PETG",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "as on the plate",
+     "supports": "tree",
+     "brim_mm": 5,
+     "plate": "print-plates/hand-rigid-parts-without-palm.3mf",
+     "volume_cm3": 10.7,
+     "size_as_modelled_mm": [
+      40.0,
+      19.0,
+      19.2
+     ]
+    },
+    {
+     "file": "stl/base.stl",
+     "count": 1,
+     "use": "bench base",
+     "material": "PLA or PETG",
+     "infill_percent": 60,
+     "infill_pattern": "gyroid",
+     "orientation": "flat",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/base.3mf",
+     "volume_cm3": 48.5,
+     "size_as_modelled_mm": [
+      151.4,
+      134.9,
+      10.0
+     ]
+    },
+    {
+     "file": "stl/spine_index.stl",
+     "count": 2,
+     "use": "index and ring spine",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "on its side",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-spines.3mf",
+     "volume_cm3": 5.3,
+     "size_as_modelled_mm": [
+      14.3,
+      66.1,
+      88.6
+     ]
+    },
+    {
+     "file": "stl/spine_middle.stl",
+     "count": 1,
+     "use": "middle finger spine",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "on its side",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-spines.3mf",
+     "volume_cm3": 5.6,
+     "size_as_modelled_mm": [
+      14.3,
+      68.0,
+      92.0
+     ]
+    },
+    {
+     "file": "stl/spine_little.stl",
+     "count": 1,
+     "use": "little finger spine",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "on its side",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-spines.3mf",
+     "volume_cm3": 4.6,
+     "size_as_modelled_mm": [
+      14.3,
+      61.0,
+      81.7
+     ]
+    },
+    {
+     "file": "stl/spine_thumb.stl",
+     "count": 1,
+     "use": "thumb spine",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "on its side",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-spines.3mf",
+     "volume_cm3": 4.2,
+     "size_as_modelled_mm": [
+      14.3,
+      37.4,
+      75.9
+     ]
+    },
+    {
+     "file": "stl/palm_pad.stl",
+     "count": 1,
+     "use": "grip pad glued to the palm",
+     "material": "TPU 95A",
+     "infill_percent": 100,
+     "infill_pattern": "solid",
+     "orientation": "flat back down",
+     "supports": "none",
+     "brim_mm": 0,
+     "plate": "print-plates/tpu-palm-pad.3mf",
+     "volume_cm3": 4.1,
+     "size_as_modelled_mm": [
+      72.0,
+      24.8,
+      4.2
+     ]
+    }
+   ],
+   "fasteners": [
+    {
+     "item": "M3 x 6 button head",
+     "used": 10,
+     "where": "clamping the lines on the spools"
+    },
+    {
+     "item": "M3 x 8 button head",
+     "used": 36,
+     "where": "servos and covers"
+    },
+    {
+     "item": "M3 x 10 button head",
+     "used": 6,
+     "where": "fingers to palm, shared servo ears"
+    },
+    {
+     "item": "M3 x 12 button head",
+     "used": 4,
+     "where": "forearm to base"
+    },
+    {
+     "item": "M3 x 25 button head",
+     "used": 5,
+     "where": "joining the palm slices"
+    },
+    {
+     "item": "M3 x 30 button head",
+     "used": 7,
+     "where": "joining the forearm slices"
+    },
+    {
+     "item": "M3 washer",
+     "used": 30,
+     "where": "under the servo screws"
+    },
+    {
+     "item": "M3 heat-set insert, 4 mm long",
+     "used": 58,
+     "where": "49 in the forearm slices, 5 in the front palm slice, 4 in the knuckle plugs"
+    },
+    {
+     "item": "M4 heat-set insert, 5 mm long",
+     "used": 4,
+     "where": "wrist ring"
+    },
+    {
+     "item": "M4 x 12 countersunk",
+     "used": 4,
+     "where": "wrist pins"
+    },
+    {
+     "item": "M4 x 35 button head with nut",
+     "used": 1,
+     "where": "thumb axle"
+    },
+    {
+     "item": "M2 x 10 self-tapping",
+     "used": 32,
+     "where": "spools to servo horns"
+    },
+    {
+     "item": "Bronze bushing, 4 mm bore, 6 mm outside, 5 mm long",
+     "used": 2,
+     "where": "wrist"
+    }
+   ]
+  }
+ }
+}

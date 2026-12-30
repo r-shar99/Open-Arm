@@ -1,0 +1,11 @@
+partdown 3
+part "Wrist bushing" {
+  material "Bronze" (density: 8800 kg/m3)
+  color "#b08d57"
+  bought
+  designation "Bronze bushing, 4 mm bore, 6 mm outside, 5 mm long"
+  // Spreads the wrist pin's load over more plastic, and keeps the pin from wearing the lug.
+  sketch ring_plan on xy { ring = circle(d: 6 mm) - circle(d: 4.05 mm) }
+  tube = extrude(ring_plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
