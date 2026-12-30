@@ -11,9 +11,11 @@
    "name": "{material} filament, 1.75 mm",
    "parts": [
     "base.part",
-    "forearm.part",
-    "front_guard.part",
-    "wrist_guard.part",
+    "middle_slice.part",
+    "front_slice.part",
+    "back_slice.part",
+    "front_cover.part",
+    "wrist_cover.part",
     "wrist_ring.part",
     "palm.part",
     "knuckle.part",
@@ -52,7 +54,7 @@
   {
    "name": "M3 heat-set insert, 4 mm long, for a 4 mm hole",
    "count": 48,
-   "note": "46 used."
+   "note": "53 used."
   },
   {
    "name": "M4 heat-set insert, 5 mm long, for a 5.6 mm hole",
@@ -203,35 +205,37 @@
   },
   {
    "parts": [
-    "forearm.part"
+    "front_slice.part",
+    "middle_slice.part",
+    "back_slice.part"
    ],
    "inputs": [
     "method = print"
    ],
    "steps": [
     {
-     "title": "Print the forearm standing up",
-     "note": "Tree supports and a wide brim. It is 242 mm tall, near the top of a 256 mm printer.\nKeep supports out of the three thin veins near the top.\nThe thin branches snap if you pull hard, so cut supports away in small pieces.",
+     "title": "Print the three forearm slices lying flat",
+     "note": "Each lies on its flat cut face, and none is more than about 31 mm tall. They need only small supports.\nPrint them solid.\nPush the steel wire through every wire hole before you go on.",
      "do": "printer_3d"
     },
     {
-     "title": "Melt 42 inserts into the forearm",
-     "note": "30 for the servos, 8 for the two panels, 4 underneath.\nIron at about 200 to 210 °C, since PLA softens early. Push slowly, stop flush and let each one cool."
+     "title": "Melt 49 inserts into the slices",
+     "note": "30 for the servos, 8 for the two covers, 4 underneath, and 7 in the flat back of the front slice for the joining screws.\nIron at about 200 to 210 °C, since PLA softens early. Push slowly, stop flush and let each one cool."
     }
    ]
   },
   {
    "parts": [
-    "front_guard.part",
-    "wrist_guard.part"
+    "front_cover.part",
+    "wrist_cover.part"
    ],
    "inputs": [
     "method = print"
    ],
    "steps": [
     {
-     "title": "Print the two branching panels",
-     "note": "Standing up, with tree supports on the inside only.\nDon't open up the close web: it is meant to keep fingertips off the spools.\nIf a strand breaks, glue it back.",
+     "title": "Print the two covers",
+     "note": "Each stands on a thin edge, about 105 to 109 mm tall, so give it an 8 mm brim.\nDon't open up the web: it is meant to keep fingertips off the spools.\nIf a strand breaks, glue it back.",
      "do": "printer_3d"
     }
    ]
@@ -593,38 +597,68 @@
    ]
   },
   {
-   "title": "Hold the ring in the forearm",
+   "title": "Bolt the three slices together",
+   "note": "Lay the front slice face down. Set the middle slice on it, then the back slice.\nRun six M3 × 30 screws in from the back: four low, one on the left halfway up, and one at the top left. Start them all, then tighten evenly until they are snug.\nLeave out the seventh, at the top right: the wrist servos slide in past it.",
+   "moves": [
+    {
+     "add": "front_slice",
+     "on": "forearm",
+     "from": "-y"
+    },
+    {
+     "add": "back_slice",
+     "on": "forearm",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "long_screws[0]",
+      "long_screws[1]",
+      "long_screws[2]",
+      "long_screws[3]",
+      "long_screws[4]",
+      "long_screws[5]"
+     ],
+     "on": "back_slice",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hold the ring in the front slice",
    "note": "Press a bronze bushing into each of the two lugs on top, from the inside, until it's flush.\nPut the ring between them, slot running left to right.\nRun one M4 × 12 countersunk screw through each lug into the ring. Tighten until the head touches, then back off a quarter turn.\nThe ring must swing freely. Lock the thread only with a drop of superglue.",
    "moves": [
     {
      "add": "bushings[0]",
-     "on": "forearm",
+     "on": "front_slice",
      "from": "-x",
      "by": "press",
      "with": "hand"
     },
     {
      "add": "bushings[1]",
-     "on": "forearm",
+     "on": "front_slice",
      "from": "-x",
      "by": "press",
      "with": "hand"
     },
     {
      "add": "wrist_ring",
-     "on": "forearm",
+     "on": "front_slice",
      "from": "+z"
     },
     {
      "add": "wrist_pins[0]",
-     "on": "forearm",
+     "on": "front_slice",
      "from": "+x",
      "by": "screw",
      "with": "hex_key"
     },
     {
      "add": "wrist_pins[1]",
-     "on": "forearm",
+     "on": "front_slice",
      "from": "-x",
      "by": "screw",
      "with": "hex_key"
@@ -740,7 +774,7 @@
   },
   {
    "title": "Fit the two wrist servos",
-   "note": "They slide in from the right, one above the other, with both shafts at the lower end.\nLower one first. Its two bottom holes take M3 × 8 screws and washers.\nThe upper one's lower ears lie on top of the lower one's upper ears. Hold both with the two M3 × 10 screws, then add M3 × 8 at the top.",
+   "note": "They slide in from the right, one above the other, with both shafts at the lower end.\nLower one first. Its two bottom holes take M3 × 8 screws and washers.\nThe upper one's lower ears lie on top of the lower one's upper ears. Hold both with the two M3 × 10 screws, then add M3 × 8 at the top.\nLast, run the seventh M3 × 30 screw in from the back, at the top right.",
    "moves": [
     {
      "add": "servos[7]",
@@ -770,6 +804,13 @@
      "add": "ear_screws_g",
      "on": "servos[6]",
      "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "long_screws[6]",
+     "on": "back_slice",
+     "from": "+y",
      "by": "screw",
      "with": "hex_key"
     }
@@ -846,8 +887,8 @@
    "note": "Hold the hand straight. Wrap each line three quarters of a turn around its spool, the pair in opposite directions.\nPull both snug and clamp one under each M3 × 6 screw.\nThe wrist should feel firm in the middle, with a little play at the ends of its travel."
   },
   {
-   "title": "Screw on the panels and base",
-   "note": "The flat panel goes over the finger spools. The curved one wraps the wrist's front and right side: slide it on from the right.\nFour M3 × 8 screws each.\nThe base takes four M3 × 12 screws from below.\nThe view shows the panels moved aside. On the arm, all their screws go straight in.\nCheck that no lead or line is trapped, and that every spool still turns.",
+   "title": "Screw on the covers and base",
+   "note": "The wide cover goes over the finger spools. The curved one wraps the wrist's front and right side: slide it on from the right.\nFour M3 × 8 screws each.\nThe base takes four M3 × 12 screws from below.\nCheck that no lead or line is trapped, and that every spool still turns.",
    "moves": [
     {
      "add": "front_guard",
@@ -906,7 +947,7 @@
   },
   {
    "title": "Fix it down and set the travel",
-   "note": "Screw or clamp all four feet to a bench. It can tip over when it's loose.\nNever run it with a panel off. Keep fingers, hair and sleeves clear of the panels, the wrist and the hand while it's powered.\nPLA softens near 55 °C and a stalled servo gets hotter than that. Ease off within a few seconds of a full grip, and stop if a servo is too hot to touch.\nMove one servo at a time, 5 degrees a step, and save the angle where that joint stops.\nExpect about 165 degrees for a finger, 100 for thumb swing, 95 for thumb bend, 85 each way to nod and 60 each way to tilt.\nSwinging the thumb slackens its bend line, so add a third of the swing angle to the bend servo.\nNever send one further: a stalled servo overheats and can snap a line.\nWhen you stop, open the hand and leave the lines slack. Fingers left closed for hours bend the red springs for good."
+   "note": "Screw or clamp all four feet to a bench. It can tip over when it's loose.\nNever run it with a cover off. Keep fingers, hair and sleeves clear of the covers, the wrist and the hand while it's powered.\nPLA softens near 55 °C and a stalled servo gets hotter than that. Ease off within a few seconds of a full grip, and stop if a servo is too hot to touch.\nMove one servo at a time, 5 degrees a step, and save the angle where that joint stops.\nExpect about 165 degrees for a finger, 100 for thumb swing, 95 for thumb bend, 85 each way to nod and 60 each way to tilt.\nSwinging the thumb slackens its bend line, so add a third of the swing angle to the bend servo.\nNever send one further: a stalled servo overheats and can snap a line.\nWhen you stop, open the hand and leave the lines slack. Fingers left closed for hours bend the red springs for good."
   }
  ],
  "bought": {

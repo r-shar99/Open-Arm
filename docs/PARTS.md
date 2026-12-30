@@ -1,6 +1,6 @@
-# Parts for one hand and forearm
+# Parts for one arm
 
-Quantities are for the full hand with the one-piece forearm. "Used" is what the design needs; the count leaves a few spare.
+Quantities are for the full arm with the three-slice forearm. "Used" is what the design needs; the count leaves a few spare.
 
 ## Electronics
 
@@ -17,19 +17,20 @@ Enclosed supplies with open terminals carry mains voltage. Have someone qualifie
 
 | Item | Notes |
 |---|---|
-| PLA or PETG, 1.75 mm | Up to about 1 kg for the whole hand, supports included. |
+| PLA or PETG, 1.75 mm | About 660 g of solid parts, plus supports, so have a second 1 kg spool ready. |
 | TPU 95A, 1.75 mm | About 45 g for five spines and the palm pad, plus 150 mm for the thumb's return cord. Softer TPU won't push back as hard. |
 
 ## Fasteners and hardware
 
 | Item | Count | Used | Where |
 |---|---|---|---|
-| M3 heat-set insert, 4 mm long, for a 4 mm hole | 48 | 46 | Forearm and knuckle plugs |
+| M3 heat-set insert, 4 mm long, for a 4 mm hole | 56 | 53 | 49 in the forearm slices, 4 in the knuckle plugs |
 | M4 heat-set insert, 5 mm long, for a 5.6 mm hole | 4 | 4 | Wrist ring |
 | M3 × 6 button-head screw | 12 | 10 | Clamping the lines on the spools |
 | M3 × 8 button-head screw | 40 | 36 | Servos and covers |
 | M3 × 10 button-head screw | 8 | 6 | Fingers to palm, shared servo ears |
 | M3 × 12 button-head screw | 6 | 4 | Forearm to base |
+| M3 × 30 button-head screw | 8 | 7 | Joining the forearm slices. Their strength hasn't been checked yet. |
 | M3 washer | 32 | 30 | Under the servo screws |
 | M2 × 10 self-tapping screw | 36 | 32 | Spools to servo horns |
 | M4 × 12 countersunk screw | 5 | 4 | Wrist pins |
@@ -41,5 +42,3 @@ Enclosed supplies with open terminals carry mains voltage. Have someone qualifie
 | 4 mm metal bead | 12 | 10 | Anchoring the lines |
 | Superglue, plus a flexible rubber-toughened one | 1 each | | Knots and pins, and the palm pad |
 | Isopropyl alcohol and 220 grit sandpaper | 1 each | | Preparing the pad's faces |
-
-The three-slice forearm also needs seven M3 × 30 screws. Their strength hasn't been checked yet.

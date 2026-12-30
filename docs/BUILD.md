@@ -1,6 +1,6 @@
 # Building the hand
 
-This guide is exported from the hand design, so it describes the **older one-piece forearm**. The three-slice forearm isn't merged into it yet, and the palm still prints standing up.
+This guide is exported from the hand design, with the three-slice forearm fitted. **The forearm isn't ready to print yet:** its strength checks are unfinished. The palm still prints standing up.
 
 See [the parts list](PARTS.md) and [the status notes](../README.md#status) before you start.
 
@@ -42,23 +42,23 @@ Parts: `thumb_base`
 
 Use tree supports and a brim. Pick the supports out of the socket with a knife. Push the steel wire through the wire holes. It must slide freely.
 
-### Print the forearm standing up
+### Print the three forearm slices lying flat
 
-Parts: `forearm`
+Parts: `front_slice`, `middle_slice`, `back_slice`
 
-Tree supports and a wide brim. It is 242 mm tall, near the top of a 256 mm printer. Keep supports out of the three thin veins near the top. The thin branches snap if you pull hard, so cut supports away in small pieces.
+Each lies on its flat cut face, and none is more than about 31 mm tall. They need only small supports. Print them solid. Push the steel wire through every wire hole before you go on.
 
-### Melt 42 inserts into the forearm
+### Melt 49 inserts into the slices
 
-Parts: `forearm`
+Parts: `front_slice`, `middle_slice`, `back_slice`
 
-30 for the servos, 8 for the two panels, 4 underneath. Iron at about 200 to 210 °C, since PLA softens early. Push slowly, stop flush and let each one cool.
+30 for the servos, 8 for the two covers, 4 underneath, and 7 in the flat back of the front slice for the joining screws. Iron at about 200 to 210 °C, since PLA softens early. Push slowly, stop flush and let each one cool.
 
-### Print the two branching panels
+### Print the two covers
 
-Parts: `front_guard`, `wrist_guard`
+Parts: `front_cover`, `wrist_cover`
 
-Standing up, with tree supports on the inside only. Don't open up the close web: it is meant to keep fingertips off the spools. If a strand breaks, glue it back.
+Each stands on a thin edge, about 105 to 109 mm tall, so give it an 8 mm brim. Don't open up the web: it is meant to keep fingertips off the spools. If a strand breaks, glue it back.
 
 ### Print the palm standing up
 
@@ -134,58 +134,62 @@ Use a 150 mm piece of the red TPU filament. Melt a 4 mm ball onto one end with t
 
 Pads face the front. Fix each with one M3 × 10 screw from the back of the palm.
 
-### 13. Hold the ring in the forearm
+### 13. Bolt the three slices together
+
+Lay the front slice face down. Set the middle slice on it, then the back slice. Run six M3 × 30 screws in from the back: four low, one on the left halfway up, and one at the top left. Start them all, then tighten evenly until they are snug. Leave out the seventh, at the top right: the wrist servos slide in past it.
+
+### 14. Hold the ring in the front slice
 
 Press a bronze bushing into each of the two lugs on top, from the inside, until it's flush. Put the ring between them, slot running left to right. Run one M4 × 12 countersunk screw through each lug into the ring. Tighten until the head touches, then back off a quarter turn. The ring must swing freely. Lock the thread only with a drop of superglue.
 
-### 14. Put the six tubes in the palm
+### 15. Put the six tubes in the palm
 
 Fingers: push a PTFE tube up each hole at the wrist until it stops at the plug. Thumb: the same with the two on the thumb side, as far as the bend. Cut each so that 35 mm hangs out below the palm.
 
-### 15. Hang the palm on the wrist
+### 16. Hang the palm on the wrist
 
 Pass the six tubes through the ring's slot, all in one row, and into the six holes on top of the forearm. They stop 7 mm down. The palm's lugs go in front of and behind the ring. Fix them with the other two M4 × 12 screws, the same way. Nod and tilt it by hand. Trim any tube that pushes back.
 
-### 16. Fit the six finger servos
+### 17. Fit the six finger servos
 
 They slide in from the front, side by side, in two rows of three. Feed each plug through first. The outer four go in with their shafts at the lower end, the middle two with theirs at the upper end. Four M3 × 8 screws and washers each. Leads go out through the back and sides, away from the spools.
 
-### 17. Fit the two wrist servos
+### 18. Fit the two wrist servos
 
-They slide in from the right, one above the other, with both shafts at the lower end. Lower one first. Its two bottom holes take M3 × 8 screws and washers. The upper one's lower ears lie on top of the lower one's upper ears. Hold both with the two M3 × 10 screws, then add M3 × 8 at the top.
+They slide in from the right, one above the other, with both shafts at the lower end. Lower one first. Its two bottom holes take M3 × 8 screws and washers. The upper one's lower ears lie on top of the lower one's upper ears. Hold both with the two M3 × 10 screws, then add M3 × 8 at the top. Last, run the seventh M3 × 30 screw in from the back, at the top right.
 
-### 18. Plug the servos into the board
+### 19. Plug the servos into the board
 
 From the front, left to right. Lower row: 0 ring, 4 index, 2 thumb swing. Upper row: 3 little, 1 middle, 5 thumb bend. At the wrist: 6 on top nods it, 7 below tilts it. Power goes to the board's own screw terminal, never through the ESP32 or Arduino. Join their grounds.
 
-### 19. Park the servos
+### 20. Park the servos
 
 Fingers: seen from the front, ring, little and middle close counterclockwise. Index and both thumb servos close clockwise. Send each to the end that leaves a full half turn in its closing direction. Wrist: send both to the middle of their travel. Then switch the power off.
 
-### 20. Fit the spools
+### 21. Fit the spools
 
 All eight are the same. Screw a round horn to the flat back of each with four M2 screws. Push each onto its shaft without turning it, then fit the horn's center screw through the middle.
 
-### 21. Pull the six finger lines through
+### 22. Pull the six finger lines through
 
 Cut six 700 mm lines. Tie a metal bead to one end of each and seal the knot with superglue. Push the steel wire up from the forearm, through the tubes, to the pocket in the open side of the fingertip. Hook the line on and pull it down until the bead seats. The thumb-swing line starts at the pocket beside the thumb's lower groove. Lay it in that groove, then down the hole behind it.
 
-### 22. Wind and clamp the finger lines
+### 23. Wind and clamp the finger lines
 
 Each line drops onto the edge of its own spool: the left edge for ring, little and middle, the right edge for index and both thumb lines. The lower row's lines pass in front of the upper row's spools, and none should touch the wrist servos. Lay one full turn in the groove, in the closing direction. Feed the end in at the rim and out through the middle. Pull until the slack is gone but the finger is still straight. Tighten an M3 × 6 screw onto it and trim to 3 mm.
 
-### 23. String the wrist
+### 24. String the wrist
 
 Cut four 700 mm lines with a bead each. Drop them through the four cups under the palm: front, back, left and right. Each goes down the horn below it. Front, back and left run through a vein and come out on the right side. The right one drops straight down. Servo 6, the upper one, takes front and back. Servo 7 takes left and right.
 
-### 24. Clamp the wrist lines
+### 25. Clamp the wrist lines
 
 Hold the hand straight. Wrap each line three quarters of a turn around its spool, the pair in opposite directions. Pull both snug and clamp one under each M3 × 6 screw. The wrist should feel firm in the middle, with a little play at the ends of its travel.
 
-### 25. Screw on the panels and base
+### 26. Screw on the covers and base
 
-The flat panel goes over the finger spools. The curved one wraps the wrist's front and right side: slide it on from the right. Four M3 × 8 screws each. The base takes four M3 × 12 screws from below. The view shows the panels moved aside. On the arm, all their screws go straight in. Check that no lead or line is trapped, and that every spool still turns.
+The wide cover goes over the finger spools. The curved one wraps the wrist's front and right side: slide it on from the right. Four M3 × 8 screws each. The base takes four M3 × 12 screws from below. Check that no lead or line is trapped, and that every spool still turns.
 
-### 26. Fix it down and set the travel
+### 27. Fix it down and set the travel
 
-Screw or clamp all four feet to a bench. It can tip over when it's loose. Never run it with a panel off. Keep fingers, hair and sleeves clear of the panels, the wrist and the hand while it's powered. PLA softens near 55 °C and a stalled servo gets hotter than that. Ease off within a few seconds of a full grip, and stop if a servo is too hot to touch. Move one servo at a time, 5 degrees a step, and save the angle where that joint stops. Expect about 165 degrees for a finger, 100 for thumb swing, 95 for thumb bend, 85 each way to nod and 60 each way to tilt. Swinging the thumb slackens its bend line, so add a third of the swing angle to the bend servo. Never send one further: a stalled servo overheats and can snap a line. When you stop, open the hand and leave the lines slack. Fingers left closed for hours bend the red springs for good.
+Screw or clamp all four feet to a bench. It can tip over when it's loose. Never run it with a cover off. Keep fingers, hair and sleeves clear of the covers, the wrist and the hand while it's powered. PLA softens near 55 °C and a stalled servo gets hotter than that. Ease off within a few seconds of a full grip, and stop if a servo is too hot to touch. Move one servo at a time, 5 degrees a step, and save the angle where that joint stops. Expect about 165 degrees for a finger, 100 for thumb swing, 95 for thumb bend, 85 each way to nod and 60 each way to tilt. Swinging the thumb slackens its bend line, so add a third of the swing angle to the bend servo. Never send one further: a stalled servo overheats and can snap a line. When you stop, open the hand and leave the lines slack. Fingers left closed for hours bend the red springs for good.

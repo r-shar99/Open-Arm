@@ -12,7 +12,7 @@ The aim is an arm that anyone with a 3D printer and a few electronic parts can m
 
 - **Fingers:** rigid printed bones slide onto one flexible TPU spine. The spine is printed bent back, so it springs the finger open again.
 - **Tendons:** one braided line closes each finger. Six servos in the forearm drive the fingers and thumb, and two more nod and tilt the wrist.
-- **Frame:** the palm, base and original forearm were shaped by topology optimisation, then smoothed.
+- **Frame:** the palm, base and forearm were shaped by topology optimisation, then smoothed. The forearm is three slices that print lying flat and bolt together.
 
 ## Status
 
@@ -22,8 +22,7 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 |---|---|
 | Fingers, thumb, wrist ring | Designed, with print plates ready |
 | Palm | Designed. About 2.0× strength at full grip in simulation, but a badly bonded print could fall to about 0.9×, so start with light grips. It needs a lot of support; a version split into flatter parts is being worked on. |
-| Forearm, one piece | Used in the full hand design. About 2.3× with every finger servo stalled in simulation. It is 242 mm tall and needs heavy supports, so it is being replaced. |
-| Forearm, three slices | The chosen replacement. **Not ready to print:** its seven joining screws haven't been strength-checked, and it isn't merged into the full hand. The rough 2.2× estimate treats the slices as one solid piece. |
+| Forearm, in three slices | Fitted in the full arm design with both covers, and nothing touched when each joint was moved through its range one at a time. **Not ready to print:** strength checks are unfinished. The front slice is an estimated pass, at about 2.2× with all six finger servos stalled. The middle slice is still being tested, and the back slice and the seven joining screws have no result yet. |
 | Control software | Not started |
 
 ![The three-slice forearm](docs/images/forearm-three-slice.png)
@@ -32,8 +31,7 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 
 | Folder | Contents |
 |---|---|
-| [`hardware/hand`](hardware/hand) | The full hand: editable source and STL files |
-| [`hardware/forearm-three-slice`](hardware/forearm-three-slice) | The new forearm and its two covers |
+| [`hardware/hand`](hardware/hand) | The full arm, from base to fingertips: editable source and STL files |
 | [`hardware/finger-trial`](hardware/finger-trial) | A single finger on a bench block, for testing the spring |
 | [`print-plates`](print-plates) | 3MF plates with print settings, for Bambu Studio and similar slicers |
 | [`docs`](docs) | [Build guide](docs/BUILD.md), [parts list](docs/PARTS.md) and images |

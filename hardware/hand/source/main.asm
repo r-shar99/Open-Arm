@@ -1,10 +1,15 @@
 partdown 3
 assembly "Tendon robot hand" {
   use base = part("base.part")
-  use forearm = part("forearm.part")
+  // The forearm is three slices that print lying flat and bolt together. The middle one holds the servos.
+  use forearm = part("middle_slice.part")
+  use front_slice = part("front_slice.part")
+  use back_slice = part("back_slice.part")
+  // Seven long M3 screws go in from the back, through the middle slice, into the front one.
+  use long_screws = part("screw.part", copies: 7, length: 30 mm)
   use wrist_ring = part("wrist_ring.part")
-  use front_guard = part("front_guard.part")
-  use wrist_guard = part("wrist_guard.part")
+  use front_guard = part("front_cover.part")
+  use wrist_guard = part("wrist_cover.part")
   // 0 to 5 pull ring, middle, thumb swing, little, index and thumb bend, and face the front. 6 nods the wrist and 7 tilts it, and they face the right.
   use servos = part("servo.part", copies: 8)
   // All eight spools are the same. low_spools sit on servos 0 to 2, and high_spools on 3 to 5.
@@ -47,6 +52,15 @@ assembly "Tendon robot hand" {
   use thumb_axle_nut = part("axle_nut.part")
 
   joint forearm_on = fixed(base.seat, forearm.origin_mark, same_way: true)
+  joint front_slice_on = fixed(forearm.origin_mark, front_slice.origin_mark, same_way: true)
+  joint back_slice_on = fixed(forearm.origin_mark, back_slice.origin_mark, same_way: true)
+  joint long_screw_0_in = fixed(back_slice.bolt_0, long_screws[0].seat, same_way: true)
+  joint long_screw_1_in = fixed(back_slice.bolt_1, long_screws[1].seat, same_way: true)
+  joint long_screw_2_in = fixed(back_slice.bolt_2, long_screws[2].seat, same_way: true)
+  joint long_screw_3_in = fixed(back_slice.bolt_3, long_screws[3].seat, same_way: true)
+  joint long_screw_4_in = fixed(back_slice.bolt_4, long_screws[4].seat, same_way: true)
+  joint long_screw_5_in = fixed(back_slice.bolt_5, long_screws[5].seat, same_way: true)
+  joint long_screw_6_in = fixed(back_slice.bolt_6, long_screws[6].seat, same_way: true)
   joint servo_a_in = fixed(forearm.servo_a, servos[0].seat, same_way: true)
   joint servo_b_in = fixed(forearm.servo_b, servos[1].seat, same_way: true)
   joint servo_c_in = fixed(forearm.servo_c, servos[2].seat, same_way: true)
@@ -63,15 +77,15 @@ assembly "Tendon robot hand" {
   joint bend_spool = revolute(servos[5].shaft, high_spools[2].seat, same_way: true, limit: -180..0 deg, at: 0 deg)
   joint nod_spool = revolute(servos[6].shaft, wrist_spools[0].seat, same_way: true, limit: -90..90 deg, at: 0 deg)
   joint tilt_spool = revolute(servos[7].shaft, wrist_spools[1].seat, same_way: true, limit: -65..65 deg, at: 0 deg)
-  joint front_guard_on = fixed(forearm.origin_mark, front_guard.origin_mark, same_way: true, offset_a: place(origin: [0, -91 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
-  joint wrist_guard_on = fixed(forearm.origin_mark, wrist_guard.origin_mark, same_way: true, offset_a: place(origin: [0, 93 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint front_guard_on = fixed(forearm.origin_mark, front_guard.origin_mark, same_way: true)
+  joint wrist_guard_on = fixed(forearm.origin_mark, wrist_guard.origin_mark, same_way: true)
   // The wrist. It nods about the two side pins, then tilts about the front and back ones.
-  joint nod = revolute(forearm.nod_axis, wrist_ring.nod_axis, same_way: true, limit: -40..40 deg, at: 0 deg)
+  joint nod = revolute(front_slice.nod_axis, wrist_ring.nod_axis, same_way: true, limit: -40..40 deg, at: 0 deg)
   joint tilt = revolute(wrist_ring.tilt_axis, palm.tilt_axis, same_way: true, limit: -20..20 deg, at: 0 deg)
-  joint bushing_a_in = fixed(forearm.bush_right, bushings[0].seat, same_way: true)
-  joint bushing_b_in = fixed(forearm.bush_left, bushings[1].seat, same_way: true)
-  joint wrist_pin_a_in = fixed(forearm.pin_right, wrist_pins[0].seat, same_way: true)
-  joint wrist_pin_b_in = fixed(forearm.pin_left, wrist_pins[1].seat, same_way: true)
+  joint bushing_a_in = fixed(front_slice.bush_right, bushings[0].seat, same_way: true)
+  joint bushing_b_in = fixed(front_slice.bush_left, bushings[1].seat, same_way: true)
+  joint wrist_pin_a_in = fixed(front_slice.pin_right, wrist_pins[0].seat, same_way: true)
+  joint wrist_pin_b_in = fixed(front_slice.pin_left, wrist_pins[1].seat, same_way: true)
   joint wrist_pin_c_in = fixed(palm.pin_front, palm_pins[0].seat, same_way: true)
   joint wrist_pin_d_in = fixed(palm.pin_back, palm_pins[1].seat, same_way: true)
   joint index_in = fixed(palm.index_seat, index.plug.seat, same_way: true)

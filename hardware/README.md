@@ -7,7 +7,7 @@
 - `source/*.tab` hold the interactive build guide and motion demo.
 - `stl/*.stl` are binary STL files in millimetres. Most are in their assembled position, so rotate them before you print. The [print plates](../print-plates) already have parts turned the right way.
 
-## Hand: what to print
+## Full arm: what to print
 
 | STL | Count | Material | How it prints |
 |---|---|---|---|
@@ -18,8 +18,8 @@
 | `knuckle` | 4 | PLA or PETG | 40 % gyroid infill |
 | `thumb_base`, `wrist_ring`, `palm` | 1 each | PLA or PETG | Tree supports and a brim |
 | `spool` | 8 | PLA or PETG | No supports |
-| `forearm` | 1 | PLA or PETG | The older one-piece forearm, standing up with tree supports |
-| `front_guard`, `wrist_guard` | 1 each | PLA or PETG | Covers for the one-piece forearm |
+| `front_slice`, `middle_slice`, `back_slice` | 1 each | PLA or PETG | The forearm, **not ready to print yet**. Lying flat, solid, small supports |
+| `front_cover`, `wrist_cover` | 1 each | PLA or PETG | Standing on a thin edge, with an 8 mm brim |
 | `base` | 1 | PLA or PETG | 60 % gyroid infill, no supports |
 | `spine_index` | 2 | TPU 95A | Index and ring. On its side, solid, no supports |
 | `spine_middle`, `spine_little`, `spine_thumb` | 1 each | TPU 95A | The same |
@@ -27,11 +27,13 @@
 
 The other `spine_*` files (`spine_21` to `spine_38`, `spine_root` and `spine_tip_*`) are sections of the same spines, used only to animate the model. Don't print them.
 
-## Three-slice forearm
+## Forearm
 
-**Not ready to print:** the joining screws haven't been strength-checked.
+**Not ready to print:** the strength checks are unfinished. See [the status table](../README.md#status).
 
-`front_slice` and `middle_slice` print lying on their flat backs, and `back_slice` on its flat front. The tallest is 31 mm. `front_cover` and `wrist_cover` print standing on a thin edge, so use an 8 mm brim. Their openings are kept small to keep fingertips off the turning spools, so don't enlarge them.
+`front_slice` and `middle_slice` print lying on their flat backs, and `back_slice` on its flat front. The tallest is 31 mm. No print plate includes the forearm, its covers or the base yet.
+
+The openings in the two covers are kept small to keep fingertips off the turning spools, so don't enlarge them.
 
 ## Finger trial
 
