@@ -54,4 +54,7 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 
 ## License
 
-No license has been chosen yet, so the usual copyright rules apply for now. The plan is to open source the platform once it's complete.
+- **Hardware designs and docs:** [CERN-OHL-S v2](LICENSES/CERN-OHL-S-2.0.txt). You can make, change and sell the arm, but if you distribute a changed version, you must share its design files under the same license.
+- **Code:** [Apache 2.0](LICENSES/Apache-2.0.txt). There's none in the repository yet.
+
+[LICENSE.md](LICENSE.md) says exactly what each one covers.
