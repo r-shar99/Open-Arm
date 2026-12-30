@@ -1,0 +1,58 @@
+{
+ "title": "Finger bone",
+ "format": "5.162",
+ "target": 2,
+ "body": "index.proximal",
+ "inputs": [
+  "low_spools[0].r = 9.5 mm"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=df65tnb70034740;axis=z;parts=0zr38,5,0 1z044,2,1 2igei,1,0 3tqyo,4,0 4h9r5,8,0 6ohqt,1,0 6udwg,3,0 743im,1,0 8bomd,1,0 8mkns,1,0 9jfrm,1,0 bhrx8,2,0 cahis,3,0 caxpm,1,0 czyni,46,0 eweto,1,0 fkw2h,1,0 g3q6m,1,0 gvpk5,4,1 i51pu,1,0 ikgly,1,0 j90li,2,0 jhzzr,1,0 jn72n,2,1 lk4eo,1,0 lppa0,2,0 lwoyr,1,0 m2etr,1,0 mpvj2,1,0 ojxsz,1,0 p00gz,14,2 q47zx,1,0 qls5a,14,1 r893s,1,0 rf79r,1,0 svprk,1,0 tbywq,1,0 u0mdy,1,0 u63yu,1,0 unoh7,1,0 xwdri,1,0 zk1h7,8,0 zldjx,1,0;1z044:contact=-8.393,8.5,-6.6,7.682 -8.5,10.453,-8.5,4.1 -3.8,38.45,1.5,33.5;gvpk5:contact=-8.393,8.5,-8,8 -8.5,10.453,-8.5,8.5 -3.8,38.45,-3.8,-3.8;jn72n:contact=-8.393,8.5,-8.279,8.5 -8.5,10.453,-8.5,10.428 -3.8,38.45,38.45,38.45;p00gz:contact=-8.393,8.5,-6.6,-6.6,3,3 -8.5,10.453,1.45,1.51,3.69,3.75 -3.8,38.45,-3.8,32.351,2.59,38.45;qls5a:contact=-8.393,8.5,-2,2 -8.5,10.453,-6.191,-2.209 -3.8,38.45,4.6,30.6;p00gz:material=TPU 95A;1z044:material=TPU 95A;low_spools[0].r %3D 9.5 mm @ low_spools[0].r:mm1:9.5 @ low_spools[0].r %3D 9.5=true;1z044:layout=1020,20,-19.5,-3.8,17.5,16.9,19,42.3;qls5a:layout=996,52.3,-18.9,-14.1,31.4,16.9,19,42.3;#=n46ixh",
+  "touches": "0=0.84;0:p00gz=0.43;0:1z044=0.64;1=0.99;1:1z044=0.99;1:qls5a=0.53;2=0.99;2:1z044=0.99;2:qls5a=0.53",
+  "strength": "formed=",
+  "answer": "source=df65tnb70034740;axis=z;solid=1514672671;strength=3170517519;up=[0,0,1];asked=4133015857;seconds=33",
+  "edges": "1mgo4rs=z -3.8~7 -3.8~38.45 near min0:1.5 max1:6.08|bone flat [0,0,-1] from [1.52,0.9,1.5] to [8.5,4.3,1.5] 0t7z-ahhc-81-rb3y|bone flat [0,-0.44,-0.9] from [-8.37,-8.5,1.5] to [8.5,0.9,6.08] 0t7z-lpm3-97;10ieb82-=x 0~0 -7.7~2.15 near max:2.15 min:-7.7,y 2.6~2.6 -6.35~0.9 near max:0.9 max:0.9,z 35~35 20.9~33.5 near max:33.5 max:33.5;10ieb82+=x 0~0 -7.7~2.15 near max:2.15 min:-7.7,y 2.6~2.6 -6.35~0.9 near max:0.9 max:0.9,z 35~35 20.9~33.5 near max:33.5 max:33.5"
+ },
+ "partBox": [
+  [-8.39,-8.5,-3.8],
+  [8.5,10.45,38.45]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "loadDuration": "60 s",
+ "clamps": [
+  {
+   "name": "Lower joint",
+   "faces": [
+    "bone flat [0,1,0] from [-8.37,0.9,1.5] to [1.52,0.9,13.86] 0t7z-78jt-95-bvj4-3xk7",
+    "bone flat [0,-1,0] from [-0.4,4.3,-3.8] to [8.5,4.3,38.45] 0t7z-u0ro-40-o8b4-sa7d"
+   ],
+   "between": {
+    "z": ["-3.8 mm","7 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Spring's push",
+   "faces": [
+    "bone flat [0,1,0] from [-8.39,0.9,21.14] to [1.52,0.9,33.5] 0t7z-m88w-95-0b1e-lvl8",
+    "bone hole [0,0,1] from [-2.15,-6.35,20.89] to [2.15,-2.05,32.12] 0t7z-bt4j-279-cmey"
+   ],
+   "through": [0,"2.6 mm","35 mm"],
+   "force": [0,0,"-110 N"],
+   "supports": false
+  },
+  {
+   "name": "Grip",
+   "faces": [
+    "bone flat [0,1,0] from [-8.39,0.9,21.14] to [1.52,0.9,33.5] 0t7z-m88w-95-0b1e-lvl8",
+    "bone hole [0,0,1] from [-2.15,-6.35,20.89] to [2.15,-2.05,32.12] 0t7z-bt4j-279-cmey"
+   ],
+   "through": [0,"2.6 mm","35 mm"],
+   "force": [0,"10 N",0],
+   "supports": false
+  }
+ ]
+}

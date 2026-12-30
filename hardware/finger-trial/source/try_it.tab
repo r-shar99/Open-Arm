@@ -1,0 +1,321 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Assumes 30 MPa TPU and 1 N of drag on the line",
+ "place": "workbench",
+ "scaleProp": false,
+ "let": {
+  "E": "30 MPa",
+  "drag": "1 N",
+  "arm": "6.8 mm * (2 + 2 + 1.4)",
+  "bent": "spine.back",
+  "k1": "E * spine.width * spring_1.t ^ 3 / 12 / 10 mm",
+  "k3": "E * spine.width * spring_3.t ^ 3 / 12 / 10 mm",
+  "K": "k1 * 8 + k3 * 1.96"
+ },
+ "design": {
+  "fixed": true
+ },
+ "joints": {
+  "curl": {
+   "spring": "K / 1 rad",
+   "rest": "-bent / 2",
+   "damping": "0.02 N\u00b7m\u00b7s/rad",
+   "friction": "drag * arm",
+   "sound": "plain"
+  },
+  "curl_1b": {
+   "friction": "0.00001 N\u00b7m"
+  },
+  "curl_2a": {
+   "friction": "0.00001 N\u00b7m"
+  },
+  "curl_2b": {
+   "friction": "0.00001 N\u00b7m"
+  },
+  "curl_3a": {
+   "friction": "0.00001 N\u00b7m"
+  },
+  "curl_3b": {
+   "friction": "0.00001 N\u00b7m"
+  }
+ },
+ "props": {
+  "ring": {
+   "mass": "40 g",
+   "at": [
+    "1.6 mm",
+    "66 mm",
+    "2 mm"
+   ],
+   "material": "Brass",
+   "shapes": [
+    {
+     "tube": [
+      [
+       "11 mm",
+       0,
+       0
+      ],
+      [
+       "7.8 mm",
+       "7.8 mm",
+       0
+      ],
+      [
+       0,
+       "11 mm",
+       0
+      ],
+      [
+       "-7.8 mm",
+       "7.8 mm",
+       0
+      ],
+      [
+       "-11 mm",
+       0,
+       0
+      ],
+      [
+       "-7.8 mm",
+       "-7.8 mm",
+       0
+      ],
+      [
+       0,
+       "-11 mm",
+       0
+      ],
+      [
+       "7.8 mm",
+       "-7.8 mm",
+       0
+      ],
+      [
+       "11 mm",
+       0,
+       0
+      ]
+     ],
+     "d": "3 mm",
+     "color": "#d9a441"
+    }
+   ]
+  },
+  "screwdriver": {
+   "model": "screwdriver",
+   "at": [
+    "-120 mm",
+    "40 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "80 deg"
+   ]
+  }
+ },
+ "ropes": [
+  {
+   "path": [
+    [
+     "tube_3",
+     0,
+     0,
+     "11 mm"
+    ],
+    [
+     "tube_3",
+     0,
+     0,
+     0
+    ],
+    [
+     "tube_2",
+     0,
+     0,
+     "13 mm"
+    ],
+    [
+     "tube_2",
+     0,
+     0,
+     0
+    ],
+    [
+     "tube_1",
+     0,
+     0,
+     "26 mm"
+    ],
+    [
+     "tube_1",
+     0,
+     0,
+     0
+    ],
+    [
+     "1.6 mm",
+     "-4.2 mm",
+     "55 mm"
+    ],
+    [
+     "1.6 mm",
+     "-4.2 mm",
+     "34 mm"
+    ],
+    [
+     "1.6 mm",
+     "4 mm",
+     "20 mm"
+    ],
+    [
+     "1.6 mm",
+     "18 mm",
+     "16 mm"
+    ],
+    [
+     "1.6 mm",
+     "38 mm",
+     "16 mm"
+    ],
+    [
+     "ring",
+     0,
+     "-11 mm",
+     0
+    ]
+   ],
+   "color": "#f2c200",
+   "d": "0.9 mm"
+  }
+ ],
+ "grips": {
+  "ring": {
+   "kind": "pinch",
+   "at": [
+    0,
+    "11 mm",
+    0
+   ],
+   "from": [
+    0,
+    1,
+    0.5
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "58 deg",
+   "11 deg"
+  ],
+  "at": [
+   "18 mm",
+   "8 mm",
+   "72 mm"
+  ],
+  "span": "335 mm"
+ },
+ "scenes": [
+  {
+   "title": "Snap back",
+   "duration": "4.5 s",
+   "expect": [
+    "joint of curl under 1 deg",
+    "travel of ring under 6 mm"
+   ],
+   "inputs": [
+    "20 deg <= spine.back",
+    "1.8 mm <= spring_1.t <= 2.4 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2.2 s",
+     "ramp": "1.5 s",
+     "push": "ring",
+     "force": [
+      0,
+      "12 N",
+      "0.4 N"
+     ],
+     "button": "Pull the line"
+    }
+   ]
+  },
+  {
+   "title": "Straight or curved",
+   "duration": "4.5 s",
+   "expect": [
+    "joint of curl over 3 deg"
+   ],
+   "inputs": [
+    "1.8 mm <= spring_1.t <= 2.4 mm"
+   ],
+   "let": {
+    "bent": "b",
+    "drag": "d"
+   },
+   "sliders": [
+    {
+     "name": "Printed bend-back",
+     "id": "b",
+     "range": [
+      0,
+      "30 deg"
+     ],
+     "value": 0,
+     "step": "5 deg",
+     "shownAs": "angle (deg)",
+     "on": "spine"
+    },
+    {
+     "name": "Line drag",
+     "id": "d",
+     "range": [
+      0,
+      "3 N"
+     ],
+     "value": "1 N",
+     "step": "0.5 N",
+     "shownAs": "force (N)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Opening pull left when straight",
+     "text": "{K * bent / 2 / 1 rad / arm as force}"
+    },
+    {
+     "name": "Fingertip droop",
+     "tilt": "tip"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2.2 s",
+     "ramp": "1.5 s",
+     "push": "ring",
+     "force": [
+      0,
+      "12 N",
+      "0.4 N"
+     ],
+     "button": "Pull the line"
+    }
+   ]
+  }
+ ]
+}

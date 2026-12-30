@@ -1,0 +1,19 @@
+partdown 3
+part "Base" {
+  material "PLA"
+  color "#e9e2d2"
+  made by print(walls: 4, infill: 60, supports: false)
+  or made by print(walls: 4, infill: 60, supports: false), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // The foot. Loads: the hand pushed 30 N sideways and forward at 340 mm, its weight with 1 kg, and a twist. It must be fixed to a bench by its four 5.5 mm holes.
+  // why: this shape was grown by topology optimisation for its loads, so its sizes can't be edited here. Sockets, holes and wire tubes were cut to size afterwards.
+  bone = import("base.stl")
+
+  frame seat = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [-37 mm, 0 mm, 4.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_b = place(origin: [37 mm, 0 mm, 4.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_c = place(origin: [-33 mm, 33 mm, 4.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_d = place(origin: [33 mm, 33 mm, 4.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

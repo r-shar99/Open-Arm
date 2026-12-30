@@ -1,0 +1,35 @@
+partdown 3
+part "Fingertip" {
+  material "PETG"
+  color "#e9e2d2"
+  // why: it lies on its closed side, so the slots need no supports.
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The last bone, rounded like a real fingertip.
+  sketch low on xy(-3.45 mm) { outline = rect(16 mm, 17.70 mm, center: [0, 0.350 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  sketch mid on xy(6 mm) { outline = rect(16 mm, 17.60 mm, center: [0, 0.300 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  sketch high on xy(15 mm) { outline = rect(16 mm, 16.70 mm, center: [0, -0.150 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  sketch crown on xy(22 mm) { outline = rect(14.2 mm, 13.80 mm, center: [0, -0.700 mm], corner: [3.5 mm, 3.5 mm, 5.5 mm, 5.5 mm]) }
+  body = loft([low, mid, high, crown], to: [0, -1 mm, 26.4 mm], arrive: [0, 0, 1])
+
+  sketch ends_side on yz { low_end = polygon([[4.3 mm, -20 mm], [4.3 mm, 1.5 mm], [0.9 mm, 1.5 mm], [-20 mm, 1.5 mm + 20.9 mm * tan(26 deg)], [-20 mm, -20 mm]]) }
+  ends = cut(ends_side)
+
+  // The slot for the end of the spine, and the gap for its pad's web. The pocket above takes the wire's knot or bead.
+  sketch slot_side on yz(10 mm) {
+    strap = rect(3.4 mm, 34.3 mm, center: [2.6 mm, -2.85 mm])
+    web = rect(30 mm, 5.90 mm, center: [-12.4 mm, 10.25 mm])
+    knot = rect(4.8 mm, 5 mm, center: [-4.2 mm, 19.5 mm], corner: 1 mm)
+    outline = strap + web + knot
+  }
+  slot = cut(slot_side, depth: 13.6 mm)
+  sketch tube_plan on xy(15.6 mm) { tube = circle(d: 4.3 mm, center: [1.6 mm, -4.2 mm]) }
+  tube_hole = cut(tube_plan, depth: 30 mm)
+  sketch wire_plan on xy(18 mm) { wire = circle(d: 2 mm, center: [1.6 mm, -4.2 mm]) }
+  wire_hole = cut(wire_plan, depth: 4 mm)
+
+  frame seat = place(origin: [0, 2.6 mm, 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tube_seat = place(origin: [1.6 mm, -4.2 mm, 4.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-8 mm, 0, 11 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

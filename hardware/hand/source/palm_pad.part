@@ -1,0 +1,13 @@
+partdown 3
+part "Palm pad" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#c4122f"
+  // why: its flat back lies on the bed and nothing overhangs, so it needs no supports and the glued face comes out smooth.
+  made by print(walls: 3, infill: 100, layer: 0.12 mm, supports: false)
+
+  // The flesh of the palm: thicker toward the thumb and the little finger, with two creases and fine ridges.
+  // why: its flat back is glued down inside a low lip on the palm. The lip takes the sideways pull of a grip and hides the edge, so nothing can start to peel it.
+  flesh = import("palm_pad.stl")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

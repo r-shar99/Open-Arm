@@ -1,0 +1,22 @@
+partdown 3
+part "Back slice" {
+  material "PLA"
+  color "#e4dbc8"
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // The rounded back of the arm: two rails, three hoops, and one diagonal that carries a wrist wire. It prints lying on its flat front.
+  bone = import("back_slice.stl")
+
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The seven long screws go in from the back.
+  frame bolt_0 = place(origin: [-36.4 mm, 28.0 mm, 56.6 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_1 = place(origin: [36.4 mm, 28.0 mm, 56.6 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_2 = place(origin: [-36.4 mm, 27.0 mm, 107.8 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_3 = place(origin: [36.4 mm, 27.0 mm, 107.8 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_4 = place(origin: [-25.0 mm, 27.6 mm, 164.6 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_5 = place(origin: [-17.0 mm, 26.2 mm, 213.6 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_6 = place(origin: [17.0 mm, 26.2 mm, 213.6 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 22.85 mm, 60 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

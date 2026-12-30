@@ -1,0 +1,14 @@
+partdown 3
+part "Front slice" {
+  material "PLA"
+  color "#ece5d6"
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // The front of the arm, with the wire guides and the wrist's lugs. Its sides follow one smooth taper from elbow to wrist. It prints lying on its flat back.
+  bone = import("front_slice.stl")
+
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 2.15 mm, 60 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

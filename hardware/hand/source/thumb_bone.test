@@ -1,0 +1,52 @@
+{
+ "title": "Thumb bone (edited)",
+ "format": "5.163",
+ "target": 2,
+ "body": "thumb.base",
+ "inputs": [
+  "low_spools[0].r = 9.5 mm"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d18sc08w2245621333;axis=z;parts=0zr38,5,1 1z044,2,0 2igei,1,0 3tqyo,4,0 4h9r5,8,0 6ohqt,1,0 6udwg,3,0 743im,1,0 8bomd,1,0 8mkns,1,0 9jfrm,1,0 bhrx8,2,0 cahis,3,0 caxpm,1,0 czyni,46,0 fkw2h,1,0 g3q6m,1,0 gvpk5,4,0 i51pu,1,0 ikgly,1,1 j90li,2,0 jhzzr,2,0 jn72n,2,0 lk4eo,1,0 lppa0,2,0 lwoyr,1,0 m2etr,1,0 mpvj2,1,1 ojxsz,1,0 p00gz,14,1 q47zx,1,0 qls5a,14,0 r893s,1,0 rf79r,1,1 svprk,1,1 tbywq,1,0 u0mdy,1,0 u63yu,1,1 unoh7,1,0 xwdri,1,0 zk1h7,8,0 zldjx,1,1;0zr38:contact=-15.9,48,30.4,44.9 -13.4,10.9,-7.3,4.8 -6.2,29.4,16.1,28.4;ikgly:contact=-15.9,48,33.3,48 -13.4,10.9,-11.5,10.9 -6.2,29.4,19.6,29.4;mpvj2:contact=-15.9,48,-15.9,48 -13.4,10.9,-13.4,10.9 -6.2,29.4,-6.2,1.8;p00gz:contact=-15.9,48,33.9,48 -13.4,10.9,-2.7,7.5 -6.2,29.4,22.2,29.4;rf79r:contact=-15.9,48,-3.8,3.8 -13.4,10.9,-3.8,3.8 -6.2,29.4,-6.2,20.6;svprk:contact=-15.9,48,-15.9,42.2 -13.4,10.9,-13.4,10.9 -6.2,29.4,-6.2,29.4;u63yu:contact=-15.9,48,-15.9,-5.2 -13.4,10.9,-13.4,1.7 -6.2,29.4,-6.2,29.4;zldjx:contact=-15.9,48,37,48 -13.4,10.9,-11.9,10.9 -6.2,29.4,27.1,29.4;svprk:material=PLA;rf79r:material=304 stainless;low_spools[0].r %3D 9.5 mm @ low_spools[0].r:mm1:9.5 @ low_spools[0].r %3D 9.5=true;0zr38:layout=391,37.4,-31.5,-24.5,26.6,63.9,24.3,35.6;#=v556to",
+  "touches": "0=1;0:svprk=1;0:rf79r=1;1=0.91;1:0zr38=0.91",
+  "strength": "formed=",
+  "answer": "source=d18sc08w2245621333;axis=z;solid=3060231765;strength=188828015;up=[-0.527,-0.454,0.718];asked=241456751;seconds=187",
+  "edges": "mzh23h=none;1qai7in=x 76.7~76.7 27.68~43.69 near max:43.69 max:43.69,y 19.71~19.71 -7.09~4.39 near max:4.39 max:4.39,z 76.42~76.42 16.61~27.5 near max:27.5 max:27.5"
+ },
+ "partBox": [
+  [-15.94,-13.4,-6.19],
+  [47.97,10.93,29.42]
+ ],
+ "partUp": [-0.527,-0.454,0.718],
+ "down": [0,0,0],
+ "loadDuration": "60 s",
+ "clamps": [
+  {
+   "name": "Axle",
+   "faces": [
+    "bone freeform [0,-0.01,-0.02] from [-15.94,-13.4,-6.19] to [47.97,10.93,29.42] 0t7z-dzbm-202-986k-682r"
+   ],
+   "between": {
+    "x": ["-2.45 mm","2.45 mm"],
+    "y": ["-2.45 mm","2.45 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Line and pinch",
+   "faces": [
+    "bone flat [0.18,0.8,-0.56] from [28.91,-7.09,19.9] to [42.7,0.64,27.5] 0t7z-vxs8-31-ek1b-pr7k",
+    "bone flat [-0.18,-0.8,0.56] from [30.74,-2.75,16.85] to [43.69,4.39,23.89] 0t7z-m3x4-31-guf1",
+    "bone flat [0.57,0.38,0.73] from [27.68,-6.45,16.61] to [41.18,2.75,24.38] 0t7z-ldm2-31-ifya-9qfx"
+   ],
+   "through": ["76.7 mm","19.71 mm","76.42 mm"],
+   "force": ["-74.5212274 N","-32.0629146 N","-114.098888 N"]
+  }
+ ],
+ "original": {
+  "mark": 906645509,
+  "setup": "{\"title\":\"Thumb bone\",\"target\":2,\"partBox\":[[-15.94,-13.4,-6.19],[47.97,10.93,29.42]],\"partUp\":[-0.527,-0.454,0.718],\"down\":[0,0,0],\"clamps\":[{\"name\":\"Axle\",\"faces\":[\"bone freeform [0,-0.01,-0.02] from [-15.94,-13.4,-6.19] to [47.97,10.93,29.42] 0t7z-dzbm-202-986k-682r\"],\"between\":{\"x\":[-2.45,2.45],\"y\":[-2.45,2.45]}}],\"forces\":[{\"name\":\"Line and pinch\",\"faces\":[\"bone flat [0.18,0.8,-0.56] from [28.91,-7.09,19.9] to [42.7,0.64,27.5] 0t7z-vxs8-31-ek1b-pr7k\",\"bone flat [-0.18,-0.8,0.56] from [30.74,-2.75,16.85] to [43.69,4.39,23.89] 0t7z-m3x4-31-guf1\",\"bone flat [0.57,0.38,0.73] from [27.68,-6.45,16.61] to [41.18,2.75,24.38] 0t7z-ldm2-31-ifya-9qfx\"],\"through\":[76.7,19.71,76.42],\"newtons\":[-59.5,-25.6,-91.1]}],\"madeFor\":{\"loads\":\"source=d18sc08w2245621333;axis=z;parts=0zr38,5,1 1z044,2,0 2igei,1,0 3tqyo,4,0 4h9r5,8,0 6ohqt,1,0 6udwg,3,0 743im,1,0 8bomd,1,0 8mkns,1,0 9jfrm,1,0 bhrx8,2,0 cahis,3,0 caxpm,1,0 czyni,46,0 fkw2h,1,0 g3q6m,1,0 gvpk5,4,0 i51pu,1,0 ikgly,1,1 j90li,2,0 jhzzr,2,0 jn72n,2,0 lk4eo,1,0 lppa0,2,0 lwoyr,1,0 m2etr,1,0 mpvj2,1,1 ojxsz,1,0 p00gz,14,1 q47zx,1,0 qls5a,14,0 r893s,1,0 rf79r,1,1 svprk,1,1 tbywq,1,0 u0mdy,1,0 u63yu,1,1 unoh7,1,0 xwdri,1,0 zk1h7,8,0 zldjx,1,1;0zr38:contact=-15.9,48,30.4,44.9 -13.4,10.9,-7.3,4.8 -6.2,29.4,16.1,28.4;ikgly:contact=-15.9,48,33.3,48 -13.4,10.9,-11.5,10.9 -6.2,29.4,19.6,29.4;mpvj2:contact=-15.9,48,-15.9,48 -13.4,10.9,-13.4,10.9 -6.2,29.4,-6.2,1.8;p00gz:contact=-15.9,48,33.9,48 -13.4,10.9,-2.7,7.5 -6.2,29.4,22.2,29.4;rf79r:contact=-15.9,48,-3.8,3.8 -13.4,10.9,-3.8,3.8 -6.2,29.4,-6.2,20.6;svprk:contact=-15.9,48,-15.9,42.2 -13.4,10.9,-13.4,10.9 -6.2,29.4,-6.2,29.4;u63yu:contact=-15.9,48,-15.9,-5.2 -13.4,10.9,-13.4,1.7 -6.2,29.4,-6.2,29.4;zldjx:contact=-15.9,48,37,48 -13.4,10.9,-11.9,10.9 -6.2,29.4,27.1,29.4;svprk:material=PLA;rf79r:material=304 stainless;low_spools[0].r %3D 9.5 mm @ low_spools[0].r:mm1:9.5 @ low_spools[0].r %3D 9.5=true;0zr38:layout=391,37.4,-31.5,-24.5,26.6,63.9,24.3,35.6;#=v556to\",\"touches\":\"0=1;0:svprk=1;0:rf79r=1;1=0.91;1:0zr38=0.91\",\"edges\":\"mzh23h=none;1qai7in=x 76.7~76.7 27.68~43.69 near max:43.69 max:43.69,y 19.71~19.71 -7.09~4.39 near max:4.39 max:4.39,z 76.42~76.42 16.61~27.5 near max:27.5 max:27.5\"},\"format\":\"5.163\"}"
+ }
+}

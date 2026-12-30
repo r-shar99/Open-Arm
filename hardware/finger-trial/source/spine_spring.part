@@ -1,0 +1,14 @@
+partdown 3
+part "Spine spring" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#c4122f"
+  // why: this stretch belongs to the one-piece spine. It is drawn apart only so that the finger can curl on the screen.
+  bought
+  designation ""
+
+  param t = 2.3 mm in 1.6..2.75 mm "Thickness"
+  sketch side on yz(-3.4 mm) { strip = slot(from: [0, 0], to: [0, 10 mm], width: t) }
+  body = extrude(side, 10 mm)
+  frame low_pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame high_pivot = place(origin: [0, 0, 10 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

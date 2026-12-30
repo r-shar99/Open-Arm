@@ -1,0 +1,30 @@
+partdown 3
+part "Spine in bone 1" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#c4122f"
+  // why: this stretch belongs to the one-piece spine. It is drawn apart only so that the finger can curl on the screen.
+  bought
+  designation ""
+
+  sketch side on yz(-3.4 mm) {
+    s_strap = rect(3 mm, 32.0 mm, center: [0, 16.0 mm])
+    s_web = rect(11.4 mm, 9 mm, center: [-5.7 mm, 16.0 mm])
+    ends = circle(d: 2.8 mm) + circle(d: 2.8 mm, center: [0, 32.0 mm])
+    outline = s_strap + s_web - ends
+  }
+  body = extrude(side, 10 mm)
+  sketch pad_side on yz {
+    p_pillow = path([-11.3 mm, 3.70 mm], line([-12.3 mm, 4.50 mm]), arc([-12.3 mm, 27.50 mm], through: [-15.50 mm, 16.00 mm]), line([-11.3 mm, 28.30 mm]))
+  }
+  pad = extrude(pad_side, 13.2 mm, both: true)
+  pad_edges = chamfer(edges(pad.end + pad.start, pad.sides), 1.2 mm)
+  sketch ridges_side on yz {
+    p_grooves = repeat(circle(r: 0.45 mm), at: plot(k, from: -5, to: 5, count: 11, at: [6.764 mm - 22.364 mm * cos(5.404 deg * k), 16.00 mm + 22.364 mm * sin(5.404 deg * k)]))
+  }
+  ridges = cut(ridges_side)
+  sketch hole_plan on xy { tube = circle(d: 4 mm, center: [1.6 mm, -6.8 mm]) }
+  tube_hole = cut(hole_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame high_pivot = place(origin: [0, 0, 32.0 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

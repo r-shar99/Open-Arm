@@ -1,0 +1,11 @@
+partdown 3
+part "PTFE tube" {
+  material "PTFE" (density: 2200 kg/m3)
+  color "#f4f4f0"
+  bought
+  param length = 26 mm in 8..60 mm "Length"
+  designation "PTFE tube, 4 mm outside, 2 mm inside, {length:mm} mm long"
+  sketch ring on xy { outline = circle(d: 4 mm) - circle(d: 2 mm) }
+  tube = extrude(ring, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

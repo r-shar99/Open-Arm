@@ -1,0 +1,29 @@
+partdown 3
+part "Middle slice" {
+  material "PLA"
+  color "#d8ccb4"
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // Holds all eight servos, inside curved side walls. It also carries the two front feet. It prints lying on its flat back.
+  bone = import("middle_slice.stl")
+
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Six finger servos face the front, and two wrist servos face the right.
+  frame servo_a = place(origin: [-20.5 mm, 4.5 mm, 19.35 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame servo_b = place(origin: [0, 14 mm, 94.05 mm], z: [0, -1, 0], x: [0, 0, -1])
+  frame servo_c = place(origin: [20.5 mm, 4.5 mm, 19.35 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame servo_d = place(origin: [-20.5 mm, 14 mm, 73.75 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame servo_e = place(origin: [0, 4.5 mm, 39.65 mm], z: [0, -1, 0], x: [0, 0, -1])
+  frame servo_f = place(origin: [20.5 mm, 14 mm, 73.75 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame servo_g = place(origin: [2 mm, 12.5 mm, 179.15 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame servo_h = place(origin: [-0.5 mm, 12.5 mm, 129.65 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame screw_g0 = place(origin: [4.5 mm, 7.5 mm, 214.05 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_g1 = place(origin: [4.5 mm, 17.5 mm, 214.05 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_h0 = place(origin: [2 mm, 7.5 mm, 115.05 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_h1 = place(origin: [2 mm, 17.5 mm, 115.05 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_gh0 = place(origin: [4.5 mm, 7.5 mm, 164.55 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_gh1 = place(origin: [4.5 mm, 17.5 mm, 164.55 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 22.85 mm, 60 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

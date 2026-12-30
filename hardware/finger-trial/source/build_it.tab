@@ -1,0 +1,30 @@
+{"title": "Build it", "about": "Print the finger, clip it together and test its spring", "show": "build", "format": "4.159",
+ "inputs": ["1.6 mm <= spine.t <= 2.4 mm", "5 deg <= spine.back <= 30 deg", "50 mm <= block.base_x <= 90 mm", "60 mm <= block.base_y <= 100 mm"],
+ "buy": [
+  {"name": "{material} filament, red", "parts": ["spine.part"], "note": "About {parts.mass as mass} for the one spine. Get 95A: softer won't push back as hard.", "inputs": ["material = TPU 95A"]},
+  {"name": "{material} filament, pale", "parts": ["block.part", "bone_1.part", "bone_2.part", "tip.part"], "note": "About {parts.mass as mass}, for: {parts}", "inputs": ["material = PETG or PLA"]},
+  {"name": "Braided fishing line, 80 lb, 1 m", "note": "Enough for two tries."},
+  {"name": "Bead, 4 mm, with a hole for the line", "note": "It must not fit through a 2 mm hole. Get a spare.", "count": 2},
+  {"name": "Superglue", "note": "To stiffen the end of the line."},
+  {"name": "Wood screw, 4 mm × 25 mm", "note": "To hold the block down. Two clamps also work.", "count": 4}],
+ "tools": ["Sharp craft knife", "Ruler", "Scissors", "Screwdriver, or two clamps", "Short stick, to pull the line", "Luggage scale, if you have one"],
+ "making": [
+  {"parts": ["spine.part"], "inputs": [
+   "method = print"], "steps": [
+   {"title": "Print the red spine on its side", "note": "Dry the filament first: damp TPU prints weak and stringy.\nFeed it from an outside spool, not the AMS.\nPrint slowly, solid, with no supports. It should come off bent back.", "do": {"tool": "printer_3d"}}]},
+  {"parts": ["block.part", "bone_1.part", "bone_2.part", "tip.part"], "inputs": [
+   "method = print"], "steps": [
+   {"title": "Print the bones and block", "note": "No supports. The bones lie on their closed side, slots up.\nClear any strings out of the slots and round holes.", "do": {"tool": "printer_3d"}}]}],
+ "flexible": ["root", "spring_1", "spine_1", "spring_2", "spine_2", "spring_3", "spine_3", "tube_0"],
+ "steps": [
+  {"title": "Trim the red spine", "note": "Trim any strings, and poke the four round holes clear.\nThe animation then shows this same piece straightened. You only need one.", "moves": [{"on": "spine"}, {"add": ["root", "spring_1", "spine_1", "spring_2", "spine_2", "spring_3", "spine_3"], "on": "spine", "from": "+z"}]},
+  {"title": "Cut the four tubes", "note": "From the 4 mm PTFE tube, cut {tube_1.length as length}, {tube_2.length as length}, {tube_3.length as length} and 80 mm.\nRoll each under the knife for a square end.\nOpen up any pinched end with the knife tip.", "do": {"tool": "knife", "does": "cut", "scrap": ["4 mm", "150 mm", "PTFE"], "along": [[["-3 mm", 0, "26 mm"], ["3 mm", 0, "26 mm"]]]}},
+  {"title": "Slide the fingertip on", "note": "Work from the fingertip down.\nPush the spine's short, straight end sideways into the slot, until it sits flush.\nThe pad ends up outside, on the front.", "moves": [{"add": "tip", "on": "spine_3", "from": "-x", "by": "press", "with": "hand"}]},
+  {"title": "Lock it with the shortest tube", "note": "Bend the rest of the spine out of the way.\nPush the {tube_3.length as length} tube up the round hole, through the red part, until it stops.\nIt should be tight in the red part. That grip holds it.", "moves": [{"add": "tube_3", "on": "tip", "from": "-z", "by": "press", "with": "hand"}]},
+  {"title": "Add the short bone", "note": "Slide bone 2 on the same way. It only fits with the pad at the front.\nPush in the {tube_2.length as length} tube from below.\nIt should sit inside the bone at both ends.", "moves": [{"add": "bone_2", "on": "spine_2", "from": "-x", "by": "press", "with": "hand"}, {"add": "tube_2", "on": "bone_2", "from": "-z", "by": "press", "with": "hand"}]},
+  {"title": "Add the long bone", "note": "Slide bone 1 on, then push in the {tube_1.length as length} tube from below.\nThe finger should now stay straight and refuse to bend backwards.", "moves": [{"add": "bone_1", "on": "spine_1", "from": "-x", "by": "press", "with": "hand"}, {"add": "tube_1", "on": "bone_1", "from": "-z", "by": "press", "with": "hand"}]},
+  {"title": "Slide the finger into the block", "note": "Push the last bit of spine sideways into the slot in the block. It only fits one way round, with the pads away from the hole at the back.", "moves": [{"add": "block", "on": "root", "from": "-x", "by": "press", "with": "hand"}]},
+  {"title": "Push in the long tube", "note": "Feed the 80 mm tube into the hole at the back of the block.\nIt turns upward inside and passes through the red part.\nStop when its end shows just below the first joint. Some sticks out at the back.", "moves": [{"add": "tube_0", "on": "block", "from": "+y", "by": "press", "with": "hand"}]},
+  {"title": "Thread the line", "note": "Tie the bead to one end. Stiffen the other 5 cm with superglue and let it dry.\nFeed the stiff end into the fingertip's side pocket and down its small hole.\nGuide it from tube to tube, and out at the back.\nPull until the bead sits in the pocket.", "wires": [{"color": ["yellow"], "d": "0.5 mm", "ends": ["attached", "attached"], "from": ["tube_3", 0, 0, "15 mm"], "to": ["{tube_0.x}", "86 mm", "16 mm"], "via": [["tube_3", 0, 0, "5 mm"], ["tube_2", 0, 0, "6 mm"], ["tube_1", 0, 0, "13 mm"], ["tube_0", 0, 0, "-5 mm"], ["tube_0", 0, "34 mm", "-39.5 mm"], ["tube_0", 0, "52 mm", "-39.5 mm"]]}]},
+  {"title": "Fix the block to the bench", "note": "Use four screws, or clamp two edges of the base.\nTie the line to the stick. Never wrap it round your fingers: it can cut.", "do": {"tool": "screwdriver", "does": "nothing", "on": "block.screws", "up": "+z", "from": "+z"}},
+  {"title": "Test the spring", "note": "Keep fingers out of the joints. Pull the stick gently until the finger closes, then let go.\nWith a scale, note the pull it takes.\nThen hold it closed for an hour, let go, and see how far short of straight it stops.", "show": ["block"]}]}

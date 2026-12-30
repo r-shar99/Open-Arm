@@ -1,0 +1,18 @@
+partdown 3
+part "Wrist cover" {
+  material "PLA"
+  color "#f6f3ec"
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // Covers the front and right of the upper half, over the wrist servos and their spools. Its web lets through no ball bigger than 7 mm, which is meant to keep fingertips off the turning spools, so don't open it up. It comes off toward the front right, and prints standing on its wide end, which is thin, so use an 8 mm brim.
+  bone = import("wrist_cover.stl")
+
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [-27 mm, -9 mm, 150 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_b = place(origin: [-25 mm, -9.5 mm, 192 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_c = place(origin: [24.5 mm, 26.5 mm, 150 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_d = place(origin: [24 mm, 26 mm, 204 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, 111.75 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

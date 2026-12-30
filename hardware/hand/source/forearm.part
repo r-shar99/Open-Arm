@@ -1,0 +1,38 @@
+partdown 3
+part "Forearm" {
+  material "PLA"
+  color "#e9e2d2"
+  // why: it needs tree supports. They can leave crumbs in the small wire holes, so clear those with a steel wire.
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // The tapered forearm frame. Loads: every finger wire at 110 N together and one alone, each wrist wire at full pull, the hand pushed 30 N sideways and forward, and twisted. Three veins guide the wrist wires.
+  // why: this shape was grown by topology optimisation for its loads, so its sizes can't be edited here. Sockets, holes and wire tubes were cut to size afterwards.
+  bone = import("forearm.stl")
+
+  // Six finger servos face the front in two rows of three. a, d, c and f have their shafts at the lower end, b and e at the upper end, so that spools side by side clear each other.
+  frame servo_a = place(origin: [-20.5 mm, 4.5 mm, 19.35 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame servo_b = place(origin: [0, 14 mm, 94.05 mm], z: [0, -1, 0], x: [0, 0, -1])
+  frame servo_c = place(origin: [20.5 mm, 4.5 mm, 19.35 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame servo_d = place(origin: [-20.5 mm, 14 mm, 73.75 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame servo_e = place(origin: [0, 4.5 mm, 39.65 mm], z: [0, -1, 0], x: [0, 0, -1])
+  frame servo_f = place(origin: [20.5 mm, 14 mm, 73.75 mm], z: [0, -1, 0], x: [0, 0, 1])
+  // The two wrist servos face the right, one above the other, behind the finger lines. They share the middle pair of ear screws.
+  frame servo_g = place(origin: [2 mm, 12.5 mm, 179.15 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame servo_h = place(origin: [-0.5 mm, 12.5 mm, 129.65 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame screw_g0 = place(origin: [4.5 mm, 7.5 mm, 214.05 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_g1 = place(origin: [4.5 mm, 17.5 mm, 214.05 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_h0 = place(origin: [2 mm, 7.5 mm, 115.05 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_h1 = place(origin: [2 mm, 17.5 mm, 115.05 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_gh0 = place(origin: [4.5 mm, 7.5 mm, 164.55 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_gh1 = place(origin: [4.5 mm, 17.5 mm, 164.55 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The wrist's nodding axis, through the two lugs.
+  frame nod_axis = place(origin: [0, -4 mm, 235 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame pin_right = place(origin: [28 mm, -4 mm, 235 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_left = place(origin: [-28 mm, -4 mm, 235 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame bush_right = place(origin: [20.55 mm, -4 mm, 235 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bush_left = place(origin: [-20.55 mm, -4 mm, 235 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

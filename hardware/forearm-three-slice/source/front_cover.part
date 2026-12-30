@@ -1,0 +1,18 @@
+partdown 3
+part "Front cover" {
+  material "PLA"
+  color "#f6f3ec"
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // Covers the six finger spools and carries on the arm's outline. Its web lets through no ball bigger than 7 mm, which is meant to keep fingertips off the turning spools, so don't open it up. It prints standing on its top edge, which is thin, so use an 8 mm brim.
+  bone = import("front_cover.stl")
+
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [-35.6 mm, -12.5 mm, 44 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_b = place(origin: [35.6 mm, -12.5 mm, 44 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_c = place(origin: [-35.6 mm, -12.5 mm, 101 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_d = place(origin: [35.6 mm, -12.5 mm, 101 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 110.65 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

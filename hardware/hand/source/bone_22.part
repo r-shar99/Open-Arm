@@ -1,0 +1,17 @@
+partdown 3
+part "Finger bone 22" {
+  material "PLA"
+  color "#e9e2d2"
+  // why: it lies on its flat closed side, so the layers run along the finger, the slots open upward and nothing needs supports.
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(walls: 4, infill: 100, supports: false), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // A finger bone, swollen at both knuckles and slim between them, open on one side so that it slides onto the red spine. The back is softly rounded.
+  // why: no outer surface leans out more than about 45 degrees as it prints, so its undersides should come out clean. The slots, the tube hole and the ends were cut to match the printed spines. It is an imported shape, so its sizes can't be edited here.
+  bone = import("bone_22.stl")
+
+  frame low_pivot = place(origin: [0, 2.6 mm, 1.5 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame tube_seat = place(origin: [0, -4.2 mm, 3.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [8.5 mm, 0, 11 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

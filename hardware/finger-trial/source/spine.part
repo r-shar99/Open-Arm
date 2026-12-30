@@ -1,0 +1,90 @@
+partdown 3
+part "One-piece spring spine" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#c4122f"
+  // why: it lies on its side, so the layers run along each bend and it needs no supports.
+  made by print(walls: 6, infill: 100, supports: false)
+
+  param t = 2.3 mm in 1.6..2.4 mm "Spring thickness (return force)"
+  param back = 25 deg in 5..30 deg "Printed bend-back at each joint"
+  param width = 10 mm in 6..10 mm "Spring width"
+
+  // The free length that bends at each joint. It is longer than the 7 mm gap, which keeps the stretch down.
+  let bend = 10 mm
+  // The last joint folds 0.7 times as far as the others. It is that much stiffer and less bent back, so all three start to move at one pull.
+  let t_c = 1.126 * t
+  let back_c = 0.7 * back
+
+  // Where each stretch of spine starts, and how far it leans back by then.
+  let r_ab = bend / (back / 1 rad)
+  let r_c = bend / (back_c / 1 rad)
+  let lean_b = 2 * back
+  let lean_c = 2 * back + back_c
+  let a0 = [r_ab * (1 - cos(back)), r_ab * sin(back)]
+  let a1 = [a0[0] + 32 mm * sin(back), a0[1] + 32 mm * cos(back)]
+  let b0 = [a1[0] + a0[0] * cos(back) + a0[1] * sin(back), a1[1] - a0[0] * sin(back) + a0[1] * cos(back)]
+  let b1 = [b0[0] + 19 mm * sin(lean_b), b0[1] + 19 mm * cos(lean_b)]
+  let e = [r_c * (1 - cos(back_c)), r_c * sin(back_c)]
+  let c0 = [b1[0] + e[0] * cos(lean_b) + e[1] * sin(lean_b), b1[1] - e[0] * sin(lean_b) + e[1] * cos(lean_b)]
+
+  // The spine from the side: straight where a bone holds it, and curved back at the three joints.
+  let spring_ab = formula(is: stroke([0, 0], arc(a0, through: [r_ab * (1 - cos(back / 2)), r_ab * sin(back / 2)]), width: t))
+  let spring_c = formula(is: stroke([0, 0], arc(e, through: [r_c * (1 - cos(back_c / 2)), r_c * sin(back_c / 2)]), width: t_c))
+  sketch spine_side on yz(6.6 mm - width) {
+    root_strap = rect(3 mm, 18.5 mm, center: [0, -9.25 mm])
+    root_web = rect(9.4 mm, 7 mm, center: [-4.7 mm, -13 mm])
+    a_strap = rect(3 mm, 32.0 mm, center: [0, 16.0 mm])
+    a_web = rect(11.4 mm, 9 mm, center: [-5.7 mm, 16.0 mm])
+    b_strap = rect(3 mm, 19.0 mm, center: [0, 9.5 mm])
+    b_web = rect(11.4 mm, 5.0 mm, center: [-5.7 mm, 9.5 mm])
+    c_strap = rect(3 mm, 12.5 mm, center: [0, 6.25 mm])
+    c_web = rect(11.4 mm, 5.5 mm, center: [-5.7 mm, 8.75 mm])
+    root = root_strap + root_web
+    seg_a = move(turn(a_strap + a_web, -back), by: a0)
+    seg_b = move(turn(b_strap + b_web, -lean_b), by: b0)
+    seg_c = move(turn(c_strap + c_web, -lean_c), by: c0)
+    outline = root + spring_ab() + seg_a + move(turn(spring_ab(), -back), by: a1) + seg_b + move(turn(spring_c(), -lean_b), by: b1) + seg_c
+  }
+  spine = extrude(spine_side, width)
+
+  // The soft pads, with ridges across them for grip.
+  sketch pads_side on yz {
+    a_pillow = path([-11.3 mm, 3.70 mm], line([-12.3 mm, 4.50 mm]), arc([-12.3 mm, 27.50 mm], through: [-15.50 mm, 16.00 mm]), line([-11.3 mm, 28.30 mm]))
+    b_pillow = path([-11.3 mm, 3.30 mm], line([-12.3 mm, 4.10 mm]), arc([-12.3 mm, 14.90 mm], through: [-14.70 mm, 9.50 mm]), line([-11.3 mm, 15.70 mm]))
+    c_pillow = path([-11.3 mm, 3.70 mm], line([-12.3 mm, 4.50 mm]), arc([-12.3 mm, 20.70 mm], through: [-15.50 mm, 12.60 mm]), line([-11.3 mm, 21.50 mm]))
+    pad_a = move(turn(a_pillow, -back), by: a0)
+    pad_b = move(turn(b_pillow, -lean_b), by: b0)
+    pad_c = move(turn(c_pillow, -lean_c), by: c0)
+    outline = pad_a + pad_b + pad_c
+  }
+  pads = extrude(pads_side, 13.2 mm, both: true)
+  pad_edges = chamfer(edges(pads.end + pads.start, pads.sides), 1.2 mm)
+  sketch ridges_side on yz {
+    a_grooves = repeat(circle(r: 0.45 mm), at: plot(k, from: -5, to: 5, count: 11, at: [6.764 mm - 22.364 mm * cos(5.404 deg * k), 16.00 mm + 22.364 mm * sin(5.404 deg * k)]))
+    b_grooves = repeat(circle(r: 0.45 mm), at: plot(k, from: -2, to: 2, count: 5, at: [-7.425 mm - 7.375 mm * cos(16.539 deg * k), 9.50 mm + 7.375 mm * sin(16.539 deg * k)]))
+    c_grooves = repeat(circle(r: 0.45 mm), at: plot(k, from: -3, to: 3, count: 7, at: [-3.648 mm - 11.952 mm * cos(10.152 deg * k), 12.60 mm + 11.952 mm * sin(10.152 deg * k)]))
+    grooves_a = move(turn(a_grooves, -back), by: a0)
+    grooves_b = move(turn(b_grooves, -lean_b), by: b0)
+    grooves_c = move(turn(c_grooves, -lean_c), by: c0)
+    outline = grooves_a + grooves_b + grooves_c
+  }
+  ridges = cut(ridges_side)
+
+  // Holes for the PTFE tubes, which lock the bones on.
+  // why: they are 0.1 smaller than the tube, so the soft TPU grips it and the moving wire can't drag it out.
+  frame hole_root = place(origin: [1.6 mm, -6.8 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch root_hole on hole_root { tube = circle(d: 3.9 mm) }
+  tube_root = cut(root_hole, depth: 20 mm)
+  frame hole_a = place(origin: [1.6 mm, a0[0] - 6.8 mm * cos(back), a0[1] + 6.8 mm * sin(back)], z: [0, -sin(back), -cos(back)], x: [1, 0, 0])
+  sketch a_hole on hole_a { tube = circle(d: 3.9 mm) }
+  tube_a = cut(a_hole, depth: 24 mm)
+  frame hole_b = place(origin: [1.6 mm, b0[0] - 6.8 mm * cos(lean_b), b0[1] + 6.8 mm * sin(lean_b)], z: [0, -sin(lean_b), -cos(lean_b)], x: [1, 0, 0])
+  sketch b_hole on hole_b { tube = circle(d: 3.9 mm) }
+  tube_b = cut(b_hole, depth: 14 mm)
+  frame hole_c = place(origin: [1.6 mm, c0[0] - 6.8 mm * cos(lean_c), c0[1] + 6.8 mm * sin(lean_c)], z: [0, -sin(lean_c), -cos(lean_c)], x: [1, 0, 0])
+  sketch c_hole on hole_c { tube = circle(d: 3.9 mm) }
+  tube_c = cut(c_hole, depth: 14 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [6.6 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
