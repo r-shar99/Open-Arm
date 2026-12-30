@@ -1,6 +1,6 @@
 # Control the hand
 
-The ESP32 runs a small controller that you use from a phone, a computer or an AI agent. They all send the same commands, such as "pinch, half closed". The controller turns those into servo angles and enforces the limits.
+The ESP32 runs a small controller that you use from a phone, a computer, a Quest headset or an AI agent. They all send the same commands, such as "pinch, half closed". The controller turns those into servo angles and enforces the limits.
 
 > **This hasn't run on a real hand yet.** It's tested on a simulated one. Do the first power-up with the finger lines off the spools.
 
@@ -75,6 +75,37 @@ The controller always:
 
 Anyone on the same Wi-Fi can open the page and move the hand. Use the hand's own network if you share yours.
 
+## Drive it with a Quest headset
+
+Your fingers, thumb and wrist drive the hand's, live. It uses the Quest's own browser, so there's no app to install. Your computer passes the movements on, because the browser only allows hand tracking on a secure page and the ESP32 can't serve one.
+
+> **This hasn't been tried on a real headset yet,** only an emulated one. Try it with the simulated hand first.
+
+1. On your computer, with the headset on the same Wi-Fi:
+
+   ```
+   pip install -r software/quest/requirements.txt
+   python software/quest/quest.py --url http://openarm.local
+   ```
+
+   Use `--port /dev/ttyUSB0` if the hand is on USB, or `--url http://localhost:8080` for the simulated hand.
+2. In the Quest's browser, open the address that it prints. The browser warns about the certificate because your computer made it itself. Go ahead, then enter the code.
+3. Press **Turn the hand on**, then **Start in the headset**. You should see the room, with a small panel that shows what the hand is doing.
+
+| To | Hands | Touch controllers |
+|---|---|---|
+| Move | Pinch and hold with your other hand | Hold the other controller's grip button |
+| Freeze | Let go | Let go |
+| Pinch, or make a fist | Do it yourself | Trigger, or grip |
+| Bend the wrist | Bend yours, from where it was when you pinched | Stick |
+| Stop | Fist with your other hand | A, B, X or Y |
+
+Keep your other palm facing away from you when you pinch. The Quest uses a palm-up pinch for its own menu.
+
+The hand also freezes if the headset loses sight of your hand, you open the Quest menu, or the connection drops for 0.4 seconds. All the limits above still apply. After it opens to rest, open your own hand to carry on.
+
+If your computer can't be reached over Wi-Fi, connect the headset by USB with developer mode on, add `--cable`, and follow what it prints.
+
 ## Let an AI agent use it
 
 The agent runs on your computer and reaches the hand over Wi-Fi or USB, using the Model Context Protocol (MCP).
@@ -103,6 +134,7 @@ Send one JSON object per line over USB, or post it to `/api/do` with the header 
 |---|---|
 | `{"do": "grip", "shape": "pinch", "closed": 0.5, "firmness": 0, "speed": 0.5}` | `shape`: pinch, middle_pinch, ball, fist, point. `closed` and `firmness`: 0 to 1. `speed`: 0.1 to 1 |
 | `{"do": "wrist", "nod": 10, "tilt": 0}` | `nod`: −40 to 40. `tilt`: −20 to 20 |
+| `{"do": "follow", "index": 0.5, "swing": 0.8, "nod": 10}` | Live control. `index`, `middle`, `ring`, `little`, `swing`, `bend`: 0 to 1, open if left out. Send it at least every 0.4 seconds, or the hand freezes |
 | `{"do": "release"}` | Opens the hand |
 | `{"do": "play", "steps": [...]}` | Up to 50 of the above, or `{"do": "wait", "s": 2}` |
 | `{"do": "stop"}` | Cuts every servo's signal |

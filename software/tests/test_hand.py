@@ -159,6 +159,69 @@ class HandTest(Case):
         there = [i for i, s in enumerate(seen) if s[0] == -42.5]
         assert closed[0] - there[0] >= 49 and not seen[-1][1]
 
+    def follow(self, r, seconds, each=None, **share):
+        for _ in range(int(seconds * 10)):
+            r.hand.do(dict(share, do="follow"))
+            r.run(0.1, each)
+
+    def test_live_following_reaches_and_freezes_without_new_commands(self):
+        r = Rig()
+        self.follow(r, 3, index=0.5, swing=0.8, bend=0.2, nod=20)
+        assert abs(r.hand.pos["index"] - 82.5) < 1.5 and r.hand.pos["nod"] == -42.5
+        assert r.moving <= 4
+        r.hand.do({"do": "follow", "index": 1, "nod": -40})
+        r.run(0.5)
+        held = dict(r.hand.pos)
+        assert not r.hand.status()["following"] and held["index"] < 165
+        r.run(2)
+        assert r.hand.pos == held
+
+    def test_live_thumb_never_gets_trapped(self):
+        r = Rig()
+        fist = dict(index=1, middle=1, ring=1, little=1, swing=0.5, bend=0.7)
+
+        def closing(h):
+            if h.pos["swing"] > 0:
+                assert all(h.pos[f] >= 165 - 15 - 3 for f in FINGERS)
+        self.follow(r, 5, closing, **fist)
+        assert r.hand.pos["swing"] > 45
+
+        def opening(h):
+            if any(h.pos[f] < 140 for f in FINGERS):
+                assert h.pos["swing"] <= 18 and h.pos["bend"] <= 18
+        self.follow(r, 5, opening)
+        assert not r.hand.is_closed()
+
+    def test_live_grip_rests_and_needs_an_open_hand_to_resume(self):
+        r = Rig()
+        self.follow(r, 14, index=1, middle=1, ring=1, little=1)
+        assert r.hand.hot and r.hand.pos["index"] <= 0.85 * 165 + 1.5
+        why = None
+        for _ in range(600):
+            try:
+                self.follow(r, 0.1, index=1)
+            except Refused as e:
+                why = str(e)
+                r.run(0.1)
+        assert "Open your own hand" in why and not r.hand.is_closed()
+        self.follow(r, 1)
+        self.follow(r, 2, index=0.5)
+        assert r.hand.is_closed()
+
+    def test_other_commands_take_over_from_live(self):
+        r = Rig()
+        self.follow(r, 2, index=0.6)
+        r.hand.do({"do": "grip", "shape": "pinch", "speed": 1})
+        r.run(5)
+        assert r.hand.pos["swing"] == 80
+        self.follow(r, 1, index=0.6)
+        r.hand.do({"do": "stop"})
+        r.run(1)
+        assert set(r.out.values()) == {None}
+        refused(lambda: self.follow(r, 0.1, index=0.6))
+        for bad in ({"index": 1.2}, {"index": None}, {"nod": 50}, {"swing": float("nan")}):
+            refused(lambda: Rig().hand.do(dict(bad, do="follow")))
+
     def test_wrist_follows_its_marked_directions(self):
         r = Rig()
         r.hand.do({"do": "wrist", "nod": 40, "tilt": -20, "speed": 1})

@@ -86,7 +86,7 @@ function show(s){
   if(s)state=s;if(!state)return;
   $("event").textContent=Date.now()<noteUntil?note:state.event;
   if(state.state!=="setup"&&Date.now()-touching>1500){
-    if(state.shape)shape=state.shape;
+    if(names[state.shape])shape=state.shape;
     $("closed").value=Math.round(state.closed*100);$("firm").value=Math.round(state.firmness*100);
     if(!state.moving){$("nod").value=state.wrist.nod;$("tilt").value=state.wrist.tilt}
   }
