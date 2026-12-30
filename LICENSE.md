@@ -15,4 +15,4 @@ You may redistribute and modify this source and make products using it under the
 
 This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
 
-Source location: https://github.com/r-shar99/Open-Arm
+Source location: https://github.com/r-shar99/Open-Grasp
