@@ -22,6 +22,19 @@ The aim is an arm that anyone with a 3D printer and a few electronic parts can m
 
 *From the front (left) to the back: covers, front slice, finger servos and spools, middle slice, wrist servos and back slice. The hand sits on top and the base below.*
 
+### Why the spine is TPU
+
+![A finger closing, springing open, then leaning sideways](docs/images/finger-spring-flex.gif)
+
+Each finger's joints are one flexible strip of TPU, not hinge pins. That does two jobs:
+
+- **It springs the finger open.** The spine is printed bent back, and the bones stop it at straight, so its springs are always loaded. One line closes the finger, and the spine opens it again without a second line.
+- **It gives sideways.** A pin only turns one way. The spine can also lean and twist a little, so a partly curled finger can settle against an uneven object.
+
+![The spine as printed, the finger held straight, curled, and leaning sideways](docs/images/finger-spring-flex.jpg)
+
+A straight finger stays firm, because its bones rest against each other at the back. As it curls, gaps open there and the sideways movement appears. At the curl shown, the 3D model has room to lean about 17° each way before the bones touch. By hand calculation, that takes a push of very roughly 2 N (200 g) at the fingertip. It hasn't been measured on a printed finger.
+
 ## Status
 
 This is a work-in-progress prototype. **It isn't a medical device and hasn't been tested on a person.** All strength figures are rough simulated estimates for short loads and well-bonded prints. Have someone qualified review the design before you rely on it.
