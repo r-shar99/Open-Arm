@@ -77,17 +77,19 @@ Anyone on the same Wi-Fi can open the page and move the hand. Use the hand's own
 
 ## Try it on a Quest, with no arm
 
-<img src="images/quest-simulator.png" width="500" alt="The simulated arm lifting a ball off a table, seen from the headset">
+<img src="images/quest-simulator.png" width="500" alt="The simulated arm over the colour-sorting level, seen from the headset">
 
-The simulator puts the hand over your own. Move and close your bare hand, and it follows at the real servos' speed. There's a table with four things to pick up and a tray to put them in. It needs no controllers, computer or arm.
+The simulator puts the hand over your own. Move and close your bare hand, and it follows at the real servos' speed. It needs no controllers, computer or arm.
 
 1. In the Quest's browser, open [the simulator](https://r-shar99.github.io/Open-Grasp/software/sim/).
 2. Press **Start in the headset**, and allow hand tracking if it asks.
 3. Hold up your right hand. For your left, choose it on the page first.
 
-On a computer, the same page works with a mouse. WebXR needs a secure page, so to host your own copy, turn on GitHub Pages for the repository's root folder and open `software/sim/`.
+There are seven levels: clear the table, sort by colour, build a tower, stand cans up, fill a cup, press lit buttons with one finger, and catch things off a moving belt. Finishing one starts the next, and the page keeps your best times. To repeat or skip a level in the headset, hold a fingertip on the red **Again** or **Next level** pad beside the table.
 
-It's a basic simulator. Contact is simplified: an object stays put once two sides of it are held, so it says nothing about grip strength or slipping. The arm floats where yours is, and the forearm's direction is a guess, because the headset can't see your elbow. When the hand's shape changes, run `software/sim/build_model.py`.
+On a computer, the same page works with a mouse: click to grab, scroll to turn, and click again to put down. WebXR needs a secure page, so to host your own copy, turn on GitHub Pages for the repository's root folder and open `software/sim/`.
+
+It's a basic simulator. The thumb stops against the fingers and palm, and every digit stops against what it touches. Holding is simplified: an object stays put once two sides of it are held, so it says nothing about grip strength or slipping. The arm floats where yours is, and the forearm's direction is a guess, because the headset can't see your elbow. When the hand's shape changes, run `software/sim/build_model.py` and check the sizes in `robot.js`. To add a level, add an entry to `levels.js`.
 
 ## Drive the real hand with a Quest
 

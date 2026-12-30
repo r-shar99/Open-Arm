@@ -19,6 +19,21 @@ const DIGITS=[finger("index",30,86,32,19,"index"),finger("middle",10,90,35,20,"m
    links:["thumb0","thumb1","thumb2"],pads:[[[20,0,12,10],[35,0,21,10]],pads([5,15,27]),pads([4,13])]}];
 const PALM_PADS=[45,66].flatMap(z=>[-28,-9,10,28].map(x=>[x,-6,z,11])).concat([[-20,-6,20,11],[0,-6,20,11]]);
 
+// For keeping the thumb and fingers out of each other, each link is a bundle of six rods that fills its squarish shape.
+const RODS=[-3,3].flatMap(x=>[-8.7,-3.2,2.3].map(y=>[x,y])),TIP={little:14.3,thumb:18.3};
+const rods=d=>d.links.map((l,i)=>l==="thumb0"?[[V(8,0,3),V(38,0,22),10]]:
+  RODS.map(([x,y])=>[V(x,y,.6),V(x,y,i===d.links.length-1?TIP[d.name]||16.3:d.length[i-(d.swing?1:0)]-.6),5.5]));
+const PALM_RODS=[[V(-28,-6,45),V(28,-6,45),11],[V(-28,-6,66),V(28,-6,66),11]];
+// Shortest distance between two line segments.
+const u=V(0,0,0),v=V(0,0,0),w=V(0,0,0);
+function between(a,b,c,d){
+  u.subVectors(b,a);v.subVectors(d,c);w.subVectors(a,c);
+  const uu=u.dot(u),vv=v.dot(v),uv=u.dot(v),uw=u.dot(w),vw=v.dot(w),k=uu*vv-uv*uv,cl=x=>x<0?0:x>1?1:x;
+  let s=k>1e-6?cl((uv*vw-uw*vv)/k):0,t=(uv*s+vw)/vv;
+  if(t<0||t>1){t=cl(t);s=cl((uv*t-uw)/uu)}
+  return w.addScaledVector(u,s).addScaledVector(v,-t).length();
+}
+
 export async function loadRobot(scene){
   const at=f=>new URL(f,import.meta.url),get=async f=>{const r=await fetch(at(f));if(!r.ok)throw Error("Couldn't load "+f);return r};
   const[table,blob]=await Promise.all([get("model.json").then(r=>r.json()),get("model.bin").then(r=>r.arrayBuffer())]);
@@ -42,6 +57,8 @@ class Robot{
       springs:d.joints.map(j=>{const g=new THREE.BoxGeometry(11,2.3,j.free+3);g.translate(-.3,0,j.free/2);return add([[g,red]])})}));
     this.parts=[this.palm,this.ring,this.forearm,...this.digits.flatMap(d=>[...d.bodies,...d.springs])];
     this.palmPads=PALM_PADS;
+    for(const d of this.digits)d.rods=rods(d);
+    this.thumb=this.digits.find(d=>d.swing);
   }
   set visible(v){for(const p of this.parts)p.visible=v}
   // Where each link sits in the palm. q: swing first for the thumb, then each spring's bend, in degrees.
@@ -57,6 +74,20 @@ class Robot{
     });
     return{links,springs};
   }
+  rodsOf(d,q){const{links}=this.chain(d,q);return d.rods.map((rs,i)=>rs.map(([a,b,r])=>[a.clone().applyMatrix4(links[i]),b.clone().applyMatrix4(links[i]),r]))}
+  // How deep each link of a digit is in the links it could hit, in millimetres.
+  // The fingers are side by side and can't reach each other, so it's always the thumb against a finger or the palm.
+  clash(d,q){
+    const mine=this.rodsOf(d,q),out=[];
+    const pair=(a,b)=>{
+      let deep=-99;const p=a[0][0],q=b[0][0];
+      if(p.distanceTo(q)<80)for(const[p,q,r]of a)for(const[s,t,k]of b)deep=Math.max(deep,r+k-between(p,q,s,t));
+      out.push(deep);
+    };
+    for(const o of d.swing?this.digits.filter(o=>o!==d):[this.thumb]){const theirs=this.rodsOf(o,o.q);for(const a of mine)for(const b of theirs)pair(a,b)}
+    if(d.swing)for(const a of mine.slice(1))pair(a,PALM_RODS);
+    return out;
+  }
   // World-space contact spheres of a digit, from link "from" up.
   spheres(d,q,from=0){
     const{links}=this.chain(d,q),out=[],k=this.scale;
@@ -69,6 +100,9 @@ class Robot{
     const f=j=>tip(j,[at[j],at[j],at[j]*.7]);
     return f("index").add(f("middle")).multiplyScalar(.5).add(tip("thumb",[at.swing,at.bend,at.bend*.59])).multiplyScalar(.5);
   }
+  // The pointing fingertip's pad when it's straight, in the palm's own millimetres.
+  reach(name){const d=this.digits.find(d=>d.name===name);return V(0,-5,20).applyMatrix4(this.chain(d,[0,0,0]).links.at(-1))}
+  tip(name){const d=this.digits.find(d=>d.name===name),k=d.links.length-1;return this.spheres(d,d.q,k).at(-1)}
   palmSpheres(){return this.palmPads.map(([x,y,z,r])=>({p:V(x,y,z).applyMatrix4(this.palm.matrix),r:r*this.scale}))}
   // x points to the thumb, y out of the back of the hand, z along the fingers.
   setPalm(x,y,z,knuckle,scale=.001){
