@@ -49,14 +49,14 @@ Each version's README has its full strength estimates and what they leave out: [
 
 ## Download
 
-Each version's folder is complete, so you only need one. The repository is still named Open-Arm, the project's earlier name.
+Each version's folder is complete, so you only need one.
 
-- **Without Git:** choose **Code**, then **Download ZIP**, on the [GitHub page](https://github.com/r-shar99/Open-Arm). Open `hardware/unibody` or `hardware/split`.
+- **Without Git:** choose **Code**, then **Download ZIP**, on the [GitHub page](https://github.com/r-shar99/Open-Grasp). Open `hardware/unibody` or `hardware/split`.
 - **With Git, only the version you want:**
 
   ```sh
-  git clone --filter=blob:none --sparse https://github.com/r-shar99/Open-Arm.git
-  cd Open-Arm
+  git clone --filter=blob:none --sparse https://github.com/r-shar99/Open-Grasp.git
+  cd Open-Grasp
   git sparse-checkout set docs hardware/split   # or hardware/unibody
   ```
 
