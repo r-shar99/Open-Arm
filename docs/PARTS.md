@@ -30,7 +30,7 @@ Enclosed supplies with open terminals carry mains voltage. Have someone qualifie
 | M3 × 8 button-head screw | 40 | 36 | Servos and covers |
 | M3 × 10 button-head screw | 8 | 6 | Fingers to palm, shared servo ears |
 | M3 × 12 button-head screw | 6 | 4 | Forearm to base |
-| M3 × 30 button-head screw | 8 | 7 | Joining the forearm slices. Their strength hasn't been checked yet. |
+| M3 × 30 button-head screw | 8 | 7 | Joining the forearm slices. Their strength has only been estimated by hand. |
 | M3 washer | 32 | 30 | Under the servo screws |
 | M2 × 10 self-tapping screw | 36 | 32 | Spools to servo horns |
 | M4 × 12 countersunk screw | 5 | 4 | Wrist pins |
