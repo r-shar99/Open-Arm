@@ -155,8 +155,8 @@ async def wifi():
         print("# Couldn't join %s, making my own network" % cfg["wifi_name"])
     ap = network.WLAN(network.AP_IF)
     ap.active(True)
-    ap.config(essid="Open Arm", password=cfg["ap_password"], authmode=network.AUTH_WPA2_PSK)
-    print("# Join Wi-Fi 'Open Arm', password %s, then open http://192.168.4.1" % cfg["ap_password"])
+    ap.config(essid="Open Grasp", password=cfg["ap_password"], authmode=network.AUTH_WPA2_PSK)
+    print("# Join Wi-Fi 'Open Grasp', password %s, then open http://192.168.4.1" % cfg["ap_password"])
 
 
 async def keep(job):
@@ -177,7 +177,7 @@ async def run():
     for job in (motion, buttons, usb):
         asyncio.create_task(keep(job))
     try:
-        network.hostname("openarm")
+        network.hostname("opengrasp")
         await wifi()
     except (OSError, ValueError, RuntimeError) as e:
         print("# Wi-Fi failed (%s). USB still works" % e)

@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Open Arm</title>
+<title>Open Grasp</title>
 <style>
 :root{color-scheme:light dark;--bg:#f4f1ea;--card:#fffdf8;--ink:#24302d;--dim:#5f6b67;--line:#d8d3c7;--go:#0f766e;--on:#fff;--stop:#b42318}
 @media(prefers-color-scheme:dark){:root{--bg:#161b1a;--card:#1f2624;--ink:#ecefe9;--dim:#a3aea9;--line:#36403d;--go:#2fa193;--on:#08110f;--stop:#e5534b}}
@@ -26,7 +26,7 @@ select{font:inherit;width:100%;min-height:48px;border-radius:12px;border:1px sol
 p{margin:0 0 12px;color:var(--dim)}[hidden]{display:none!important}
 </style>
 <main>
-<h1>Open Arm</h1>
+<h1>Open Grasp</h1>
 <div id="event" role="status">Connecting…</div>
 <section id="use">
 <h2>Grip</h2>
@@ -65,7 +65,7 @@ const joints={index:"Index",middle:"Middle",ring:"Ring",little:"Little",swing:"T
 let shape="pinch",state=null,note="",noteUntil=0,touching=0;
 async function send(cmd){
   try{
-    const r=await fetch("/api/do",{method:"POST",headers:{"Content-Type":"application/json","X-Open-Arm":"page"},body:JSON.stringify(cmd)});
+    const r=await fetch("/api/do",{method:"POST",headers:{"Content-Type":"application/json","X-Open-Grasp":"page"},body:JSON.stringify(cmd)});
     const d=await r.json();
     if(d.error){note=d.error;noteUntil=Date.now()+5000;show()}else{noteUntil=0;show(d)}
   }catch(e){lost()}

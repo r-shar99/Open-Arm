@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Drive the hand from a Meta Quest headset. Run it on your computer:
 
-  python quest.py --url http://openarm.local      hand on Wi-Fi
+  python quest.py --url http://opengrasp.local      hand on Wi-Fi
   python quest.py --port /dev/ttyUSB0             hand on USB
   python quest.py --url http://localhost:8080     with simulator.py running
 
@@ -50,7 +50,7 @@ def certificate(folder, address):
     if path.exists():
         return path
     key = ec.generate_private_key(ec.SECP256R1())
-    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Open Arm")])
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Open Grasp")])
     now = datetime.datetime.now(datetime.timezone.utc)
     cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name)
             .public_key(key.public_key()).serial_number(x509.random_serial_number())
@@ -91,6 +91,8 @@ def make_server(link, host, port, code):
         def do_GET(self):
             if self.path.split("?")[0] == "/":
                 self.reply(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+            elif self.path == "/hand.js":
+                self.reply(200, (HERE / "hand.js").read_bytes(), "text/javascript; charset=utf-8")
             else:
                 self.reply(404, {"error": "Not found"})
 
@@ -148,7 +150,7 @@ def main():
         address = my_address()
         server = make_server(link, "0.0.0.0", a.listen, code)
         tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        tls.load_cert_chain(certificate(Path.home() / ".open-arm", address))
+        tls.load_cert_chain(certificate(Path.home() / ".open-grasp", address))
         # Shake hands in each connection's own thread, so one slow client can't block the rest.
         server.socket = tls.wrap_socket(server.socket, server_side=True, do_handshake_on_connect=False)
         print("In the Quest browser, open https://%s:%d" % (address, a.listen))

@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "agent"))
 try:
-    import open_arm_mcp as agent
+    import open_grasp_mcp as agent
 except ImportError:
     agent = None
 import simulator
@@ -77,9 +77,9 @@ class AgentTest(unittest.IsolatedAsyncioTestCase):
             except urllib.error.HTTPError as e:
                 return e.code
         self.assertEqual(await asyncio.to_thread(post, {}), 403)
-        self.assertEqual(await asyncio.to_thread(post, {"X-Open-Arm": "page", "Host": "evil.example"}), 403)
+        self.assertEqual(await asyncio.to_thread(post, {"X-Open-Grasp": "page", "Host": "evil.example"}), 403)
         self.assertEqual(self.hand.state, "off")
-        self.assertEqual(await asyncio.to_thread(post, {"X-Open-Arm": "page"}), 200)
+        self.assertEqual(await asyncio.to_thread(post, {"X-Open-Grasp": "page"}), 200)
         self.assertEqual(self.hand.state, "ready")
 
 

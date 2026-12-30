@@ -4,9 +4,9 @@
 The agent can ask for grips and wrist moves, and combine them into saved skills.
 It gets no tool for turning the hand on, setting travel or sending servo angles.
 
-  python open_arm_mcp.py --url http://openarm.local     over Wi-Fi
-  python open_arm_mcp.py --port /dev/ttyUSB0            over USB
-  python open_arm_mcp.py --url http://localhost:8080    with simulator.py running
+  python open_grasp_mcp.py --url http://opengrasp.local     over Wi-Fi
+  python open_grasp_mcp.py --port /dev/ttyUSB0            over USB
+  python open_grasp_mcp.py --url http://localhost:8080    with simulator.py running
 """
 import argparse
 import json
@@ -19,13 +19,13 @@ from mcp.server.fastmcp.exceptions import ToolError
 from links import Usb, Web
 from simulator import Refused, rehearse
 
-mcp = FastMCP("open-arm", instructions=(
+mcp = FastMCP("open-grasp", instructions=(
     "Controls a real robot hand on a bench. It has no sensors: positions are what "
     "was asked for, not measured, and it can't tell whether it is holding anything. "
     "Ask the person to confirm a grip. Start slow and part closed. Rehearse new "
     "sequences first. If the hand is off, only a person can turn it on."))
 link = None
-skills_dir = Path.home() / ".open-arm" / "skills"
+skills_dir = Path.home() / ".open-grasp" / "skills"
 
 
 def skill_path(name):

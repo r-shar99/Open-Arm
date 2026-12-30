@@ -13,7 +13,7 @@ REASONS = {200: "OK", 400: "Bad Request", 403: "Forbidden", 404: "Not Found",
 def allowed_host(host):
     """Only our own name or a bare address, so other websites can't reach in."""
     name = host.split(":")[0].lower()
-    return name in ("localhost", "openarm.local") or (
+    return name in ("localhost", "opengrasp.local") or (
         name.count(".") == 3 and name.replace(".", "").isdigit())
 
 
@@ -63,9 +63,9 @@ class Server:
             return await self._json(writer, 413, {"error": "Command is empty or too long"})
         body = await reader.readexactly(size)     # read it all, or a refusal looks like a dropped line
         # Browsers can't add this header from another site without permission.
-        client = head.get("x-open-arm")
+        client = head.get("x-open-grasp")
         if client not in ("page", "agent"):
-            return await self._json(writer, 403, {"error": "Missing X-Open-Arm header"})
+            return await self._json(writer, 403, {"error": "Missing X-Open-Grasp header"})
         try:
             cmd = json.loads(body.decode())
         except ValueError:

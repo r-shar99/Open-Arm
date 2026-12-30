@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Open Arm motion core.
+"""Open Grasp motion core.
 
 Turns intent ("pinch, half closed") into servo angles and enforces every limit,
 whoever is asking. Plain Python with no hardware in it, so the same file runs on
@@ -571,7 +571,7 @@ class Hand:
 
     def describe(self):
         return {
-            "name": "Open Arm hand", "version": 1,
+            "name": "Open Grasp hand", "version": 1,
             "commands": {
                 "grip": {"shape": sorted(SHAPES), "closed": [0, 1],
                          "firmness": [0, 1], "speed": [0.1, 1]},

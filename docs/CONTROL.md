@@ -85,7 +85,7 @@ Your fingers, thumb and wrist drive the hand's, live. It uses the Quest's own br
 
    ```
    pip install -r software/quest/requirements.txt
-   python software/quest/quest.py --url http://openarm.local
+   python software/quest/quest.py --url http://opengrasp.local
    ```
 
    Use `--port /dev/ttyUSB0` if the hand is on USB, or `--url http://localhost:8080` for the simulated hand.
@@ -117,18 +117,18 @@ pip install -r software/agent/requirements.txt
 Then add it to your agent. For Claude Code, from this folder:
 
 ```
-claude mcp add open-arm -- python "$PWD/software/agent/open_arm_mcp.py" --url http://openarm.local
+claude mcp add open-grasp -- python "$PWD/software/agent/open_grasp_mcp.py" --url http://opengrasp.local
 ```
 
-Use `--port /dev/ttyUSB0` for USB, or `--url http://localhost:8080` for the simulated hand. If `openarm.local` doesn't open, use the address that the board printed.
+Use `--port /dev/ttyUSB0` for USB, or `--url http://localhost:8080` for the simulated hand. If `opengrasp.local` doesn't open, use the address that the board printed.
 
-The agent can choose grips, move the wrist, open and stop. It can also rehearse a sequence on a simulated hand, run it, and save it as a skill to replay later without working it out again. Skills are kept in `~/.open-arm/skills`.
+The agent can choose grips, move the wrist, open and stop. It can also rehearse a sequence on a simulated hand, run it, and save it as a skill to replay later without working it out again. Skills are kept in `~/.open-grasp/skills`.
 
 It has no tool for turning the hand on, setting travel or sending servo angles. Those are for a person. That prevents mistakes, but it isn't a security lock: an agent that can run other commands on your computer could reach the page itself.
 
 ## Commands
 
-Send one JSON object per line over USB, or post it to `/api/do` with the header `X-Open-Arm: agent`.
+Send one JSON object per line over USB, or post it to `/api/do` with the header `X-Open-Grasp: agent`.
 
 | Command | Values |
 |---|---|

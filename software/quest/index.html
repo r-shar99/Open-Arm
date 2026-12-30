@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Open Arm for Quest</title>
+<title>Open Grasp for Quest</title>
 <style>
 body{margin:0;background:#f4f1ea;color:#24302d;font:20px/1.5 system-ui,sans-serif;padding:32px 24px}
 main{max-width:640px;margin:auto}h1{font-size:32px;margin:0 0 8px}
@@ -16,7 +16,7 @@ button:disabled{opacity:.45}:focus-visible{outline:4px solid #0f766e;outline-off
 li{margin-bottom:8px}ul{padding-left:24px}
 </style>
 <main>
-<h1>Open Arm</h1>
+<h1>Open Grasp</h1>
 <p id="msg" role="status">Enter the code from your computer to connect.</p>
 <label>Code <input id="code" inputmode="numeric" maxlength="6" autocomplete="off"></label>
 <label>Hand that drives the arm <select id="side"><option value="right">Right</option><option value="left">Left</option></select></label>
@@ -30,12 +30,10 @@ li{margin-bottom:8px}ul{padding-left:24px}
 <li><b>With Touch controllers:</b> hold the other grip to move. Trigger pinches, grip makes a fist, stick bends the wrist. A, B, X or Y stops.</li>
 </ul>
 </main>
+<script src="hand.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const FINGERS={index:"index-finger",middle:"middle-finger",ring:"ring-finger",little:"pinky-finger"};
-const PARTS=["metacarpal","phalanx-proximal","phalanx-intermediate","phalanx-distal","tip"];
-const THUMB=["metacarpal","phalanx-proximal","phalanx-distal","tip"];
 for(const k of["side","code"])$(k).value=localStorage[k]||$(k).value;
 $("flip").checked=localStorage.flip==="1";
 $("side").onchange=()=>localStorage.side=$("side").value;
@@ -61,37 +59,6 @@ $("code").oninput=()=>{localStorage.code=$("code").value;if($("code").value.leng
 $("power").onclick=()=>send({do:"enable"});$("stop").onclick=stop;
 setInterval(()=>{if($("code").value.length===6&&!busy&&(hand||session))stream({do:"status"})},1000);
 if($("code").value.length===6)send({do:"status"});
-
-// ---- reading a tracked hand ----
-const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-const mul=(a,k)=>a.map(v=>v*k),len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1));
-const deg=r=>r*180/Math.PI,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const between=(a,b)=>deg(Math.acos(clamp(dot(unit(a),unit(b)),-1,1)));
-// Total bend along a chain of joints, in degrees.
-function bend(p,names){let s=0;for(let i=2;i<names.length;i++)s+=between(sub(p[names[i-1]],p[names[i-2]]),sub(p[names[i]],p[names[i-1]]));return s}
-// Below "from" counts as open, so a relaxed hand lets the arm rest.
-const share=(v,from,to)=>clamp((v-from)/(to-from),0,1);
-function readHand(frame,source,space){
-  const p={};
-  for(const[name,joint]of source.hand){
-    const pose=frame.getJointPose(joint,space);
-    if(!pose)return null;                         // part of the hand is out of sight
-    const t=pose.transform.position;p[name]=[t.x,t.y,t.z];
-  }
-  const out={};
-  for(const f in FINGERS)out[f]=share(bend(p,PARTS.map(x=>FINGERS[f]+"-"+x)),35,216);
-  const t=THUMB.map(x=>"thumb-"+x);
-  out.bend=share(bend(p,t),30,127);
-  // The palm's own axes: along the fingers, toward the little finger, out of the palm.
-  const fwd=unit(sub(p["middle-finger-phalanx-proximal"],p.wrist));
-  let across=sub(p["pinky-finger-phalanx-proximal"],p["index-finger-phalanx-proximal"]);
-  across=unit(sub(across,mul(fwd,dot(across,fwd))));
-  const palm=mul(cross(across,fwd),source.handedness==="right"?-1:1);
-  const thumb=sub(p[t[3]],p[t[0]]);
-  out.swing=share(deg(Math.atan2(dot(thumb,palm),-dot(thumb,across))),25,125);
-  return{share:out,axes:{fwd,across,palm},gap:len(sub(p["thumb-tip"],p["index-finger-tip"]))};
-}
 
 // ---- deciding what to send ----
 let pinched=false,fistFrom=0,stopHeld=false,home=null;

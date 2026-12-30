@@ -20,7 +20,7 @@ class Web:
     def send(self, cmd):
         req = urllib.request.Request(
             self.url + "/api/do", json.dumps(cmd).encode(),
-            {"Content-Type": "application/json", "X-Open-Arm": self.client})
+            {"Content-Type": "application/json", "X-Open-Grasp": self.client})
         try:
             with self.open(req, timeout=5) as r:
                 return json.load(r)
