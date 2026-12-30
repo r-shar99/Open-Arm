@@ -45,7 +45,7 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 | Palm | Designed, in one piece. Simulation estimates about 2.0× strength at a full grip, which only just meets the target of 2, so there's no spare margin. A badly bonded print could fall to about 0.9×, so start with light grips. The weakest spot is by the middle finger's socket. It needs a lot of support when it prints. |
 | Palm, split in three | **Work in progress for the next iteration.** Three flatter slices that need about a quarter of the supported area. It's estimated at 1.93× at a full grip, just under the target of 2. |
 | Forearm, in three slices | **Ready for a trial print. Nothing has been load-tested.** With all six finger servos stalled, simulation estimates about 2.2× for the front slice alone and about 2.7× for all three bolted together. That second run used an earlier version of the slices and also gave a failing buckling result, 0.42×, blamed on thin leftover skins that have since been removed. It crashed on the cleaned slices, so the current buckling figure, about 10×, and the joining screws are hand calculations. Start with light loads. |
-| Control software | Not started |
+| Control software | First version: phone page and AI agent connection. Tested on a simulated hand, not on a real one yet. See [Control the hand](docs/CONTROL.md). |
 
 ![The forearm with its covers off](docs/images/forearm-inside.jpg)
 
@@ -59,7 +59,8 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 | [`hardware/palm-split`](hardware/palm-split) | The next iteration's three-slice palm, a work in progress |
 | [`hardware/finger-trial`](hardware/finger-trial) | A single finger on a bench block, for testing the spring |
 | [`print-plates`](print-plates) | 3MF plates with print settings, for Bambu Studio and similar slicers |
-| [`docs`](docs) | [Build guide](docs/BUILD.md), [parts list](docs/PARTS.md) and images |
+| [`software`](software) | The controller for the ESP32, a simulated hand, and the AI agent connection |
+| [`docs`](docs) | [Build guide](docs/BUILD.md), [parts list](docs/PARTS.md), [control guide](docs/CONTROL.md) and images |
 
 [`hardware/README.md`](hardware/README.md) explains the file formats and which STL is which.
 
@@ -78,6 +79,6 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 ## License
 
 - **Hardware designs and docs:** [CERN-OHL-S v2](LICENSES/CERN-OHL-S-2.0.txt). You can make, change and sell the arm, but if you distribute a changed version, you must share its design files under the same license.
-- **Code:** [Apache 2.0](LICENSES/Apache-2.0.txt). There's none in the repository yet.
+- **Code:** [Apache 2.0](LICENSES/Apache-2.0.txt).
 
 [LICENSE.md](LICENSE.md) says exactly what each one covers.
