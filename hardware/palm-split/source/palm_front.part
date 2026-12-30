@@ -1,0 +1,20 @@
+partdown 3
+part "Palm, front slice" {
+  material "PLA"
+  color "#d8ccb4"
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // Carries the pad, the thumb axle and the front wrist lug. Its flat back goes on the bed. Only the lug needs a support.
+  bone = import("palm_front.stl")
+
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame thumb_pivot = place(origin: [16.2812 mm, -13.6182 mm, 21.4490 mm], z: [-0.646349, 0.257687, -0.718213], x: [0.263478, -0.807984, -0.527011])
+  frame axle_head = place(origin: [28.1740 mm, -18.3597 mm, 34.6641 mm], z: [0.646349, -0.257687, 0.718213], x: [0.263478, -0.807984, -0.527011])
+  frame axle_nut = place(origin: [9.1713 mm, -10.7837 mm, 13.5486 mm], z: [0.646349, -0.257687, 0.718213], x: [0.069158, -0.917592, -0.391460])
+  frame pad_seat = place(origin: [0, -13 mm, 56 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame pin_front = place(origin: [0, -20.7 mm, -14 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame way = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -8.7 mm, 40 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

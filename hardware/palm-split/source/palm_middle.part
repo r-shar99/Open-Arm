@@ -1,0 +1,39 @@
+partdown 3
+part "Palm, middle slice" {
+  material "PLA"
+  color "#e9e2d2"
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // Holds the four knuckle plugs, open front and back, and the wire tubes. It prints lying on its flat back. Its ledges slope, so they print without supports.
+  bone = import("palm_middle.stl")
+
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame index_seat = place(origin: [30 mm, 0, 86 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle_seat = place(origin: [10 mm, 0, 90 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_seat = place(origin: [-10 mm, 0, 86 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame little_seat = place(origin: [-30 mm, 0, 76 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug_screw_a = place(origin: [30 mm, 12 mm, 69.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame plug_screw_b = place(origin: [10 mm, 12 mm, 73.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame plug_screw_c = place(origin: [-10 mm, 12 mm, 69.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame plug_screw_d = place(origin: [-30 mm, 12 mm, 59.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  // The thumb's axle. It leans 44 degrees from the line of the wrist, so that one sweep carries the thumb across the fingertips.
+  frame thumb_pivot = place(origin: [16.2812 mm, -13.6182 mm, 21.4490 mm], z: [-0.646349, 0.257687, -0.718213], x: [0.263478, -0.807984, -0.527011])
+  frame axle_head = place(origin: [28.1740 mm, -18.3597 mm, 34.6641 mm], z: [0.646349, -0.257687, 0.718213], x: [0.263478, -0.807984, -0.527011])
+  frame axle_nut = place(origin: [9.1713 mm, -10.7837 mm, 13.5486 mm], z: [0.646349, -0.257687, 0.718213], x: [0.069158, -0.917592, -0.391460])
+  frame pad_seat = place(origin: [0, -13 mm, 56 mm], z: [0, -1, 0], x: [1, 0, 0])
+  // The wrist's tilting axis, through the two lugs.
+  frame tilt_axis = place(origin: [0, -4 mm, -14 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame pin_front = place(origin: [0, -20.7 mm, -14 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame pin_back = place(origin: [0, 12.7 mm, -14 mm], z: [0, 1, 0], x: [1, 0, 0])
+  // Five screws hold the three slices together.
+  frame joining_0 = place(origin: [-17 mm, 12.8 mm, 57.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame joining_1 = place(origin: [29.5 mm, 12.8 mm, 50 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame joining_2 = place(origin: [-2.5 mm, 12.8 mm, 43 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame joining_3 = place(origin: [-3.4 mm, 12.8 mm, 27.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame joining_4 = place(origin: [16 mm, 12.8 mm, 9 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame front_way = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame back_way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 8.7 mm, 40 mm], z: [0, 1, 0], x: [1, 0, 0])
+}
