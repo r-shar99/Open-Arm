@@ -6,6 +6,8 @@ See [the parts list](PARTS.md) and [the status notes](../README.md#status) befor
 
 Any part printed below 100 % infill uses **gyroid**, never a grid or crisscross pattern.
 
+![The arm taken apart](images/arm-exploded.jpg)
+
 ## Tools
 
 - Soldering iron
