@@ -18,7 +18,7 @@
 | `knuckle` | 4 | PLA or PETG | 40 % gyroid infill |
 | `thumb_base`, `wrist_ring`, `palm` | 1 each | PLA or PETG | Tree supports and a brim |
 | `spool` | 8 | PLA or PETG | No supports |
-| `front_slice`, `middle_slice`, `back_slice` | 1 each | PLA or PETG | The forearm, **not ready to print yet**. Lying flat, solid, small supports |
+| `front_slice`, `middle_slice`, `back_slice` | 1 each | PLA or PETG | The forearm, **don't print it yet**. Lying flat, solid, small supports |
 | `front_cover`, `wrist_cover` | 1 each | PLA or PETG | Standing on a thin edge, with an 8 mm brim |
 | `base` | 1 | PLA or PETG | 60 % gyroid infill, no supports |
 | `spine_index` | 2 | TPU 95A | Index and ring. On its side, solid, no supports |
@@ -29,7 +29,7 @@ The other `spine_*` files (`spine_21` to `spine_38`, `spine_root` and `spine_tip
 
 ## Forearm
 
-**Not ready to print:** the strength checks are unfinished. See [the status table](../README.md#status).
+**Don't print the three slices yet:** the middle one failed its strength test when simulated by itself, and all three are now being tested together. See [the status table](../README.md#status).
 
 `front_slice` and `middle_slice` print lying on their flat backs, and `back_slice` on its flat front. The tallest is 31 mm. No print plate includes the forearm, its covers or the base yet.
 
