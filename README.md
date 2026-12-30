@@ -4,15 +4,23 @@ A bionic hand and forearm that you can mostly 3D print, built as an open platfor
 
 The aim is an arm that anyone with a 3D printer and a few electronic parts can make, with shapes that borrow from nature: material only where the load goes, and joints that flex instead of hinging on pins.
 
-![Four views of the hand](docs/images/hand-views.png)
+![The full arm, with its covers on and with them off](docs/images/arm.jpg)
 
-*An earlier render. The current palm is smoother: see [palm smoothing](docs/images/palm-smoothing.png).*
+*Rendered from the current design files, with the covers on and off. The tendon lines and wiring aren't shown.*
 
 ## How it works
 
 - **Fingers:** rigid printed bones slide onto one flexible TPU spine. The spine is printed bent back, so it springs the finger open again.
 - **Tendons:** one braided line closes each finger. Six servos in the forearm drive the fingers and thumb, and two more nod and tilt the wrist.
 - **Frame:** the palm, base and forearm were shaped by topology optimisation, then smoothed. The forearm is three slices that print lying flat and bolt together.
+
+![The hand open, pinching and gripping](docs/images/hand-poses.jpg)
+
+*Three poses of the 3D model: relaxed, pinch and grip.*
+
+![The arm taken apart](docs/images/arm-exploded.jpg)
+
+*From the front (left) to the back: covers, front slice, finger servos and spools, middle slice, wrist servos and back slice. The hand sits on top and the base below.*
 
 ## Status
 
@@ -25,7 +33,9 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 | Forearm, in three slices | Fitted in the full arm design with both covers, and nothing touched when each joint was moved through its range one at a time. **Don't print the three slices yet:** their strength isn't confirmed. The front slice is an estimated pass, at about 2.2× with all six finger servos stalled. The middle slice failed when simulated by itself, so all three are now being tested together as one. The back slice has no result of its own, and the joining screws have only been estimated by hand. |
 | Control software | First version: phone page and AI agent connection. Tested on a simulated hand, not on a real one yet. See [Control the hand](docs/CONTROL.md). |
 
-![The three-slice forearm](docs/images/forearm-three-slice.png)
+![The forearm with its covers off](docs/images/forearm-inside.jpg)
+
+*The three-slice forearm with its covers off. Six servos pull the fingers and thumb, and two on the side move the wrist.*
 
 ## What's here
 
