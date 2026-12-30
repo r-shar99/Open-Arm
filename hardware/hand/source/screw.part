@@ -4,7 +4,7 @@ part "M3 button screw" {
   color "#b9bdc1"
   bought
   designation "ISO 7380 M3 x {length:mm}"
-  param length = 8 mm in 5..20 mm "Length"
+  param length = 8 mm in 5..40 mm "Length"
   sketch head_plan on xy { head = circle(d: 5.7 mm) }
   head = extrude(head_plan, 1.65 mm)
   crown = fillet(edges(head.top, head.sides), 1 mm)
