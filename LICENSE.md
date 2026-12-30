@@ -4,8 +4,9 @@ Copyright 2026 the Open Grasp contributors.
 
 | What | License |
 |---|---|
-| Hardware designs and their documentation: everything in `hardware/` and `docs/`, and the README | [CERN Open Hardware Licence Version 2, Strongly Reciprocal](LICENSES/CERN-OHL-S-2.0.txt) (`CERN-OHL-S-2.0`) |
-| Software and firmware: any code added to this repository, unless a file says otherwise | [Apache License 2.0](LICENSES/Apache-2.0.txt) (`Apache-2.0`) |
+| Hardware designs and their documentation: everything in `hardware/` and `docs/`, the README, and the simulator's hand model built from those designs (`software/sim/model.bin` and `model.json`) | [CERN Open Hardware Licence Version 2, Strongly Reciprocal](LICENSES/CERN-OHL-S-2.0.txt) (`CERN-OHL-S-2.0`) |
+| Software and firmware: all other code in this repository, unless a file says otherwise | [Apache License 2.0](LICENSES/Apache-2.0.txt) (`Apache-2.0`) |
+| Third-party code in `software/sim/lib` | MIT: [three.js](software/sim/lib/three-LICENSE.txt) and [cannon-es](software/sim/lib/cannon-es-LICENSE.txt) |
 
 ## Hardware notice
 
