@@ -1,0 +1,10 @@
+partdown 3
+part "PTFE tube, bent" {
+  material "PTFE" (density: 2200 kg/m3)
+  color "#f4f4f0"
+  bought
+  designation "PTFE tube, 4 mm outside, 2 mm inside, 80 mm long"
+  // It bends as it is pushed into the block.
+  guide = tube(along: [[0, 0, 0], [0, 0, -39.5 mm], [0, 42 mm, -39.5 mm]], d: 4 mm, bend: 22 mm, wall: 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

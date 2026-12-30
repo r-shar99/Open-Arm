@@ -1,0 +1,12 @@
+partdown 3
+part "Palm pin" {
+  material "304 stainless"
+  color "#b9bdc1"
+  bought
+  designation "ISO 10642 M4 x 12 countersunk screw"
+  sketch side on xz { half = polygon([[0, 0], [4.2 mm, 0], [2 mm, -2.2 mm], [2 mm, -11.6 mm], [1.6 mm, -12 mm], [0, -12 mm]]) }
+  screw = revolve(side, axis: y)
+  sketch hex_plan on screw.top { hex = ngon(6, across: 2.5 mm) }
+  hex = cut(hex_plan, depth: 1.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

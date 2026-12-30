@@ -1,0 +1,57 @@
+# Open Arm
+
+A bionic hand and forearm that you can mostly 3D print, built as an open platform for exploring prosthetics, robotics and brain-computer interfaces.
+
+The aim is an arm that anyone with a 3D printer and a few electronic parts can make, with shapes that borrow from nature: material only where the load goes, and joints that flex instead of hinging on pins.
+
+![Four views of the hand](docs/images/hand-views.png)
+
+*An earlier render. The current palm is smoother: see [palm smoothing](docs/images/palm-smoothing.png).*
+
+## How it works
+
+- **Fingers:** rigid printed bones slide onto one flexible TPU spine. The spine is printed bent back, so it springs the finger open again.
+- **Tendons:** one braided line closes each finger. Six servos in the forearm drive the fingers and thumb, and two more nod and tilt the wrist.
+- **Frame:** the palm, base and original forearm were shaped by topology optimisation, then smoothed.
+
+## Status
+
+This is a work-in-progress prototype. **It isn't a medical device and hasn't been tested on a person.** All strength figures are rough simulated estimates for short loads and well-bonded prints. Have someone qualified review the design before you rely on it.
+
+| Part | State |
+|---|---|
+| Fingers, thumb, wrist ring | Designed, with print plates ready |
+| Palm | Designed. About 2.0× strength at full grip in simulation, but a badly bonded print could fall to about 0.9×, so start with light grips. It needs a lot of support; a version split into flatter parts is being worked on. |
+| Forearm, one piece | Used in the full hand design. About 2.3× with every finger servo stalled in simulation. It is 242 mm tall and needs heavy supports, so it is being replaced. |
+| Forearm, three slices | The chosen replacement. **Not ready to print:** its seven joining screws haven't been strength-checked, and it isn't merged into the full hand. The rough 2.2× estimate treats the slices as one solid piece. |
+| Control software | Not started |
+
+![The three-slice forearm](docs/images/forearm-three-slice.png)
+
+## What's here
+
+| Folder | Contents |
+|---|---|
+| [`hardware/hand`](hardware/hand) | The full hand: editable source and STL files |
+| [`hardware/forearm-three-slice`](hardware/forearm-three-slice) | The new forearm and its two covers |
+| [`hardware/finger-trial`](hardware/finger-trial) | A single finger on a bench block, for testing the spring |
+| [`print-plates`](print-plates) | 3MF plates with print settings, for Bambu Studio and similar slicers |
+| [`docs`](docs) | [Build guide](docs/BUILD.md), [parts list](docs/PARTS.md) and images |
+
+[`hardware/README.md`](hardware/README.md) explains the file formats and which STL is which.
+
+## Printing
+
+- Designed around a 256 × 256 × 250 mm printer.
+- Print the structural parts solid. Anything below 100 % infill uses **gyroid**, never a crisscross pattern.
+- Start with [one trial finger](docs/BUILD.md#first-a-trial-finger) before you print the rest.
+
+## Safety
+
+- Never run it with a cover off. Keep fingers, hair and sleeves away from the spools, wrist and hand while it's powered.
+- Fix the base to a bench. It can tip over when it's loose.
+- PLA softens near 55 °C, and a stalled servo gets hotter than that. Ease off within a few seconds of a full grip.
+
+## License
+
+No license has been chosen yet, so the usual copyright rules apply for now. The plan is to open source the platform once it's complete.

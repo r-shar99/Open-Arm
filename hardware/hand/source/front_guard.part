@@ -1,0 +1,20 @@
+partdown 3
+part "Front panel" {
+  material "PLA"
+  color "#e9e2d2"
+  // why: it needs tree supports, on the inside only, so that the outside stays clean.
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // The branches were grown by topology optimisation, for a 40 N press anywhere on the panel.
+  // why: the close web over the spools was added by hand, not optimised. Its openings are meant to keep fingertips off the turning spools and moving wires, so don't thin it out there.
+  branches = import("front_guard.stl")
+
+  frame screw_a = place(origin: [-35.6 mm, -12.5 mm, 44 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_b = place(origin: [35.6 mm, -12.5 mm, 44 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_c = place(origin: [-35.6 mm, -12.5 mm, 101 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_d = place(origin: [35.6 mm, -12.5 mm, 101 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 1.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,49 @@
+partdown 3
+part "Bench block" {
+  material "PETG"
+  color "#e9e2d2"
+  // why: it stands on its base. The slot and the wire's channel are small enough to bridge.
+  made by print(walls: 4, infill: 40, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  param base_x = 60 mm in 50..90 mm "Base width"
+  param base_y = 76 mm in 60..100 mm "Base length"
+  let tall = 60 mm
+
+  // A flat base to screw down, or to clamp by its edges.
+  sketch base_plan on xy { outline = rect(base_x, base_y, center: [0, 4 mm], corner: 12 mm) }
+  base = extrude(base_plan, 7 mm)
+  base_rim = chamfer(edges(base.top, base.sides), 1.5 mm)
+
+  // The knuckle stands on it like the back of a hand, flaring into the base.
+  sketch foot on xy(6 mm) { outline = rect(34 mm, 46 mm, center: [0, 5 mm], corner: 12 mm) }
+  sketch calf on xy(16 mm) { outline = rect(23 mm, 34 mm, center: [0, 5 mm], corner: 9 mm) }
+  sketch shin on xy(32 mm) { outline = rect(17 mm, 21 mm, center: [0, 1.6 mm], corner: [4 mm, 4 mm, 7 mm, 7 mm]) }
+  sketch neck on xy(50 mm) { outline = rect(16 mm, 17.8 mm, center: [0, 0.4 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  sketch crown on xy(tall + 3.45 mm) { outline = rect(16 mm, 17.7 mm, center: [0, 0.35 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  knuckle = loft([foot, calf, shin, neck, crown])
+
+  // The palm side slopes away so that the joint folds 80 degrees. The lip at the back is the stop.
+  sketch ends_side on yz {
+    high_end = polygon([[4.3 mm, tall + 20 mm], [4.3 mm, tall - 1.5 mm], [0.9 mm, tall - 1.5 mm], [-20 mm, tall - 1.5 mm - 20.9 mm * tan(26 deg)], [-20 mm, tall + 20 mm]])
+  }
+  ends = cut(ends_side)
+
+  // The slot for the spine's root, open on the right.
+  sketch slot_side on yz(10 mm) {
+    strap = rect(3.4 mm, 30 mm, center: [2.6 mm, tall - 5.2 mm])
+    web = rect(9.6 mm, 7.9 mm, center: [-2.2 mm, tall - 14.25 mm])
+    outline = strap + web
+  }
+  slot = cut(slot_side, depth: 13.6 mm)
+
+  // The wire's PTFE tube turns down through the block and leaves at the back, away from the finger.
+  channel = cut(along: [[1.6 mm, -4.2 mm, tall + 10 mm], [1.6 mm, -4.2 mm, 16 mm], [1.6 mm, 60 mm, 16 mm]], d: 4.3 mm, bend: 22 mm)
+
+  // Four M4 screws.
+  screws = hole(base.top, at: grid(center: [0, 4 mm], count: [2, 2], step: [base_x - 14 mm, base_y - 14 mm]), d: 4.5 mm)
+
+  frame seat = place(origin: [0, 2.6 mm, tall - 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tube_seat = place(origin: [1.6 mm, -4.2 mm, tall - 4.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

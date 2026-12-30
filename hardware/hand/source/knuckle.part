@@ -1,0 +1,58 @@
+partdown 3
+part "Knuckle plug" {
+  material "PLA"
+  color "#e9e2d2"
+  // why: supports stay off, since they would clog the wire channels and sockets. The few small ledges print well enough without.
+  made by print(walls: 4, infill: 40, supports: false)
+  or made by print(walls: 4, infill: 40, supports: false), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param plug = 24 mm in 20..30 mm "Depth below the joint"
+  param width = 16 mm in 14..20 mm "Width"
+  param depth = 17 mm in 16..20 mm "Depth"
+  param line_d = 2.4 mm in 1.5..3 mm "Line channel"
+
+  // Joint geometry, shared by every rigid part of the hand.
+  let py = 2.6 mm
+  let line_y = -4.2 mm
+  let slack = 0.2 mm
+  let lip = 3.1 mm
+  let t_max = 2.4 mm
+
+  // The body, a rounded bar that drops into the palm's pocket.
+  sketch section on xy(-plug) { bar = rect(width, depth, corner: 5.5 mm) }
+  body = extrude(section, plug + lip)
+  lead_in = chamfer(edges(body.start, body.sides), 1 mm)
+
+  // Upper end: a 28 degree bevel on the palm side lets the joint fold 80 degrees, and the lip at the back stops it bending backwards.
+  let end_shape = formula(is: polygon([[py + 2.2 mm, -20 mm], [py + 2.2 mm, 0], [py - 1.6 mm, 0], [-30 mm, (30 mm + py - 1.6 mm) * tan(28 deg)], [-30 mm, -20 mm]]))
+  sketch ends_plan on yz {
+    high = mirror(end_shape(), across: x)
+  }
+  ends = cut(ends_plan)
+
+  // Keyed socket for the TPU head, open on one side only.
+  let socket = formula(is: rect(5 mm + 2 * slack, 5 mm + 2 * slack, center: [py, 4.3 mm], corner: 1.5 mm) + rect(t_max + 0.4 mm, 6 mm, center: [py, 2 mm]))
+  sketch sockets_plan on yz(6.2 mm) {
+    high = mirror(socket(), across: x)
+  }
+  sockets = cut(sockets_plan, depth: 40 mm)
+
+  // Hole for the filament lock pin, from the back.
+  frame back = place(origin: [0, depth / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch pins_plan on back { pins = circle(d: 1.9 mm, center: [0, 4.3 mm]) }
+  pin_holes = cut(pins_plan, depth: depth / 2 - py + 3.6 mm)
+
+  // The pulling line runs along the palm side.
+  sketch line_plan on xy { channel = circle(d: line_d, center: [0, line_y]) }
+  line_channel = cut(line_plan)
+
+  // Heat-set insert for the M3 screw that holds the plug in the palm.
+  sketch insert_plan on back { insert = circle(d: 4 mm, center: [0, 16.5 mm]) }
+  insert_hole = cut(insert_plan, depth: 7 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame high_pivot = place(origin: [0, py, 0], z: [1, 0, 0], x: [0, 0, 1])
+  // Lying on its closed side, the layers run along the finger and the sockets need no supports.
+  frame print_bed = place(origin: [width / 2, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

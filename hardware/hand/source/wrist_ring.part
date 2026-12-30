@@ -1,0 +1,17 @@
+partdown 3
+part "Wrist ring" {
+  material "PLA"
+  color "#e9e2d2"
+  // why: it needs tree supports. They can leave crumbs in the small wire holes, so clear those with a steel wire.
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // The small bone in the middle of the wrist. The forearm holds it at the sides and the palm at the front and back, and the finger wires pass through its slot.
+  // why: it is nearly all bearing, so there was nothing worth optimising.
+  bone = import("wrist_ring.stl")
+
+  frame nod_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame tilt_axis = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame print_bed = place(origin: [0, -9.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,39 @@
+partdown 3
+part "Bone 2" {
+  material "PETG"
+  color "#e9e2d2"
+  // why: it lies on its closed side, so the layers run along the finger and the slots need no supports.
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A bone with a waist, open on one side so that it slides onto the red spine.
+  sketch knuckle_low on xy(-3.45 mm) { outline = rect(16 mm, 17.70 mm, center: [0, 0.350 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  sketch low on xy(3 mm) { outline = rect(16 mm, 17.80 mm, center: [0, 0.400 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  sketch waist on xy(11.0 mm) { outline = rect(16 mm, 16.90 mm, center: [0, -0.050 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  sketch high on xy(19 mm) { outline = rect(16 mm, 17.80 mm, center: [0, 0.400 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  sketch knuckle_high on xy(25.45 mm) { outline = rect(16 mm, 17.70 mm, center: [0, 0.350 mm], corner: [3.5 mm, 3.5 mm, 6.5 mm, 6.5 mm]) }
+  body = loft([knuckle_low, low, waist, high, knuckle_high])
+
+  // The palm side slopes away at both ends, so that the joint folds 80 degrees. The lips left at the back meet the next bone and stop it bending backwards.
+  sketch ends_side on yz {
+    low_end = polygon([[4.3 mm, -20 mm], [4.3 mm, 1.5 mm], [0.9 mm, 1.5 mm], [-20 mm, 1.5 mm + 20.9 mm * tan(26 deg)], [-20 mm, -20 mm]])
+    high_end = polygon([[4.3 mm, 42 mm], [4.3 mm, 20.5 mm], [0.9 mm, 20.5 mm], [-20 mm, 20.5 mm - 20.9 mm * tan(26 deg)], [-20 mm, 42 mm]])
+  }
+  ends = cut(ends_side)
+
+  // The slot for the spine, and the gap where its web comes through to the pad.
+  sketch slot_side on yz(10 mm) {
+    strap = rect(3.4 mm, 42 mm, center: [2.6 mm, 11.0 mm])
+    web = rect(30 mm, 5.40 mm, center: [-12.4 mm, 11.0 mm])
+    outline = strap + web
+  }
+  slot = cut(slot_side, depth: 13.6 mm)
+
+  // The PTFE tube guides the wire and locks the spine in.
+  sketch tube_plan on xy { tube = circle(d: 4.3 mm, center: [1.6 mm, -4.2 mm]) }
+  tube_hole = cut(tube_plan)
+
+  frame seat = place(origin: [0, 2.6 mm, 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tube_seat = place(origin: [1.6 mm, -4.2 mm, 4.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-8 mm, 0, 11.0 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

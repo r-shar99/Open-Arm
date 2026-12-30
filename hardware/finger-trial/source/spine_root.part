@@ -1,0 +1,20 @@
+partdown 3
+part "Spine in block" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#c4122f"
+  // why: this stretch belongs to the one-piece spine. It is drawn apart only so that the finger can curl on the screen.
+  bought
+  designation ""
+
+  sketch side on yz(-3.4 mm) {
+    strap = rect(3 mm, 18.5 mm, center: [0, -9.25 mm])
+    web = rect(9.4 mm, 7 mm, center: [-4.7 mm, -13 mm])
+    ends = circle(d: 2.8 mm)
+    outline = strap + web - ends
+  }
+  body = extrude(side, 10 mm)
+  sketch hole_plan on xy { tube = circle(d: 4 mm, center: [1.6 mm, -6.8 mm]) }
+  tube_hole = cut(hole_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame high_pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

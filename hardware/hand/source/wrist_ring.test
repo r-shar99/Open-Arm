@@ -1,0 +1,62 @@
+{
+ "title": "Wrist ring (edited)",
+ "format": "5.162",
+ "target": 2,
+ "body": "wrist_ring",
+ "inputs": [
+  "low_spools[0].r = 9.5 mm"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d18sc08w2112647576;axis=z;parts=0zr38,5,0 1z044,2,0 2igei,1,0 3tqyo,4,4 4h9r5,8,0 6ohqt,1,0 6udwg,3,0 743im,1,0 8bomd,1,0 8mkns,1,0 9jfrm,1,0 bhrx8,2,0 cahis,3,0 czyni,46,0 eweto,1,1 fkw2h,1,0 g3q6m,1,0 gvpk5,4,0 i51pu,1,0 ikgly,1,0 j90li,2,0 jhzzr,2,0 jn72n,2,0 lk4eo,1,0 lppa0,2,2 lwoyr,1,0 m2etr,1,0 mpvj2,1,1 ojxsz,1,0 p00gz,14,0 q47zx,1,0 qls5a,14,0 r893s,1,0 rf79r,1,0 svprk,1,1 tbywq,1,0 u0mdy,1,0 u63yu,1,0 unoh7,1,0 xwdri,1,0 zk1h7,8,0 zldjx,1,0;3tqyo:contact=-20,20,-20,-4.194,-4.194,16,-16,4.2,4.2,20 -9.5,9.5,-9.5,-4.194,-4.194,4.7,-4.7,4.2,4.2,9.5 -9.601,9.602,-4.199,-4.199,-4.199,-4.199,4.199,4.199,4.199,4.199;eweto:contact=-20,20,-1.514,20 -9.5,9.5,-9.5,9.5 -9.601,9.602,0.755,9.602;lppa0:contact=-20,20,-20,20,-20,20 -9.5,9.5,-3,-3,3,3 -9.601,9.602,-3,-3,3,3;mpvj2:contact=-20,20,-20,20 -9.5,9.5,-9.5,9.5 -9.601,9.602,-9.601,7.1;svprk:contact=-20,20,-20,20 -9.5,9.5,-9.5,9.5 -9.601,9.602,-7.001,9.602;mpvj2:material=PLA;3tqyo:material=304 stainless;svprk:material=PLA;low_spools[0].r %3D 9.5 mm @ low_spools[0].r:mm1:9.5 @ low_spools[0].r %3D 9.5=true;mpvj2:layout=21600,0,-0.4,11.7,-114,40,19,19.2;3tqyo:layout=403,16.4,0,0,0,40,19,19.2;svprk:layout=8790,0,-0.9,-0.3,44.8,40,19,19.2;#=1cjfk10",
+  "touches": "0=1;0:mpvj2=1;0:3tqyo=0.79;0:svprk=1;1=1;1:mpvj2=1;1:3tqyo=0.81;1:svprk=1;2=1;2:mpvj2=1;2:3tqyo=0.92;2:svprk=1;3=1;3:mpvj2=1",
+  "strength": "formed=",
+  "answer": "source=d18sc08w2112647576;axis=z;solid=1029069913;strength=1476611304;up=[0,0,1];asked=618552618;seconds=28",
+  "edges": "ue66a1=none"
+ },
+ "partBox": [
+  [-20,-9.5,-9.6],
+  [20,9.5,9.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "clamps": [
+  {
+   "name": "Front pin",
+   "faces": [
+    "bone hole [0,1,0] from [-2.8,-9.5,-2.8] to [2.8,-2.3,2.8] 0t7z-m3x4-314-j0bz"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Back pin",
+   "faces": [
+    "bone hole [0,1,0] from [-2.8,2.3,-2.8] to [2.8,9.5,2.8] 0t7z-o4ff-314-j0bz"
+   ],
+   "force": [0,0,"-350 N"],
+   "supports": false
+  },
+  {
+   "name": "Right pin",
+   "faces": [
+    "bone hole [1,0,0] from [14.6,-2.8,-2.8] to [20,2.8,2.8] 0t7z-s0yb-303-j0bz"
+   ],
+   "force": [0,0,"132.411355 N"],
+   "supports": true
+  },
+  {
+   "faces": [
+    "bone freeform [-0.02,0,0] from [-20,-9.5,-9.6] to [20,9.5,9.6] 0t7z-rmna-424-320i-rskr"
+   ],
+   "spot": ["-8.46 mm","9.31 mm","-8.14 mm"],
+   "force": [0,"113.017707 N","74.2732254 N"],
+   "supports": true
+  }
+ ],
+ "original": {
+  "mark": 2709455915,
+  "setup": "{\"title\":\"Wrist ring\",\"target\":2,\"partBox\":[[-20,-9.5,-9.6],[20,9.5,9.6]],\"partUp\":[0,0,1],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"Front pin\",\"faces\":[\"bone hole [0,1,0] from [-2.8,-9.5,-2.8] to [2.8,-2.3,2.8] 0t7z-m3x4-314-j0bz\"]}],\"forces\":[{\"name\":\"Back pin\",\"faces\":[\"bone hole [0,1,0] from [-2.8,2.3,-2.8] to [2.8,9.5,2.8] 0t7z-o4ff-314-j0bz\"],\"newtons\":[0,0,-350],\"supports\":false},{\"name\":\"Right pin\",\"faces\":[\"bone hole [1,0,0] from [14.6,-2.8,-2.8] to [20,2.8,2.8] 0t7z-s0yb-303-j0bz\"],\"newtons\":[0,0,350],\"supports\":true},{\"name\":\"Left pin\",\"faces\":[\"bone hole [1,0,0] from [-20,-2.8,-2.8] to [-14.6,2.8,2.8] 0t7z-m3x4-303-j0bz\"],\"newtons\":[0,0,350],\"supports\":true}],\"madeFor\":{\"loads\":\"source=d89lyst2872134742;axis=z;parts=2igei,1,0 2w0xw,1,0 3tqyo,2,2 4h9r5,8,0 6ohqt,1,0 8mkns,1,0 aaorg,3,0 bfedu,1,0 bt7f7,1,0 cahis,3,0 czyni,48,0 eweto,1,0 fhbjh,1,0 fmy1b,2,2 g3q6m,1,0 gvpk5,4,0 ikgly,1,0 jhzzr,2,0 jmy5d,1,0 jn72n,2,0 jxspa,1,0 lac4k,2,0 lk4eo,1,0 lzclx,1,0 mpvj2,1,1 ojxsz,1,0 qx60j,1,0 svprk,1,1 tbywq,1,0 u63yu,1,0 v3zb6,2,0 wihh7,15,0 xwdri,1,0 zk1h7,8,0;3tqyo:contact=-20,20,-4.194,-4.194,4.2,4.2 -9.5,9.5,-9.5,4.7,-4.7,9.5 -9.601,9.602,-4.199,-4.199,4.199,4.199;fmy1b:contact=-20,20,-20,15.5,-15.5,20 -9.5,9.5,-4.2,-4.2,4.2,4.2 -9.601,9.602,-4.2,-4.2,4.2,4.2;mpvj2:contact=-20,20,-20,20 -9.5,9.5,-9.5,9.5 -9.601,9.602,-9.601,6.561;svprk:contact=-20,20,-20,20 -9.5,9.5,-9.5,9.5 -9.601,9.602,-7,9.602;mpvj2:material=PETG;3tqyo:material=304 stainless;svprk:material=PLA;low_spools[0].r %3D 9.5 mm @ low_spools[0].r:mm1:9.5 @ low_spools[0].r %3D 9.5=true;mpvj2:layout=24100,0,-0.5,13.8,-114.2,40,19,19.2;fmy1b:layout=168,20.5,0,0,0,40,19,19.2;3tqyo:layout=202,10.7,0,0,0,40,19,19.2;svprk:layout=8780,0,-0.8,-0.2,44.9,40,19,19.2;#=1rwqugh\",\"touches\":\"0=1;0:mpvj2=1;0:3tqyo=0.79;0:svprk=1;1=1;1:mpvj2=1;1:3tqyo=0.81;1:svprk=1;2=1;2:mpvj2=1;2:fmy1b=1;2:svprk=1;3=1;3:mpvj2=1;3:fmy1b=1;3:svprk=1\"},\"format\":\"5.162\"}"
+ }
+}
