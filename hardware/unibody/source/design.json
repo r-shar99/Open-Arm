@@ -1,0 +1,29 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T19:38:40Z"
+ },
+ "title": "Tendon robot hand",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Close the hand around a bottle"
+  },
+  {
+   "title": "Build it",
+   "about": "Print, string and assemble the hand"
+  },
+  {
+   "title": "Tune springs",
+   "about": "Stiffer or softer finger return"
+  },
+  {
+   "title": "Show wiring",
+   "about": "Servos, driver board and supply"
+  }
+ ]
+}

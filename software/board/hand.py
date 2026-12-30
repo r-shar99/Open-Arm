@@ -34,7 +34,7 @@ SHAPES = {
 }
 
 DEFAULTS = {
-    # Servo board outputs, from step 19 of the build guide.
+    # Servo board outputs, from the build guide.
     "channels": {"ring": 0, "middle": 1, "swing": 2, "little": 3, "index": 4,
                  "bend": 5, "nod": 6, "tilt": 7},
     # 1 if the servo angle grows as the finger closes, otherwise -1.

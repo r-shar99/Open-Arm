@@ -1,0 +1,13 @@
+partdown 3
+part "One-piece spine, little finger" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#c4122f"
+  // why: it lies on its side, so the layers run along each bend and it needs no supports.
+  made by print(walls: 6, infill: 100, supports: false)
+
+  // One red piece: the root that keys into the knuckle, the springs of three joints, and the grip pads.
+  // why: it is printed curved back, so that its springs already press when the finger is straight.
+  spine = import("spine_little.stl")
+
+  frame print_bed = place(origin: [-6.6 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

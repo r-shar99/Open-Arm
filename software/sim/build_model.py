@@ -5,7 +5,7 @@
   python software/sim/build_model.py
 
 Run it again when the hand's shape changes. Sizes and joints come from
-hardware/hand/source, so check them here too if those change.
+hardware/split/source, so check them here too if those change.
 """
 import json
 from pathlib import Path
@@ -14,13 +14,14 @@ import numpy as np
 from fast_simplification import simplify
 
 HERE = Path(__file__).resolve().parent
-STL = HERE.parent.parent / "hardware" / "hand" / "stl"
+STL = HERE.parent.parent / "hardware" / "split" / "stl"
 WHITE, RED = 0, 1
 BONE = (0, -2.6, -1.5)                    # puts a bone's joint at its origin
 
 
 def load(name):
-    raw = (STL / (name + ".stl")).read_bytes()
+    path = STL / (name + ".stl")
+    raw = (path if path.exists() else STL / "model-only" / path.name).read_bytes()
     kind = np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
     count = int.from_bytes(raw[80:84], "little")
     v = np.frombuffer(raw, kind, count, 84)["v"].reshape(-1, 3)
@@ -51,7 +52,8 @@ LINKS = {
                 ("middle_slice", (0, 0, 0), WHITE, 3500), ("front_slice", (0, 0, 0), WHITE, 5000),
                 ("front_cover", (0, 0, 0), WHITE, 5000), ("wrist_cover", (0, 0, 0), WHITE, 6000)],
     "ring": [("wrist_ring", (0, 0, 0), WHITE, 1200)],
-    "palm": [("palm", (0, 0, 0), WHITE, 14000), ("palm_pad", None, RED, 2500)]
+    "palm": [("palm_front", (0, 0, 0), WHITE, 4500), ("palm_middle", (0, 0, 0), WHITE, 7000),
+             ("palm_back", (0, 0, 0), WHITE, 3000), ("palm_pad", None, RED, 2500)]
             + [("knuckle", at, WHITE, 500) for at in ((30, 0, 86), (10, 0, 90), (-10, 0, 86), (-30, 0, 76))],
     "thumb0": [("thumb_base", (0, 0, 0), WHITE, 4000)],
     "thumb1": [("bone_34", BONE, WHITE, 1000), ("spine_34", (0, 0, 0), RED, 700)],

@@ -1,0 +1,993 @@
+{
+ "title": "Build it",
+ "about": "Print it, assemble it and string it",
+ "show": "build",
+ "format": "4.162",
+ "inputs": [
+  "low_spools[0].r = 9.5 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament, 1.75 mm",
+   "parts": [
+    "base.part",
+    "middle_slice.part",
+    "front_slice.part",
+    "back_slice.part",
+    "front_cover.part",
+    "wrist_cover.part",
+    "wrist_ring.part",
+    "palm_middle.part",
+    "palm_front.part",
+    "palm_back.part",
+    "knuckle.part",
+    "thumb_base.part",
+    "spool.part",
+    "bone_35.part",
+    "bone_38.part",
+    "bone_29.part",
+    "bone_34.part",
+    "bone_22.part",
+    "bone_23.part",
+    "bone_21.part",
+    "tip_22.part",
+    "tip_24.part",
+    "tip_26.part"
+   ],
+   "note": "About {parts.mass as mass}, plus small supports and brims. Keep the offcuts: they become the lock pins.\nDry it for about 6 hours at 45 to 50 °C if it has been out in damp air.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, 1.75 mm, red",
+   "parts": [
+    "spine_index.part",
+    "spine_middle.part",
+    "spine_little.part",
+    "spine_thumb.part",
+    "palm_pad.part"
+   ],
+   "note": "About {parts.mass as mass} for five spines and the palm pad, plus 150 mm for the thumb's return cord. Get 95A: softer won't push back as hard.",
+   "inputs": [
+    "material = TPU 95A"
+   ]
+  },
+  {
+   "name": "M3 heat-set insert, 4 mm long, for a 4 mm hole",
+   "count": 64,
+   "note": "58 used."
+  },
+  {
+   "name": "M4 heat-set insert, 5 mm long, for a 5.6 mm hole",
+   "count": 4,
+   "note": "For the wrist ring."
+  },
+  {
+   "name": "M3 × 6 button-head screw",
+   "count": 12,
+   "note": "10 used, to clamp the lines."
+  },
+  {
+   "name": "M3 washer",
+   "count": 32,
+   "note": "30 used, under the servo screws, whose holes are wider than M3."
+  },
+  {
+   "name": "M2 × 10 self-tapping screw",
+   "count": 36,
+   "note": "32 used, four to hold each spool to its horn."
+  },
+  {
+   "name": "PTFE tube, 4 mm outside, 2 mm inside, for the wrist",
+   "count": 1,
+   "note": "1 m. Six pieces carry the finger lines across the wrist. The short pieces in the bones are listed apart, and can come off the same roll."
+  },
+  {
+   "name": "Braided Dyneema line, 80 lb, about 0.45 mm",
+   "count": 1,
+   "note": "8 m used, so any small reel."
+  },
+  {
+   "name": "4 mm metal bead",
+   "count": 12,
+   "note": "10 used. Brass fishing beads work. They anchor the lines."
+  },
+  {
+   "name": "Superglue",
+   "count": 1,
+   "note": "For the knots, nuts and lock pins."
+  },
+  {
+   "name": "Flexible, rubber-toughened superglue",
+   "count": 1,
+   "note": "For the palm pad. A flexible contact glue works too."
+  },
+  {
+   "name": "Isopropyl alcohol",
+   "count": 1,
+   "note": "To clean both faces before gluing the pad."
+  },
+  {
+   "name": "Fine sandpaper, about 220 grit",
+   "count": 1
+  },
+  {
+   "name": "PCA9685 16-channel servo board",
+   "count": 1
+  },
+  {
+   "name": "ESP32 or Arduino board",
+   "count": 1,
+   "note": "With its USB cable and four jumper wires."
+  },
+  {
+   "name": "5 to 6 V, 15 A power supply",
+   "count": 1,
+   "note": "Eight servos can briefly pull more than this together, so move a few at a time."
+  },
+  {
+   "name": "M5 screw or clamp, for the bench",
+   "count": 4
+  }
+ ],
+ "tools": [
+  "Soldering iron",
+  "2.5 mm and 2 mm hex keys, ball end",
+  "Small Phillips screwdriver",
+  "Flush cutters",
+  "Needle-nose pliers",
+  "Hobby knife",
+  "0.4 to 0.5 mm steel wire, 0.6 m, to pull the lines through"
+ ],
+ "before": [
+  {
+   "title": "Print one finger as a trial",
+   "note": "Print one index spine, its three bones and one knuckle plug first.\nThe bones should slide onto the spine from the side by hand. The finger should sit straight against its back stops and snap open when you let go.\nToo tight or loose: tune the flow and print again before the rest.\nThen hold it fully closed for an hour, let go, wait 10 minutes and note how far short of straight it stops. If that is more than about 10 degrees, change the springs before you build the rest."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "spine_index.part",
+    "spine_middle.part",
+    "spine_little.part",
+    "spine_thumb.part",
+    "palm_pad.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the red TPU parts",
+     "note": "Dry the filament first: damp TPU prints weak and stringy.\nFeed it from an outside spool, not the AMS: TPU 95A jams there.\nThe five spines lie on their side, solid, slow and with no supports. They come off bent back, which is right.\nPrint the index spine twice: the ring finger is the same.\nThe palm pad lies on its flat back. It needs no supports either.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bone_35.part",
+    "bone_38.part",
+    "bone_29.part",
+    "bone_34.part",
+    "bone_22.part",
+    "bone_23.part",
+    "bone_21.part",
+    "tip_22.part",
+    "tip_24.part",
+    "tip_26.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the white bones lying down",
+     "note": "Flat closed side on the bed, slots facing up. No supports and no brim.\nThe bed edges are beveled, not round, so the undersides should come out clean.\nPrint them solid. PLA slowly gives way under a hard grip held for hours, so let the hand open when it isn't in use.\nA piece of PTFE tube should slide through each round hole.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "thumb_base.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print and clean the thumb base",
+     "note": "Use tree supports and a brim.\nPick the supports out of the socket with a knife.\nPush the steel wire through the wire holes. It must slide freely.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_slice.part",
+    "middle_slice.part",
+    "back_slice.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the three forearm slices lying flat",
+     "note": "Each lies on its flat cut face, and none is more than about 31 mm tall. They need only small supports.\nPrint them solid.\nPush the steel wire through every wire hole before you go on.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Melt 49 inserts into the slices",
+     "note": "30 for the servos, 8 for the two covers, 4 underneath, and 7 in the flat back of the front slice for the joining screws.\nIron at about 200 to 210 °C, since PLA softens early. Push slowly, stop flush and let each one cool."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_cover.part",
+    "wrist_cover.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the two covers",
+     "note": "Each stands on a thin edge, about 105 to 109 mm tall, so give it an 8 mm brim.\nDon't open up the web: it is meant to keep fingertips off the spools.\nIf a strand breaks, glue it back.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "palm_front.part",
+    "palm_middle.part",
+    "palm_back.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the three palm slices lying flat",
+     "note": "Each lies on its flat cut face, and the tallest is about 21 mm. Only the wrist lug on the front slice should need a support.\nPrint them solid.\nClear the six tube holes until a piece of PTFE tube slides in. The two on the thumb side curve, so use the steel wire there.\nClear the axle holes until an M4 screw turns freely.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Melt five inserts into the front palm slice",
+     "note": "They go in its flat back, for the joining screws.\nIron at about 200 to 210 °C. Push slowly, stop flush and let each one cool."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wrist_ring.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Melt four M4 inserts into the ring",
+     "note": "One in each end and one in the front and back.\nIron at 200 to 210 °C. They carry the whole hand, so sink them straight and flush."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "knuckle.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Melt an insert into each plug",
+     "note": "Iron at 200 to 210 °C. One in the 4 mm hole in the back. The small hole above it is for a lock pin.",
+     "do": {
+      "tool": "soldering_iron",
+      "does": "nothing",
+      "on": "insert_hole",
+      "up": "+y",
+      "from": "+y"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "spool.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Start the clamp screws",
+     "note": "Run an M3 × 6 button-head screw in and out of both threaded holes once, to clear them.\nCheck that a line passes in at the rim and out through the middle.",
+     "do": {
+      "tool": "hex_key",
+      "does": "nothing",
+      "on": "clamp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Trim the red spine",
+   "note": "Trim any strings, and poke the round holes clear.\nThe animation shows this same piece straightened. It's one part, so don't cut it.",
+   "moves": [
+    {
+     "on": "printed_index[0]"
+    },
+    {
+     "add": [
+      "index.root",
+      "index.spring_a",
+      "index.spine_a",
+      "index.spring_b",
+      "index.spine_b",
+      "index.spring_c",
+      "index.spine_c"
+     ],
+     "on": "printed_index[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Slide the fingertip on",
+   "note": "Work from the fingertip down.\nPush the spine's far end sideways into the slot, until it sits flush.\nThe pad ends up outside, on the front.",
+   "moves": [
+    {
+     "add": "index.tip",
+     "on": "index.spine_c",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Lock it with a short tube",
+   "note": "Cut a {index.tube_c.length as length} piece of PTFE tube.\nPush it up the round hole from below, through the red part, until it stops.\nIt should be tight in the red part. That grip holds the bone on.",
+   "moves": [
+    {
+     "add": "index.tube_c",
+     "on": "index.tip",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Add the middle bone",
+   "note": "Slide it on the same way. It only fits with the pad at the front.\nPush in a {index.tube_b.length as length} tube from below. It should sit inside the bone at both ends.",
+   "moves": [
+    {
+     "add": "index.middle",
+     "on": "index.spine_b",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "index.tube_b",
+     "on": "index.middle",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Add the long bone",
+   "note": "The same, with a {index.tube_a.length as length} tube.\nThe finger should now stay straight and refuse to bend backwards.",
+   "moves": [
+    {
+     "add": "index.proximal",
+     "on": "index.spine_a",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "index.tube_a",
+     "on": "index.proximal",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Key it into the knuckle plug",
+   "note": "Slide the square root of the spine into the plug from its open side.\nCut a 9 mm pin from 1.75 mm filament. Push it into the small hole in the back, through the red root.\nTrim it flush and touch the end with superglue.",
+   "moves": [
+    {
+     "add": "index.plug",
+     "on": "index.root",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Build the other three fingers",
+   "note": "Middle has the longest bones, little the shortest. Ring is the same as index.\nTubes: {middle.tube_a.length as length}, {middle.tube_b.length as length} and {middle.tube_c.length as length} for the middle finger, {little.tube_a.length as length}, {little.tube_b.length as length} and {little.tube_c.length as length} for the little.",
+   "moves": [
+    {
+     "add": [
+      "printed_index[1]",
+      "printed_middle",
+      "printed_little"
+     ],
+     "on": "printed_index[0]",
+     "from": "+z"
+    }
+   ],
+   "show": [
+    "middle",
+    "ring",
+    "little"
+   ]
+  },
+  {
+   "title": "Build the thumb",
+   "note": "The same way, tip first, with a {thumb.tube_b.length as length} and then a {thumb.tube_a.length as length} tube.\nThen slide the root of the spine into the thumb base from its open side, and pin it like the fingers.",
+   "moves": [
+    {
+     "on": "printed_thumb"
+    },
+    {
+     "add": [
+      "thumb.root",
+      "thumb.spring_a",
+      "thumb.spine_a",
+      "thumb.spring_b",
+      "thumb.spine_b"
+     ],
+     "on": "printed_thumb",
+     "from": [
+      0.892,
+      -0.45,
+      0.047
+     ]
+    },
+    {
+     "add": "thumb.tip",
+     "on": "thumb.spine_b",
+     "from": [
+      -0.371,
+      -0.786,
+      -0.495
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "thumb.tube_b",
+     "on": "thumb.tip",
+     "from": [
+      -0.892,
+      0.45,
+      -0.047
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "thumb.segment",
+     "on": "thumb.spine_a",
+     "from": [
+      -0.371,
+      -0.786,
+      -0.495
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "thumb.tube_a",
+     "on": "thumb.segment",
+     "from": [
+      -0.892,
+      0.45,
+      -0.047
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "thumb.base",
+     "on": "thumb.root",
+     "from": [
+      -0.371,
+      -0.786,
+      -0.495
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the three palm slices together",
+   "note": "Lay the front slice pad side down. Set the middle slice on it, then the back slice.\nRun five M3 × 25 screws in from the back. Start them all, then tighten evenly until they are snug.",
+   "moves": [
+    {
+     "add": "palm_front",
+     "on": "palm",
+     "from": "-y"
+    },
+    {
+     "add": "palm_back",
+     "on": "palm",
+     "from": "+y"
+    },
+    {
+     "add": "palm_screws",
+     "on": "palm_back",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Put the thumb on its axle",
+   "note": "Drop the M4 nut into its slot at the front of the heel.\nSlide the thumb's barrel in from the front, its tooth to the back.\nRun the M4 × 35 screw through from the outer side into the nut. Tighten, back off a quarter turn, and lock the nut with a drop of superglue.\nIt should swing a full 100 degrees by its own weight.",
+   "moves": [
+    {
+     "add": "thumb_axle_nut",
+     "on": "palm",
+     "from": [
+      -0.32,
+      -0.946,
+      -0.051
+     ]
+    },
+    {
+     "add": "thumb.base",
+     "on": "palm",
+     "from": [
+      -0.32,
+      -0.946,
+      -0.051
+     ]
+    },
+    {
+     "add": "thumb_axle",
+     "on": "palm",
+     "from": [
+      0.646,
+      -0.258,
+      0.718
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Stick the palm pad on",
+   "note": "Try it dry first: flat back on the flat seat, creases toward you, wavy edge toward the fingers.\nSand both faces lightly. Wipe them with isopropyl alcohol and let them dry.\nSpread a thin, even layer of flexible superglue right to the pad's edge. Press it down, hold for a minute, and leave it 24 hours before the hand grips anything.\nUse the flexible, rubber-toughened kind: ordinary superglue can crack where the soft pad bends. A flexible contact glue works too.",
+   "moves": [
+    {
+     "add": "palm_pad",
+     "on": "palm",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Fit the thumb's return cord",
+   "note": "Use a 150 mm piece of the red TPU filament.\nMelt a 4 mm ball onto one end with the soldering iron. Thread the other end into the thumb's upper groove, round it, and up through the hole to the back of the palm.\nMark it 51 mm from the ball. Pull the mark out, cut 4 mm past it, melt a second ball, and let it snap back into its pocket.\nThe thumb should spring open by itself. If it's lazy, make a cord 2 mm shorter."
+  },
+  {
+   "title": "Drop the fingers into the palm",
+   "note": "Pads face the front.\nFix each with one M3 × 10 screw from the back of the palm.",
+   "moves": [
+    {
+     "add": "index.plug",
+     "on": "palm",
+     "from": "+z"
+    },
+    {
+     "add": "middle",
+     "on": "palm",
+     "from": "+z"
+    },
+    {
+     "add": "ring",
+     "on": "palm",
+     "from": "+z"
+    },
+    {
+     "add": "little",
+     "on": "palm",
+     "from": "+z"
+    },
+    {
+     "add": "plug_screws",
+     "on": "palm",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the three slices together",
+   "note": "Lay the front slice face down. Set the middle slice on it, then the back slice.\nRun six M3 × 30 screws in from the back: four low, one on the left halfway up, and one at the top left. Start them all, then tighten evenly until they are snug.\nLeave out the seventh, at the top right: the wrist servos slide in past it.",
+   "moves": [
+    {
+     "add": "front_slice",
+     "on": "forearm",
+     "from": "-y"
+    },
+    {
+     "add": "back_slice",
+     "on": "forearm",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "long_screws[0]",
+      "long_screws[1]",
+      "long_screws[2]",
+      "long_screws[3]",
+      "long_screws[4]",
+      "long_screws[5]"
+     ],
+     "on": "back_slice",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hold the ring in the front slice",
+   "note": "Press a bronze bushing into each of the two lugs on top, from the inside, until it's flush.\nPut the ring between them, slot running left to right.\nRun one M4 × 12 countersunk screw through each lug into the ring. Tighten until the head touches, then back off a quarter turn.\nThe ring must swing freely. Lock the thread only with a drop of superglue.",
+   "moves": [
+    {
+     "add": "bushings[0]",
+     "on": "front_slice",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bushings[1]",
+     "on": "front_slice",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "wrist_ring",
+     "on": "front_slice",
+     "from": "+z"
+    },
+    {
+     "add": "wrist_pins[0]",
+     "on": "front_slice",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "wrist_pins[1]",
+     "on": "front_slice",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Put the six tubes in the palm",
+   "note": "Fingers: push a PTFE tube up each hole at the wrist until it stops at the plug.\nThumb: the same with the two on the thumb side, as far as the bend.\nCut each so that 35 mm hangs out below the palm."
+  },
+  {
+   "title": "Hang the palm on the wrist",
+   "note": "Pass the six tubes through the ring's slot, all in one row, and into the six holes on top of the forearm. They stop 7 mm down.\nThe palm's lugs go in front of and behind the ring. Fix them with the other two M4 × 12 screws, the same way.\nNod and tilt it by hand. Trim any tube that pushes back.",
+   "moves": [
+    {
+     "add": "palm",
+     "on": "wrist_ring",
+     "from": "+z"
+    },
+    {
+     "add": "palm_pins[0]",
+     "on": "palm",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "palm_pins[1]",
+     "on": "palm",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the six finger servos",
+   "note": "They slide in from the front, side by side, in two rows of three. Feed each plug through first.\nThe outer four go in with their shafts at the lower end, the middle two with theirs at the upper end.\nFour M3 × 8 screws and washers each. Leads go out through the back and sides, away from the spools.",
+   "moves": [
+    {
+     "add": "servos[0]",
+     "on": "forearm",
+     "from": "-y"
+    },
+    {
+     "add": "servos[4]",
+     "on": "forearm",
+     "from": "-y"
+    },
+    {
+     "add": "servos[2]",
+     "on": "forearm",
+     "from": "-y"
+    },
+    {
+     "add": "servos[3]",
+     "on": "forearm",
+     "from": "-y"
+    },
+    {
+     "add": "servos[1]",
+     "on": "forearm",
+     "from": "-y"
+    },
+    {
+     "add": "servos[5]",
+     "on": "forearm",
+     "from": "-y"
+    },
+    {
+     "add": "ear_screws_a",
+     "on": "servos[0]",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ear_screws_b",
+     "on": "servos[1]",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ear_screws_c",
+     "on": "servos[2]",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ear_screws_d",
+     "on": "servos[3]",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ear_screws_e",
+     "on": "servos[4]",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ear_screws_f",
+     "on": "servos[5]",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the two wrist servos",
+   "note": "They slide in from the right, one above the other, with both shafts at the lower end.\nLower one first. Its two bottom holes take M3 × 8 screws and washers.\nThe upper one's lower ears lie on top of the lower one's upper ears. Hold both with the two M3 × 10 screws, then add M3 × 8 at the top.\nLast, run the seventh M3 × 30 screw in from the back, at the top right.",
+   "moves": [
+    {
+     "add": "servos[7]",
+     "on": "forearm",
+     "from": "+x"
+    },
+    {
+     "add": "ear_screws_h",
+     "on": "servos[7]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "servos[6]",
+     "on": "forearm",
+     "from": "+x"
+    },
+    {
+     "add": "shared_screws",
+     "on": "servos[6]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ear_screws_g",
+     "on": "servos[6]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "long_screws[6]",
+     "on": "back_slice",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Plug the servos into the board",
+   "note": "From the front, left to right.\nLower row: 0 ring, 4 index, 2 thumb swing.\nUpper row: 3 little, 1 middle, 5 thumb bend.\nAt the wrist: 6 on top nods it, 7 below tilts it.\nPower goes to the board's own screw terminal, never through the ESP32 or Arduino. Join their grounds."
+  },
+  {
+   "title": "Park the servos",
+   "note": "Fingers: seen from the front, ring, little and middle close counterclockwise. Index and both thumb servos close clockwise. Send each to the end that leaves a full half turn in its closing direction.\nWrist: send both to the middle of their travel.\nThen switch the power off."
+  },
+  {
+   "title": "Fit the spools",
+   "note": "All eight are the same. Screw a round horn to the flat back of each with four M2 screws.\nPush each onto its shaft without turning it, then fit the horn's center screw through the middle.",
+   "moves": [
+    {
+     "add": "low_spools[0]",
+     "on": "servos[0]",
+     "from": "-y"
+    },
+    {
+     "add": "low_spools[1]",
+     "on": "servos[1]",
+     "from": "-y"
+    },
+    {
+     "add": "low_spools[2]",
+     "on": "servos[2]",
+     "from": "-y"
+    },
+    {
+     "add": "high_spools[0]",
+     "on": "servos[3]",
+     "from": "-y"
+    },
+    {
+     "add": "high_spools[1]",
+     "on": "servos[4]",
+     "from": "-y"
+    },
+    {
+     "add": "high_spools[2]",
+     "on": "servos[5]",
+     "from": "-y"
+    },
+    {
+     "add": "wrist_spools[1]",
+     "on": "servos[7]",
+     "from": "+x"
+    },
+    {
+     "add": "wrist_spools[0]",
+     "on": "servos[6]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Pull the six finger lines through",
+   "note": "Cut six 700 mm lines. Tie a metal bead to one end of each and seal the knot with superglue.\nPush the steel wire up from the forearm, through the tubes, to the pocket in the open side of the fingertip. Hook the line on and pull it down until the bead seats.\nThe thumb-swing line starts at the pocket beside the thumb's lower groove. Lay it in that groove, then down the hole behind it."
+  },
+  {
+   "title": "Wind and clamp the finger lines",
+   "note": "Each line drops onto the edge of its own spool: the left edge for ring, little and middle, the right edge for index and both thumb lines.\nThe lower row's lines pass in front of the upper row's spools, and none should touch the wrist servos.\nLay one full turn in the groove, in the closing direction.\nFeed the end in at the rim and out through the middle. Pull until the slack is gone but the finger is still straight.\nTighten an M3 × 6 screw onto it and trim to 3 mm."
+  },
+  {
+   "title": "String the wrist",
+   "note": "Cut four 700 mm lines with a bead each. Drop them through the four cups under the palm: front, back, left and right.\nEach goes down the horn below it. Front, back and left run through a vein and come out on the right side. The right one drops straight down.\nServo 6, the upper one, takes front and back. Servo 7 takes left and right."
+  },
+  {
+   "title": "Clamp the wrist lines",
+   "note": "Hold the hand straight. Wrap each line three quarters of a turn around its spool, the pair in opposite directions.\nPull both snug and clamp one under each M3 × 6 screw.\nThe wrist should feel firm in the middle, with a little play at the ends of its travel."
+  },
+  {
+   "title": "Screw on the covers and base",
+   "note": "The wide cover goes over the finger spools. The curved one wraps the wrist's front and right side: slide it on from the right.\nFour M3 × 8 screws each.\nThe base takes four M3 × 12 screws from below.\nCheck that no lead or line is trapped, and that every spool still turns.",
+   "moves": [
+    {
+     "add": "front_guard",
+     "on": "forearm",
+     "from": "-y"
+    },
+    {
+     "add": "front_screws",
+     "on": "front_guard",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "wrist_guard",
+     "on": "forearm",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ]
+    },
+    {
+     "add": [
+      "wrist_screws[0]",
+      "wrist_screws[1]"
+     ],
+     "on": "wrist_guard",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key",
+     "past": [
+      "forearm",
+      "servos[6]",
+      "servos[7]"
+     ]
+    },
+    {
+     "add": [
+      "wrist_screws[2]",
+      "wrist_screws[3]"
+     ],
+     "on": "wrist_guard",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "base",
+     "on": "forearm",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "base_screws",
+     "on": "base",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fix it down and set the travel",
+   "note": "Screw or clamp all four feet to a bench. It can tip over when it's loose.\nNever run it with a cover off. Keep fingers, hair and sleeves clear of the covers, the wrist and the hand while it's powered.\nPLA softens near 55 °C and a stalled servo gets hotter than that. Ease off within a few seconds of a full grip, and stop if a servo is too hot to touch.\nMove one servo at a time, 5 degrees a step, and save the angle where that joint stops.\nExpect about 165 degrees for a finger, 100 for thumb swing, 95 for thumb bend, 85 each way to nod and 60 each way to tilt.\nSwinging the thumb slackens its bend line, so add a third of the swing angle to the bend servo.\nNever send one further: a stalled servo overheats and can snap a line.\nWhen you stop, open the hand and leave the lines slack. Fingers left closed for hours bend the red springs for good."
+  }
+ ],
+ "bought": {
+  "palm.part": false
+ }
+}

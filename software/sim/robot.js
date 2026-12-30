@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The hand's shape and joints, from hardware/hand/source. Lengths are in millimetres until the palm's matrix scales them.
+// The hand's shape and joints, from hardware/split/source. Lengths are in millimetres until the palm's matrix scales them.
 import * as THREE from "three";
 const M=()=>new THREE.Matrix4(),V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const move=(x,y,z)=>M().makeTranslation(x,y,z),rad=THREE.MathUtils.degToRad;

@@ -45,11 +45,11 @@ For other pins, set `sda` and `scl` in `config.json`. You can also wire the serv
 
 ## Set it up
 
-Do this at steps 20 and 27 of the [build guide](BUILD.md). Keep a switch for the servo power within reach.
+Do this at the steps "Park the servos" and "Fix it down and set the travel" of the build guide ([unibody](../hardware/unibody/BUILD.md) or [split](../hardware/split/BUILD.md)). Keep a switch for the servo power within reach.
 
 1. Hold the board's BOOT button for 3 seconds. The page changes to Setup.
 2. **Before fitting the spools,** press **Park all servos**.
-3. Choose a finger and press **+ 5°** a few times. Check that it turns the way that step 20 says. If not, press **Turns the wrong way**, then park again. Do this for all six finger and thumb servos. Clones can differ.
+3. Choose a finger and press **+ 5°** a few times. Check that it turns the way that "Park the servos" says. If not, press **Turns the wrong way**, then park again. Do this for all six finger and thumb servos. Clones can differ.
 4. Park, press **Stop**, switch off the servo power, and fit the spools and lines.
 5. Open Setup and park again. For each finger and thumb joint, step it until it stops, then press **Save as closed**. It backs off 3 degrees and returns.
 6. For the wrist, step one way and save it as forward, back, left or right, whichever way it moved. Then do the other end.
@@ -75,7 +75,21 @@ The controller always:
 
 Anyone on the same Wi-Fi can open the page and move the hand. Use the hand's own network if you share yours.
 
-## Drive it with a Quest headset
+## Try it on a Quest, with no arm
+
+<img src="images/quest-simulator.png" width="500" alt="The simulated arm lifting a ball off a table, seen from the headset">
+
+The simulator puts the hand over your own. Move and close your bare hand, and it follows at the real servos' speed. There's a table with four things to pick up and a tray to put them in. It needs no controllers, computer or arm.
+
+1. In the Quest's browser, open [the simulator](https://r-shar99.github.io/Open-Grasp/software/sim/).
+2. Press **Start in the headset**, and allow hand tracking if it asks.
+3. Hold up your right hand. For your left, choose it on the page first.
+
+On a computer, the same page works with a mouse. WebXR needs a secure page, so to host your own copy, turn on GitHub Pages for the repository's root folder and open `software/sim/`.
+
+It's a basic simulator. Contact is simplified: an object stays put once two sides of it are held, so it says nothing about grip strength or slipping. The arm floats where yours is, and the forearm's direction is a guess, because the headset can't see your elbow. When the hand's shape changes, run `software/sim/build_model.py`.
+
+## Drive the real hand with a Quest
 
 Your fingers, thumb and wrist drive the hand's, live. It uses the Quest's own browser, so there's no app to install. Your computer passes the movements on, because the browser only allows hand tracking on a secure page and the ESP32 can't serve one.
 

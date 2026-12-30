@@ -1,0 +1,13 @@
+partdown 3
+part "Spine in bone 21" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#c4122f"
+  // why: this stretch belongs to the one-piece spine. It is drawn apart only so that the finger can curl on the screen.
+  bought
+  designation ""
+
+  stretch = import("spine_21.stl")
+
+  frame low_pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame high_pivot = place(origin: [0, 0, 18.0 mm], z: [1, 0, 0], x: [0, 0, 1])
+}
