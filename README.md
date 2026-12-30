@@ -21,8 +21,8 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 | Part | State |
 |---|---|
 | Fingers, thumb, wrist ring | Designed, with print plates ready |
-| Palm | Designed. About 2.0× strength at full grip in simulation, but a badly bonded print could fall to about 0.9×, so start with light grips. It needs a lot of support; a version split into flatter parts is being worked on. |
-| Forearm, in three slices | Fitted in the full arm design with both covers, and nothing touched when each joint was moved through its range one at a time. **Not ready to print:** strength checks are unfinished. The front slice is an estimated pass, at about 2.2× with all six finger servos stalled. The middle slice failed when simulated by itself, and that result is being checked, because the test left out the slices it bolts to. The back slice has no result yet, and the joining screws have only been estimated by hand. |
+| Palm | Designed. About 2.0× strength at full grip in simulation, but a badly bonded print could fall to about 0.9×, so start with light grips. It needs a lot of support; a version split into flatter parts is planned for the next iteration. |
+| Forearm, in three slices | Fitted in the full arm design with both covers, and nothing touched when each joint was moved through its range one at a time. **Don't print the three slices yet:** their strength isn't confirmed. The front slice is an estimated pass, at about 2.2× with all six finger servos stalled. The middle slice failed when simulated by itself, so all three are now being tested together as one. The back slice has no result of its own, and the joining screws have only been estimated by hand. |
 | Control software | Not started |
 
 ![The three-slice forearm](docs/images/forearm-three-slice.png)
