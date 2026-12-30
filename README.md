@@ -31,7 +31,7 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 | Fingers, thumb, wrist ring | Designed, with print plates ready |
 | Palm | Designed. About 2.0× strength at full grip in simulation, but a badly bonded print could fall to about 0.9×, so start with light grips. It needs a lot of support; a version split into flatter parts is planned for the next iteration. |
 | Forearm, in three slices | Fitted in the full arm design with both covers, and nothing touched when each joint was moved through its range one at a time. **Don't print the three slices yet:** their strength isn't confirmed. The front slice is an estimated pass, at about 2.2× with all six finger servos stalled. The middle slice failed when simulated by itself, so all three are now being tested together as one. The back slice has no result of its own, and the joining screws have only been estimated by hand. |
-| Control software | First version: phone page and AI agent connection. Tested on a simulated hand, not on a real one yet. See [Control the hand](docs/CONTROL.md). |
+| Control software | First version: phone page, Quest headset and AI agent connection. Tested on a simulated hand, not on a real one yet. See [Control the hand](docs/CONTROL.md). |
 
 ![The forearm with its covers off](docs/images/forearm-inside.jpg)
 
@@ -44,7 +44,7 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 | [`hardware/hand`](hardware/hand) | The full arm, from base to fingertips: editable source and STL files |
 | [`hardware/finger-trial`](hardware/finger-trial) | A single finger on a bench block, for testing the spring |
 | [`print-plates`](print-plates) | 3MF plates with print settings, for Bambu Studio and similar slicers |
-| [`software`](software) | The controller for the ESP32, a simulated hand, and the AI agent connection |
+| [`software`](software) | The controller for the ESP32, a simulated hand, and the Quest and AI agent connections |
 | [`docs`](docs) | [Build guide](docs/BUILD.md), [parts list](docs/PARTS.md), [control guide](docs/CONTROL.md) and images |
 
 [`hardware/README.md`](hardware/README.md) explains the file formats and which STL is which.

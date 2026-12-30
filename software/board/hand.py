@@ -53,6 +53,9 @@ SWING_TO_BEND = 1 / 3    # swinging the thumb slackens its bend line
 MARGIN = 3               # calibration backs off this far from the stop
 MAX_STEPS = 50
 MAX_WAIT_S = 10
+LIVE = "live"            # the shape's name while the hand follows a person's
+LIVE_GAP_S = 0.4         # silence after which it freezes where it is
+LAG = 15                 # degrees a finger may trail before the thumb waits
 
 OFF, READY, SETUP = "off", "ready", "setup"
 
@@ -121,6 +124,9 @@ class Hand:
         self.steps = []
         self.wait = 0.0
         self.jogging = None
+        self.follow = None                        # latest live targets, in spool degrees
+        self.follow_age = 0.0
+        self.must_open = False
 
     # ---- commands ---------------------------------------------------------
 
@@ -148,7 +154,7 @@ class Hand:
             if not person or self.state != SETUP:
                 raise Refused("Hold the board's button for 3 seconds to open setup")
             getattr(self, "_" + what)(cmd)
-        elif what in ("grip", "wrist", "release", "play"):
+        elif what in ("grip", "wrist", "release", "play", "follow"):
             if self.state == SETUP:
                 raise Refused("Finish setup first")
             if self.state != READY:
@@ -158,6 +164,10 @@ class Hand:
             self.check(cmd)
             self.steps = []
             self.wait = 0.0
+            if what == "follow":
+                self._follow(cmd)
+                return self.status()
+            self._freeze()
             if what == "play":
                 self.steps = [dict(s) for s in cmd["steps"]]
                 self.event = "Playing %d steps." % len(self.steps)
@@ -189,6 +199,14 @@ class Hand:
                     self._need((j,))
         elif what == "release":
             number(cmd, "speed", 0.1, 1, 0.5)
+        elif what == "follow" and not inside:
+            for j in GRIPPERS:
+                number(cmd, j, 0, 1, 0)
+            for j in WRIST:
+                if j in cmd:
+                    number(cmd, j, -WRIST_RANGE[j], WRIST_RANGE[j])
+                    self._need((j,))
+            self._need(GRIPPERS)
         elif what == "wait" and inside:
             number(cmd, "s", 0, MAX_WAIT_S)
         elif what == "play" and not inside:
@@ -219,9 +237,7 @@ class Hand:
         if what == "wrist":
             for j in WRIST:
                 if j in cmd:
-                    part = cmd[j] / WRIST_RANGE[j]
-                    end = "pos" if part >= 0 else "neg"
-                    self.wrist_goal[j] = abs(part) * self.cal[j][end]
+                    self._aim_wrist(j, cmd[j])
             self.event = "Moving the wrist."
         elif what == "release":
             self._open()
@@ -230,8 +246,53 @@ class Hand:
             self._grip(cmd["shape"], cmd.get("closed", 1), cmd.get("firmness", 0))
             self.event = "%s, %d%% closed." % (cmd["shape"], round(self.closed * 100))
 
+    def _follow(self, cmd):
+        """Track a person's hand. Needs a fresh command every LIVE_GAP_S."""
+        share = {j: cmd.get(j, 0) for j in GRIPPERS}
+        if self.must_open:
+            if max(share.values()) > 0.15:
+                raise Refused("It opened to rest. Open your own hand to carry on")
+            self.must_open = False
+        if self.follow is None:
+            self.goals = []
+            self.event = "Following your hand."
+        self.follow = {j: share[j] * self.cal[j]["closed"] for j in GRIPPERS}
+        self.follow_age = 0.0
+        self.shape = LIVE
+        self.closed = max(share.values())
+        self.firmness = 0.0
+        self.speed = 1
+        for j in WRIST:
+            if j in cmd:
+                self._aim_wrist(j, cmd[j])
+
+    def _freeze(self):
+        """Stop following and hold still."""
+        if self.follow is not None:
+            self.follow = None
+            self.wrist_goal = {j: self.pos[j] for j in WRIST}
+            self.event = "Holding still."
+
+    def _follow_goal(self):
+        """Where to head this tick, keeping the thumb from getting trapped."""
+        cap = EASY if self.hot else 1.0
+        goal = {j: min(v, cap * self.cal[j]["closed"]) for j, v in self.follow.items()}
+        gap = {j: goal[j] - self.pos[j] for j in GRIPPERS}
+        if any(gap[f] > LAG for f in FINGERS):        # fingers close first
+            for j in THUMB:
+                goal[j] = min(goal[j], self.pos[j])
+        elif any(gap[j] < -LAG for j in THUMB):       # and open last
+            for f in FINGERS:
+                goal[f] = max(goal[f], self.pos[f])
+        # Ignore tiny changes, so tracking jitter doesn't make the servos buzz.
+        return {j: v for j, v in goal.items() if abs(v - self.pos[j]) >= 1.5}
+
+    def _aim_wrist(self, j, degrees):
+        part = degrees / WRIST_RANGE[j]
+        self.wrist_goal[j] = abs(part) * self.cal[j]["pos" if part >= 0 else "neg"]
+
     def _open(self):
-        lead = SHAPES[self.shape]["lead"] if self.shape else FINGERS
+        lead = SHAPES[self.shape]["lead"] if self.shape in SHAPES else FINGERS
         lag = [j for j in GRIPPERS if j not in lead]
         self.goals = [{j: 0.0 for j in lag}, {j: 0.0 for j in GRIPPERS}]
         self.closed = 0.0
@@ -406,6 +467,10 @@ class Hand:
                 self._drive(self.waking.pop(0))
                 self.wake_in = 0.2
             return
+        if self.follow is not None:
+            self.follow_age += dt
+            if self.follow_age > LIVE_GAP_S:
+                self._freeze()
         moving = self._move(dt)
         if self.state != READY:
             return
@@ -414,6 +479,8 @@ class Hand:
             if self.closed_for >= self.cfg["hold_s"] and self.closed > 0:
                 self.steps = []
                 self.wait = 0.0
+                self._freeze()
+                self.must_open = True
                 self._open()
                 self.event = "Opened by itself after %d seconds closed." % self.cfg["hold_s"]
                 return
@@ -431,9 +498,14 @@ class Hand:
         goal = dict(self.goals[0]) if self.goals else {}
         if self.state == READY:
             goal.update(self.wrist_goal)
+        order = JOINTS
+        if self.follow is not None:
+            goal.update(self._follow_goal())
+            # Furthest behind first, so no joint waits for long.
+            order = sorted(JOINTS, key=lambda j: -abs(goal.get(j, self.pos[j]) - self.pos[j]))
         moved = []
         waiting = False
-        for j in JOINTS:
+        for j in order:
             if j not in goal or j not in self.live:
                 continue
             gap = goal[j] - self.pos[j]
@@ -462,7 +534,12 @@ class Hand:
         self.heat = max(0.0, min(1.0, self.heat + (dt / limit if hard else -dt / (4 * limit))))
         if self.heat >= 1 and not self.hot:
             self.hot = True
-            if self.closed > 0:
+            if self.closed > 0 and self.shape == LIVE:
+                if self.follow is None:
+                    self.goals = [{j: min(self.pos[j], EASY * self.cal[j]["closed"])
+                                   for j in GRIPPERS}]
+                self.event = "Eased the grip to keep the servos cool."
+            elif self.closed > 0:
                 self.firmness = 0.0
                 self.goals = self.goals[:-1] + [self._targets()]
                 self.event = "Eased the grip to keep the servos cool."
@@ -478,7 +555,7 @@ class Hand:
             "moving": bool(self.goals or self.waking or any(
                 self.pos[j] != self.wrist_goal[j] for j in WRIST)) if self.state == READY
             else bool(self.goals or self.waking),
-            "playing": len(self.steps), "resting": self.hot,
+            "playing": len(self.steps), "following": self.follow is not None, "resting": self.hot,
             "wrist": {j: self._wrist_now(j) for j in WRIST},
             "spools": {j: round(self.pos[j], 1) for j in JOINTS},
             "calibration": self.cal,
