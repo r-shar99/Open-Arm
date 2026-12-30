@@ -1,0 +1,20 @@
+partdown 3
+part "Thumb base" {
+  material "PLA"
+  color "#e9e2d2"
+  // why: it needs tree supports. They can leave crumbs in the small wire holes, so clear those with a steel wire.
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(walls: 4, infill: 100, supports: true), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  // The thumb's first bone. It turns on a steel axle, wound by a line round its lower groove. A TPU cord in the upper groove opens it again.
+  // Loads: a 20 N pinch, 10 N sideways, 30 N down the thumb, both lines at 110 N, and its stop.
+  // why: this shape was grown by topology optimisation for its loads, so its sizes can't be edited here. The axle hole, grooves, sockets and wire tubes were cut to size afterwards.
+  bone = import("thumb_base.stl")
+
+  // The axle. x points to the thumb's knuckle.
+  frame hinge = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  // why: this end is turned about the thumb's own length, so that the soft pad comes round to face the fingertips.
+  frame high_pivot = place(origin: [40.0256 mm, 0, 24.7978 mm], z: [0.798135, -0.457138, -0.392435], x: [0.574010, 0.379116, 0.725798])
+  frame print_bed = place(origin: [0, 0, 14 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

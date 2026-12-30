@@ -24,7 +24,7 @@ Enclosed supplies with open terminals carry mains voltage. Have someone qualifie
 
 | Item | Count | Used | Where |
 |---|---|---|---|
-| M3 heat-set insert, 4 mm long, for a 4 mm hole | 56 | 53 | 49 in the forearm slices, 4 in the knuckle plugs |
+| M3 heat-set insert, 4 mm long, for a 4 mm hole | 60 | 53 | 49 in the forearm slices, 4 in the knuckle plugs |
 | M4 heat-set insert, 5 mm long, for a 5.6 mm hole | 4 | 4 | Wrist ring |
 | M3 × 6 button-head screw | 12 | 10 | Clamping the lines on the spools |
 | M3 × 8 button-head screw | 40 | 36 | Servos and covers |
@@ -42,3 +42,12 @@ Enclosed supplies with open terminals carry mains voltage. Have someone qualifie
 | 4 mm metal bead | 12 | 10 | Anchoring the lines |
 | Superglue, plus a flexible rubber-toughened one | 1 each | | Knots and pins, and the palm pad |
 | Isopropyl alcohol and 220 grit sandpaper | 1 each | | Preparing the pad's faces |
+
+## Extra parts for the split palm (next iteration)
+
+Only for the work-in-progress [split palm](../hardware/README.md#split-palm-next-iteration). The current arm doesn't need these.
+
+| Item | Used |
+|---|---|
+| M3 × 25 button-head screw | 5 |
+| M3 heat-set insert, 4 mm long | 5 more |
