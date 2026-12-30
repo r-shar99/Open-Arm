@@ -18,7 +18,7 @@
 | `knuckle` | 4 | PLA or PETG | 40 % gyroid infill |
 | `thumb_base`, `wrist_ring`, `palm` | 1 each | PLA or PETG | Tree supports and a brim |
 | `spool` | 8 | PLA or PETG | No supports |
-| `front_slice`, `middle_slice`, `back_slice` | 1 each | PLA or PETG | The forearm, **don't print it yet**. Lying flat, solid, small supports |
+| `front_slice`, `middle_slice`, `back_slice` | 1 each | PLA or PETG | The forearm, ready for a trial print. Lying flat, solid, small supports |
 | `front_cover`, `wrist_cover` | 1 each | PLA or PETG | Standing on a thin edge, with an 8 mm brim |
 | `base` | 1 | PLA or PETG | 60 % gyroid infill, no supports |
 | `spine_index` | 2 | TPU 95A | Index and ring. On its side, solid, no supports |
@@ -29,11 +29,15 @@ The other `spine_*` files (`spine_21` to `spine_38`, `spine_root` and `spine_tip
 
 ## Forearm
 
-**Don't print the three slices yet:** the middle one failed its strength test when simulated by itself, and all three are now being tested together. See [the status table](../README.md#status).
+Ready for a trial print. Its strength is only estimated and nothing has been load-tested, so start with light loads. See [the status table](../README.md#status).
 
 `front_slice` and `middle_slice` print lying on their flat backs, and `back_slice` on its flat front. The tallest is 31 mm. No print plate includes the forearm, its covers or the base yet.
 
 The openings in the two covers are kept small to keep fingertips off the turning spools, so don't enlarge them.
+
+## Split palm (next iteration)
+
+**A work in progress.** The current arm uses the one-piece `palm`. The split version is `palm_front`, `palm_middle` and `palm_back`, joined by five M3 × 25 screws from the back. Each slice prints lying on its flat face, and the tallest is 21 mm, against 104 mm for the one-piece palm. It's just under its strength target at a full grip. The other parts its source uses, such as the pad and thumb base, have their STL files in `hand/stl`.
 
 ## Finger trial
 

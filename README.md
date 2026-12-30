@@ -42,8 +42,9 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 | Part | State |
 |---|---|
 | Fingers, thumb, wrist ring | Designed, with print plates ready |
-| Palm | Designed. About 2.0× strength at full grip in simulation, but a badly bonded print could fall to about 0.9×, so start with light grips. It needs a lot of support; a version split into flatter parts is planned for the next iteration. |
-| Forearm, in three slices | Fitted in the full arm design with both covers, and nothing touched when each joint was moved through its range one at a time. **Don't print the three slices yet:** their strength isn't confirmed. The front slice is an estimated pass, at about 2.2× with all six finger servos stalled. The middle slice failed when simulated by itself, so all three are now being tested together as one. The back slice has no result of its own, and the joining screws have only been estimated by hand. |
+| Palm | Designed, in one piece. Simulation estimates about 2.0× strength at a full grip, which only just meets the target of 2, so there's no spare margin. A badly bonded print could fall to about 0.9×, so start with light grips. The weakest spot is by the middle finger's socket. It needs a lot of support when it prints. |
+| Palm, split in three | **Work in progress for the next iteration.** Three flatter slices that need about a quarter of the supported area. It's estimated at 1.93× at a full grip, just under the target of 2. |
+| Forearm, in three slices | **Ready for a trial print. Nothing has been load-tested.** With all six finger servos stalled, simulation estimates about 2.2× for the front slice alone and about 2.7× for all three bolted together. That second run used an earlier version of the slices and also gave a failing buckling result, 0.42×, blamed on thin leftover skins that have since been removed. It crashed on the cleaned slices, so the current buckling figure, about 10×, and the joining screws are hand calculations. Start with light loads. |
 | Control software | Not started |
 
 ![The forearm with its covers off](docs/images/forearm-inside.jpg)
@@ -55,6 +56,7 @@ This is a work-in-progress prototype. **It isn't a medical device and hasn't bee
 | Folder | Contents |
 |---|---|
 | [`hardware/hand`](hardware/hand) | The full arm, from base to fingertips: editable source and STL files |
+| [`hardware/palm-split`](hardware/palm-split) | The next iteration's three-slice palm, a work in progress |
 | [`hardware/finger-trial`](hardware/finger-trial) | A single finger on a bench block, for testing the spring |
 | [`print-plates`](print-plates) | 3MF plates with print settings, for Bambu Studio and similar slicers |
 | [`docs`](docs) | [Build guide](docs/BUILD.md), [parts list](docs/PARTS.md) and images |

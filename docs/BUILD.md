@@ -1,6 +1,6 @@
 # Building the hand
 
-This guide is exported from the hand design, with the three-slice forearm fitted. **Don't print the three forearm slices yet:** the middle one failed its strength test when simulated by itself, and all three are now being tested together. The palm still prints standing up.
+This guide is exported from the hand design, with the three-slice forearm fitted. **The forearm is ready for a trial print only:** its strength is estimated, and nothing has been load-tested. The palm still prints standing up.
 
 See [the parts list](PARTS.md) and [the status notes](../README.md#status) before you start.
 
@@ -46,7 +46,7 @@ Use tree supports and a brim. Pick the supports out of the socket with a knife. 
 
 ### Print the three forearm slices lying flat
 
-**Wait before you print these.** See [the status notes](../README.md#status).
+**This is a trial print.** Read [the status notes](../README.md#status) first, and start with light loads.
 
 Parts: `front_slice`, `middle_slice`, `back_slice`
 
