@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Grasp</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f1ea;--card:#fffdf8;--ink:#24302d;--dim:#5f6b67;--line:#d8d3c7;--go:#0f766e;--on:#fff;--stop:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#161b1a;--card:#1f2624;--ink:#ecefe9;--dim:#a3aea9;--line:#36403d;--go:#2fa193;--on:#08110f;--stop:#e5534b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:16px 16px 104px}
+main{max-width:520px;margin:auto}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 12px}
+#event{color:var(--dim);margin:4px 0 16px;min-height:1.45em}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button{font:inherit;min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;padding:8px;cursor:pointer}
+button[aria-pressed=true],.go{background:var(--go);color:var(--on);border-color:var(--go)}
+button:disabled,input:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+label{display:flex;justify-content:space-between;margin-top:14px}
+input[type=range]{width:100%;height:36px;accent-color:var(--go);margin:0}
+.bar{position:fixed;inset:auto 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.bar div{max-width:520px;margin:auto;display:grid;grid-template-columns:1fr 2fr;gap:10px}
+#stop{background:var(--stop);border-color:var(--stop);color:#fff;font-weight:700;font-size:20px;min-height:60px}
+select{font:inherit;width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;padding:0 10px;margin-bottom:8px}
+p{margin:0 0 12px;color:var(--dim)}[hidden]{display:none!important}
+</style>
+<main>
+<h1>Open Grasp</h1>
+<div id="event" role="status">Connecting…</div>
+<section id="use">
+<h2>Grip</h2>
+<div class="grid" id="shapes"></div>
+<label for="closed">How closed <output id="closedV">0%</output></label>
+<input id="closed" type="range" min="0" max="100" value="0">
+<label for="firm">Extra squeeze <output id="firmV">0%</output></label>
+<input id="firm" type="range" min="0" max="100" value="0">
+</section>
+<section id="wrist">
+<h2>Wrist</h2>
+<label for="nod">Nod <output id="nodV">0°</output></label>
+<input id="nod" type="range" min="-40" max="40" value="0">
+<label for="tilt">Tilt <output id="tiltV">0°</output></label>
+<input id="tilt" type="range" min="-20" max="20" value="0">
+</section>
+<section id="setup" hidden>
+<h2>Setup</h2>
+<p>Move one joint at a time. Step it until it stops, then save. Keep clear of the spools.</p>
+<button id="park" style="width:100%;margin-bottom:12px">Park all servos</button>
+<select id="joint" aria-label="Joint"></select>
+<div class="grid">
+<button data-step="-5">− 5°</button><button data-step="1">+ 1°</button><button data-step="5">+ 5°</button>
+</div>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px">
+<button id="markA" class="go">Save as closed</button><button id="markB" class="go">Save other end</button>
+<button id="flip">Turns the wrong way</button>
+</div>
+<p id="cal" style="margin:12px 0 0"></p>
+</section>
+</main>
+<div class="bar"><div><button id="power" class="go">Turn on</button><button id="stop">Stop</button></div></div>
+<script>
+const $=id=>document.getElementById(id),names={pinch:"Pinch",middle_pinch:"Middle pinch",ball:"Ball",fist:"Fist",point:"Point"};
+const joints={index:"Index",middle:"Middle",ring:"Ring",little:"Little",swing:"Thumb swing",bend:"Thumb bend",nod:"Wrist nod",tilt:"Wrist tilt"};
+let shape="pinch",state=null,note="",noteUntil=0,touching=0;
+async function send(cmd){
+  try{
+    const r=await fetch("/api/do",{method:"POST",headers:{"Content-Type":"application/json","X-Open-Grasp":"page"},body:JSON.stringify(cmd)});
+    const d=await r.json();
+    if(d.error){note=d.error;noteUntil=Date.now()+5000;show()}else{noteUntil=0;show(d)}
+  }catch(e){lost()}
+}
+function lost(){state=null;$("event").textContent="Lost the connection. Use the board's button to stop.";controls()}
+// Sliders send at most one command at a time, always ending on the latest value.
+const waiting={};
+function slide(key,make){if(waiting[key]){waiting[key]=make;return}waiting[key]=1;send(make()).then(()=>setTimeout(()=>{const m=waiting[key];waiting[key]=0;if(typeof m==="function")slide(key,m)},120))}
+const grip=()=>({do:"grip",shape,closed:$("closed").value/100,firmness:$("firm").value/100});
+function labels(){for(const[i,u]of[["closed","%"],["firm","%"],["nod","°"],["tilt","°"]])$(i+"V").textContent=$(i).value+u}
+function controls(){
+  const ready=state&&state.state==="ready",setup=state&&state.state==="setup";
+  document.querySelectorAll("#use button,#use input,#wrist input").forEach(e=>e.disabled=!ready);
+  $("use").hidden=$("wrist").hidden=!!setup;$("setup").hidden=!setup;
+  $("power").disabled=!state||ready;$("power").textContent=setup?"Finish setup":ready?"On":"Turn on";
+}
+function show(s){
+  if(s)state=s;if(!state)return;
+  $("event").textContent=Date.now()<noteUntil?note:state.event;
+  if(state.state!=="setup"&&Date.now()-touching>1500){
+    if(names[state.shape])shape=state.shape;
+    $("closed").value=Math.round(state.closed*100);$("firm").value=Math.round(state.firmness*100);
+    if(!state.moving){$("nod").value=state.wrist.nod;$("tilt").value=state.wrist.tilt}
+  }
+  for(const b of $("shapes").children)if(b.dataset.shape)b.setAttribute("aria-pressed",b.dataset.shape===shape);
+  const j=$("joint").value,w=j==="nod"||j==="tilt";
+  $("markA").textContent=w?(j==="nod"?"Save as forward":"Save as right"):"Save as closed";
+  $("markB").textContent=j==="nod"?"Save as back":"Save as left";
+  $("markB").hidden=!w;$("flip").hidden=w;
+  $("cal").textContent="At "+state.spools[j]+"°. Saved: "+(Object.values(state.calibration[j]||{}).map(v=>v+"°").join(" and ")||"nothing yet")+".";
+  labels();controls();
+}
+for(const k in names){const b=document.createElement("button");b.textContent=names[k];b.dataset.shape=k;b.onclick=()=>{touching=Date.now();shape=k;show();if(+$("closed").value)send(grip())};$("shapes").append(b)}
+{const b=document.createElement("button");b.textContent="Open";b.onclick=()=>{touching=0;$("closed").value=$("firm").value=0;send({do:"release"})};$("shapes").append(b)}
+for(const k in joints)$("joint").add(new Option(joints[k],k));
+$("joint").onchange=()=>show();
+$("closed").oninput=$("firm").oninput=()=>{touching=Date.now();labels();slide("grip",grip)};
+for(const k of["nod","tilt"])$(k).oninput=()=>{touching=Date.now();labels();slide(k,()=>({do:"wrist",[k]:+$(k).value}))};
+$("stop").onclick=()=>send({do:"stop"});$("power").onclick=()=>send({do:"enable"});
+$("park").onclick=()=>send({do:"park"});
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>send({do:"jog",joint:$("joint").value,step:+b.dataset.step}));
+$("markA").onclick=()=>send({do:"mark",joint:$("joint").value,end:"pos"});
+$("markB").onclick=()=>send({do:"mark",joint:$("joint").value,end:"neg"});
+$("flip").onclick=()=>send({do:"flip",joint:$("joint").value});
+async function poll(){try{const r=await fetch("/api/status",{signal:AbortSignal.timeout(3000)});show(await r.json())}catch(e){lost()}setTimeout(poll,700)}
+controls();poll();
+</script>
+</html>

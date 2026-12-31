@@ -8,7 +8,7 @@ Quantities are for one arm with the three-slice palm and three-slice forearm. "U
 |---|---|---|
 | MG996R servo, 180°, metal gear, with round horn and screws | 8 | Six for the fingers and thumb, two for the wrist. The 360° version can't hold a position. |
 | PCA9685 16-channel servo board | 1 | |
-| ESP32 or Arduino board | 1 | With a USB cable and four jumper wires. |
+| ESP32 or ESP32-S3 board | 1 | With a USB cable and four jumper wires. |
 | 5 to 6 V power supply, at least 15 A | 1 | Eight servos can briefly pull more than this together, so move a few at a time. |
 
 Enclosed supplies with open terminals carry mains voltage. Have someone qualified wire and cover that side, with a fuse and a switch.

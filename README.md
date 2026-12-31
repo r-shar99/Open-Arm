@@ -99,7 +99,7 @@ A straight finger stays firm, because its bones rest against each other at the b
 | Unibody palm and forearm | Designed, with print plates ready. The palm only just meets its strength target. |
 | Split palm and forearm | Designed, with print plates ready for a trial. The palm is just under its strength target, and the last simulation of the bolted forearm hasn't been completed. |
 | Load tests | None yet, on either version |
-| Control software | Not started |
+| Control software | First version: phone page, Quest headset and AI agent connection, plus a simulator you use with bare hands on a Quest. It has only driven simulated hands, not a real one yet. See [Control the hand](docs/CONTROL.md). |
 
 ## What's here
 
@@ -108,6 +108,8 @@ A straight finger stays firm, because its bones rest against each other at the b
 | [`hardware/unibody`](hardware/unibody) | The complete unibody version: build guide, parts list, print plates, STL and source files |
 | [`hardware/split`](hardware/split) | The complete split version, laid out the same way |
 | [`hardware/finger-trial`](hardware/finger-trial) | A single finger on a bench block, for testing the spring |
+| [`software`](software) | The controller for the ESP32, the Quest simulator, and the Quest and AI agent connections |
+| [`docs/CONTROL.md`](docs/CONTROL.md) | How to set up and use the controller and simulator |
 | [`docs/images`](docs/images) | Renders |
 
 [`hardware/README.md`](hardware/README.md) explains the file formats.
@@ -131,6 +133,17 @@ hardware/<unibody|split>/
   stl/           binary STL, not turned for printing
   stl/model-only/  never print these
   source/        .part and .asm (text CAD), .test (load cases), .tab (JSON)
+```
+
+The controller is in `software/`, and [`docs/CONTROL.md`](docs/CONTROL.md) explains it:
+
+```text
+software/
+  board/   MicroPython for the ESP32. hand.py holds every movement limit
+  agent/   simulated hand, and the MCP server that agents use
+  quest/   live control from a Quest headset
+  sim/     Quest simulator. model.bin is built from hardware/split by build_model.py
+  tests/   python -m unittest discover software/tests
 ```
 
 **Facts to rely on**
@@ -158,6 +171,6 @@ hardware/<unibody|split>/
 ## License
 
 - **Hardware designs and docs:** [CERN-OHL-S v2](LICENSES/CERN-OHL-S-2.0.txt). You can make, change and sell the arm, but if you distribute a changed version, you must share its design files under the same license.
-- **Code:** [Apache 2.0](LICENSES/Apache-2.0.txt). There's none in the repository yet.
+- **Code:** [Apache 2.0](LICENSES/Apache-2.0.txt).
 
 [LICENSE.md](LICENSE.md) says exactly what each one covers.

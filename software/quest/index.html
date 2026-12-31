@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Grasp for Quest</title>
+<style>
+body{margin:0;background:#f4f1ea;color:#24302d;font:20px/1.5 system-ui,sans-serif;padding:32px 24px}
+main{max-width:640px;margin:auto}h1{font-size:32px;margin:0 0 8px}
+#msg{min-height:1.5em;color:#5f6b67;margin:0 0 20px}
+label{display:block;margin:0 0 16px}
+input,select{font:inherit;display:block;width:100%;box-sizing:border-box;min-height:60px;margin-top:6px;padding:8px 16px;border:1px solid #d8d3c7;border-radius:14px;background:#fffdf8;color:inherit}
+input[type=checkbox]{display:inline-block;width:28px;min-height:28px;height:28px;margin:0 10px 0 0;vertical-align:-6px;accent-color:#0f766e}
+button{font:inherit;font-weight:600;min-height:68px;width:100%;border-radius:16px;border:1px solid #0f766e;background:transparent;color:#0f766e;margin-bottom:12px;cursor:pointer}
+button.go{background:#0f766e;color:#fff}button.stop{background:#b42318;border-color:#b42318;color:#fff}
+button:disabled{opacity:.45}:focus-visible{outline:4px solid #0f766e;outline-offset:3px}
+li{margin-bottom:8px}ul{padding-left:24px}
+</style>
+<main>
+<h1>Open Grasp</h1>
+<p id="msg" role="status">Enter the code from your computer to connect.</p>
+<label>Code <input id="code" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+<label>Hand that drives the arm <select id="side"><option value="right">Right</option><option value="left">Left</option></select></label>
+<label><input type="checkbox" id="flip">Swap the wrist's left and right</label>
+<button id="power">Turn the hand on</button>
+<button id="enter" class="go">Start in the headset</button>
+<button id="stop" class="stop">Stop</button>
+<ul>
+<li><b>Move:</b> pinch and hold with your other hand, palm facing away from you. Let go to freeze.</li>
+<li><b>Stop:</b> make a fist with your other hand. This drops whatever the arm holds.</li>
+<li><b>With Touch controllers:</b> hold the other grip to move. Trigger pinches, grip makes a fist, stick bends the wrist. A, B, X or Y stops.</li>
+</ul>
+</main>
+<script src="hand.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+for(const k of["side","code"])$(k).value=localStorage[k]||$(k).value;
+$("flip").checked=localStorage.flip==="1";
+$("side").onchange=()=>localStorage.side=$("side").value;
+$("flip").onchange=()=>localStorage.flip=$("flip").checked?"1":"0";
+
+// ---- talking to the hand ----
+let hand=null,note="";
+async function send(cmd){
+  try{
+    const r=await fetch("/do",{method:"POST",headers:{"Content-Type":"application/json","X-Code":$("code").value},body:JSON.stringify(cmd),signal:AbortSignal.timeout(3000)});
+    const d=await r.json();
+    if(d.error){note=d.error;if(r.status===403)hand=null}else{note="";hand=d}
+  }catch(e){hand=null;note="Lost the connection. Use the switch on the servo power to stop."}
+  $("msg").textContent=note||hand.event;
+  $("power").disabled=!!hand&&hand.state==="ready";
+}
+// One command in flight at a time, always the newest. Stop jumps the queue.
+let next=null,busy=false;
+function stream(cmd){next=cmd;if(!busy)pump()}
+async function pump(){busy=true;while(next){const c=next;next=null;await send(c)}busy=false}
+function stop(){next=null;return send({do:"stop"})}
+$("code").oninput=()=>{localStorage.code=$("code").value;if($("code").value.length===6)send({do:"status"})};
+$("power").onclick=()=>send({do:"enable"});$("stop").onclick=stop;
+setInterval(()=>{if($("code").value.length===6&&!busy&&(hand||session))stream({do:"status"})},1000);
+if($("code").value.length===6)send({do:"status"});
+
+// ---- deciding what to send ----
+let pinched=false,fistFrom=0,stopHeld=false,home=null;
+const drive={on:false,share:{},text:""};
+function control(frame,space,now){
+  const side=$("side").value,other=side==="right"?"left":"right";
+  let main=null,helper=null,pad=null,otherPad=null;
+  for(const s of frame.session.inputSources){
+    if(s.hand){if(s.handedness===side)main=readHand(frame,s,space);else if(s.handedness===other)helper=readHand(frame,s,space)}
+    else if(s.gamepad){if(s.handedness===side)pad=s.gamepad;else if(s.handedness===other)otherPad=s.gamepad}
+  }
+  const value=(g,i)=>g&&g.buttons[i]?g.buttons[i].value:0;
+  let clutch=false,wantStop=[pad,otherPad].some(g=>value(g,4)>.5||value(g,5)>.5);
+  if(helper){
+    const s=helper.share,fist=Object.keys(FINGERS).every(f=>s[f]>.7);
+    fistFrom=fist?fistFrom||now:0;
+    if(fist&&now-fistFrom>250)wantStop=true;
+    pinched=!fist&&s.middle<.6&&helper.gap<(pinched?.045:.025);
+    clutch=pinched;
+  }else{pinched=false;fistFrom=0;clutch=value(otherPad,1)>.5}
+  if(wantStop&&!stopHeld)stop();
+  stopHeld=wantStop;
+  const ready=hand&&hand.state==="ready";
+  drive.on=!!(clutch&&!wantStop&&ready&&(main||pad));
+  if(!drive.on){
+    home=null;
+    if(main)drive.share=main.share;
+    drive.text=!hand?note||"Connecting":!ready?"The arm is off":!main&&!pad?"Show your "+side+" hand":(note||(hand.following?"Freezing":hand.event));
+    return;
+  }
+  const cmd={do:"follow"};
+  let nod=0,tilt=0;
+  if(main){
+    drive.share=main.share;
+    // Wrist angles are measured from where your hand was when you pinched.
+    if(!home)home={axes:main.axes,wrist:hand.wrist};
+    const f=main.axes.fwd,a=home.axes,sign=(side==="right"?1:-1)*($("flip").checked?-1:1);
+    nod=home.wrist.nod+deg(Math.atan2(dot(f,a.palm),dot(f,a.fwd)));
+    tilt=home.wrist.tilt+sign*deg(Math.atan2(dot(f,a.across),dot(f,a.fwd)));
+  }else{
+    const t=value(pad,0),g=value(pad,1),x=pad.axes[2]||0,y=pad.axes[3]||0,dead=v=>Math.abs(v)<.15?0:v;
+    drive.share={index:Math.max(.475*t,.95*g),middle:.95*g,ring:.95*g,little:.95*g,swing:Math.max(t>.05?.8:0,.44*g),bend:Math.max(.25*t,.65*g)};
+    nod=-40*dead(y);tilt=20*dead(x)*($("flip").checked?-1:1);
+  }
+  for(const k in drive.share)cmd[k]=+drive.share[k].toFixed(3);
+  const has=(j)=>hand.calibration[j]&&"pos"in hand.calibration[j]&&"neg"in hand.calibration[j];
+  if(has("nod"))cmd.nod=+clamp(nod,-40,40).toFixed(1);
+  if(has("tilt"))cmd.tilt=+clamp(tilt,-20,20).toFixed(1);
+  drive.text=note||(hand.resting?"Easing off to cool the motors":"Following");
+  stream(cmd);
+}
+
+// ---- the panel you see in the headset ----
+const board=document.createElement("canvas");board.width=768;board.height=384;
+const ink=board.getContext("2d");
+function paint(){
+  const g=ink;g.fillStyle="#1f2624";g.fillRect(0,0,768,384);
+  g.fillStyle=drive.on?"#2fa193":"#5f6b67";g.fillRect(0,0,768,12);
+  g.fillStyle="#ecefe9";g.font="600 38px system-ui,sans-serif";
+  let line="",y=66;
+  for(const w of drive.text.split(" ")){if(g.measureText(line+w).width>710&&y<110){g.fillText(line,28,y);line="";y+=44}line+=w+" "}
+  g.fillText(line,28,y);
+  const names={swing:"Thumb",bend:"Bend",index:"Index",middle:"Middle",ring:"Ring",little:"Little"};
+  Object.keys(names).forEach((k,i)=>{const x=28+i*121;g.fillStyle="#36403d";g.fillRect(x,140,100,150);const h=150*(drive.share[k]||0);g.fillStyle=drive.on?"#2fa193":"#8a9691";g.fillRect(x,290-h,100,h);g.fillStyle="#a3aea9";g.font="24px system-ui,sans-serif";g.fillText(names[k],x,320)});
+  g.font="25px system-ui,sans-serif";g.fillText("Other hand: pinch and hold to move, fist to stop",28,364);
+}
+let gl,program,texture,quad,anchor=null;
+function prepare(){
+  const make=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+  program=gl.createProgram();
+  gl.attachShader(program,make(gl.VERTEX_SHADER,"attribute vec2 p;uniform mat4 proj,view,model;varying vec2 uv;void main(){uv=vec2(p.x+.5,.5-p.y);gl_Position=proj*view*model*vec4(p.x*.6,p.y*.3,0.,1.);}"));
+  gl.attachShader(program,make(gl.FRAGMENT_SHADER,"precision mediump float;varying vec2 uv;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,uv);}"));
+  gl.linkProgram(program);
+  quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.5,-.5,.5,-.5,-.5,.5,.5,.5]),gl.STATIC_DRAW);
+  texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
+  for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+}
+function draw(layer,pose){
+  if(!anchor){                                    // hang it ahead and above, clear of the arm
+    const m=pose.transform.matrix,z=unit([m[8],0,m[10]]),x=[z[2],0,-z[0]];
+    anchor=new Float32Array([...x,0,0,1,0,0,...z,0,m[12]-z[0]*1.1,m[13]+.28,m[14]-z[2]*1.1,1]);
+  }
+  paint();
+  gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(program);gl.bindTexture(gl.TEXTURE_2D,texture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,board);
+  gl.bindBuffer(gl.ARRAY_BUFFER,quad);const at=gl.getAttribLocation(program,"p");
+  gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+  const u=n=>gl.getUniformLocation(program,n);
+  gl.uniformMatrix4fv(u("model"),false,anchor);
+  for(const v of pose.views){
+    const r=layer.getViewport(v);gl.viewport(r.x,r.y,r.width,r.height);
+    gl.uniformMatrix4fv(u("proj"),false,v.projectionMatrix);
+    gl.uniformMatrix4fv(u("view"),false,v.transform.inverse.matrix);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+}
+
+let session=null;
+$("enter").onclick=async()=>{
+  try{
+    // Passthrough first, so you can see the real arm.
+    const mode=await navigator.xr.isSessionSupported("immersive-ar")?"immersive-ar":"immersive-vr";
+    session=await navigator.xr.requestSession(mode,{optionalFeatures:["hand-tracking"]});
+    gl=document.createElement("canvas").getContext("webgl",{xrCompatible:true});
+    await gl.makeXRCompatible();prepare();anchor=null;home=null;
+    const layer=new XRWebGLLayer(session,gl);
+    session.updateRenderState({baseLayer:layer});
+    const space=await session.requestReferenceSpace("local");
+    // Once this ends, commands stop and the arm freezes by itself.
+    session.addEventListener("end",()=>{session=null;next=null;drive.on=false});
+    const tick=(now,frame)=>{
+      if(!session)return;
+      session.requestAnimationFrame(tick);
+      // The Quest menu takes over the hands, so pause while it's up.
+      if(session.visibilityState==="visible")control(frame,space,now);else{drive.on=false;home=null;next=null}
+      const pose=frame.getViewerPose(space);if(pose)draw(layer,pose);
+    };
+    session.requestAnimationFrame(tick);
+  }catch(e){if(session)session.end();$("msg").textContent="Couldn't start: "+e.message}
+};
+if(!window.isSecureContext||!navigator.xr){$("enter").disabled=true;$("msg").textContent="Open this page in the Quest's own browser, at the exact address quest.py printed."}
+</script>
+</html>

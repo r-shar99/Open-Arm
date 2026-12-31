@@ -183,7 +183,7 @@ They slide in from the right, one above the other, with both shafts at the lower
 
 ### 18. Plug the servos into the board
 
-From the front, left to right. Lower row: 0 ring, 4 index, 2 thumb swing. Upper row: 3 little, 1 middle, 5 thumb bend. At the wrist: 6 on top nods it, 7 below tilts it. Power goes to the board's own screw terminal, never through the ESP32 or Arduino. Join their grounds.
+From the front, left to right. Lower row: 0 ring, 4 index, 2 thumb swing. Upper row: 3 little, 1 middle, 5 thumb bend. At the wrist: 6 on top nods it, 7 below tilts it. Power goes to the board's own screw terminal, never through the ESP32. Join their grounds.
 
 ### 19. Park the servos
 

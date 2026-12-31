@@ -1,0 +1,7 @@
+{
+  "wifi_name": "",
+  "wifi_password": "",
+  "pulse_us": [500, 2500],
+  "hold_s": 60,
+  "strain_s": 8
+}

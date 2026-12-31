@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Grasp simulator</title>
+<style>
+body{margin:0;background:#d9dfdb;color:#1d2624;font:19px/1.5 system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+main{position:fixed;left:0;top:0;max-width:440px;padding:28px;pointer-events:none}
+main>*{pointer-events:auto}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}p{margin:0 0 16px}
+button,select{font:inherit;min-height:60px;border-radius:14px;padding:0 22px;border:1px solid #1d2624;background:#fffdf8;color:inherit;cursor:pointer}
+button{font-weight:600;background:#c4122f;border-color:#c4122f;color:#fff}
+button.plain{background:#fffdf8;border-color:#1d2624;color:inherit}
+#help{position:fixed;left:0;right:0;bottom:12px;text-align:center;font-size:16px;pointer-events:none}
+button:disabled{background:#7c8783;border-color:#7c8783;cursor:default}
+:focus-visible{outline:4px solid #1d2624;outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){main{padding:18px}h1{font-size:28px}body{font-size:17px}}
+</style>
+<main>
+<h1>Open Grasp</h1>
+<p><b id="msg" role="status">Loading the hand</b><br><span id="small"></span></p>
+<div class="row"><button id="enter" disabled>Start in the headset</button>
+<select id="level" aria-label="Level"></select><button id="again" class="plain">Again</button>
+<select id="side" aria-label="Hand to use"><option value="right">Right hand</option><option value="left">Left hand</option></select></div>
+<p id="help">With a mouse: click to grab, scroll to turn, and click again to put down.</p>
+</main>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","cannon-es":"./lib/cannon-es.js"}}</script>
+<script src="../quest/hand.js"></script>
+<script type="module" src="sim.js"></script>
+</html>
