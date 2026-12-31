@@ -20,7 +20,7 @@ Open http://localhost:8080. Add `--setup` to practise setup. It runs the same li
 
 You need an ESP32 or ESP32-S3 board. An Arduino Uno or Nano won't run this.
 
-1. Install MicroPython on the board. Follow the steps on the page for [ESP32](https://micropython.org/download/ESP32_GENERIC/) or [ESP32-S3](https://micropython.org/download/ESP32_GENERIC_S3/).
+1. Install MicroPython on the board. Follow the steps on the page for [ESP32](https://micropython.org/download/ESP32_GENERIC/) or [ESP32-S3](https://micropython.org/download/ESP32_GENERIC_S3/). If your ESP32-S3 board has 8 MB of PSRAM, such as an N8R8 or N16R8, choose the "Support for Octal-SPIRAM" version.
 2. Install the copying tool: `pip install mpremote`
 3. Optional: copy `config.example.json` to `config.json` in `software/board`, and fill in your Wi-Fi name and password. Without it, the hand makes its own network.
 4. From `software/board`, copy the files over and restart:
